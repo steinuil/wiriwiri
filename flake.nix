@@ -51,6 +51,7 @@
           gtk4-layer-shell
           libadwaita
           systemd
+          mpv
         ];
 
         # package = rustPlatform.buildRustPackage {

@@ -1,0 +1,11 @@
+[package]
+name = "wiriwiri"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+glib = { version = "0.22.0" }
+gio = { version = "0.22.0", features = ["v2_72"] }
+gtk = { package = "gtk4", version = "0.11.5", features = ["gnome_49"] }
+adw = { package = "libadwaita", version = "0.9.2", features = ["v1_9"] }
+relm4-macros = { version = "0.11", default-features = false }
