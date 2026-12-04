@@ -21,6 +21,7 @@ fn main() {
         .allowlist_var("MPV_.*")
         .opaque_type("mpv_handle")
         .opaque_type("mpv_render_context")
+        .prepend_enum_name(false)
         .derive_default(true)
         .impl_debug(true)
         .formatter(bindgen::Formatter::Prettyplease)

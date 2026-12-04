@@ -1,0 +1,10 @@
+[package]
+name = "mpv"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bumpalo = "3.20.4"
+mpv-sys = { path = "../mpv-sys" }
+serde = { version = "1.0.229", features = ["derive"] }
+thiserror = "2.0.21"
