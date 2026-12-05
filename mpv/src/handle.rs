@@ -153,5 +153,5 @@ fn test_mpv_get_property() {
     assert_eq!(PathBuf::new(), config_dir);
 
     let selected_color: String = client.get_property(c"osd-selected-color").unwrap();
-    assert_eq!(selected_color, "#FFFFFFF")
+    assert_eq!(selected_color, "#FFFABD2F")
 }
