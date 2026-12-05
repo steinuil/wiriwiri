@@ -3034,10 +3034,7 @@ impl SetProperty for VideoRotate {}
 pub struct VideoAspectOverride;
 
 impl Property for VideoAspectOverride {
-    // type: Aspect
-    // default_value: Some(Double(-2.0))
-    // choices: None
-    type Value = ();
+    type Value = f64;
 
     const NAME: &CStr = c"video-aspect-override";
 }
@@ -4312,10 +4309,7 @@ impl SetProperty for SubAssUseVideoData {}
 pub struct SubAssVideoAspectOverride;
 
 impl Property for SubAssVideoAspectOverride {
-    // type: Aspect
-    // default_value: Some(Double(0.0))
-    // choices: None
-    type Value = ();
+    type Value = f64;
 
     const NAME: &CStr = c"sub-ass-video-aspect-override";
 }

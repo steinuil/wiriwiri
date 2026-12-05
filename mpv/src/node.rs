@@ -142,12 +142,14 @@ impl<'de> de::Deserialize<'de> for Node<'static> {
             }
 
             fn visit_str<E: de::Error>(self, v: &str) -> Result<Self::Value, E> {
-                CString::new(v).map(Node::from).map_err(E::custom)
+                CString::new(v)
+                    .map(|s| Node::String(Cow::Owned(s)))
+                    .map_err(E::custom)
             }
 
             fn visit_bytes<E: de::Error>(self, v: &[u8]) -> Result<Self::Value, E> {
                 Ok(match CString::new(v) {
-                    Ok(s) => Node::from(s),
+                    Ok(s) => Node::String(Cow::Owned(s)),
                     Err(_) => Node::ByteArray(Cow::Owned(v.to_vec())),
                 })
             }

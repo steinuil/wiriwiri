@@ -77,7 +77,9 @@ fn main() {
         match (info.r#type.as_str(), &info.default_value, &info.choices) {
             ("Flag", None | Some(Node::Flag(_)), None) => println!("    type Value = bool;"),
 
-            ("Double", None | Some(Node::Double(_)), None) => println!("    type Value = f64;"),
+            ("Double" | "Aspect", None | Some(Node::Double(_)), None) => {
+                println!("    type Value = f64;")
+            }
 
             ("Float", None | Some(Node::Double(_)), None) => println!("    type Value = f32;"),
 
