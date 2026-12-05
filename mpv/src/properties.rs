@@ -2,7 +2,7 @@ use std::ffi::{CStr, CString};
 
 use serde::{Deserialize, Serialize};
 
-use crate::property::{Color, GetProperty, Property, SetProperty};
+use crate::property::{Color, DefaultOr, GetProperty, Property, SetProperty};
 
 pub struct Include;
 
@@ -410,7 +410,7 @@ pub enum Edition {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Number(i64),
 }
 
 impl Property for Edition {
@@ -464,7 +464,7 @@ pub enum Frames {
     #[serde(rename = "all")]
     All,
     #[serde(untagged)]
-    Value(i64),
+    Frames(i64),
 }
 
 impl Property for Frames {
@@ -587,7 +587,7 @@ pub enum AbLoopCount {
     #[serde(rename = "inf")]
     Inf,
     #[serde(untagged)]
-    Value(i64),
+    Times(i64),
 }
 
 impl Property for AbLoopCount {
@@ -605,7 +605,7 @@ pub enum PlaylistStart {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Index(i64),
 }
 
 impl Property for PlaylistStart {
@@ -701,7 +701,7 @@ pub enum Aid {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Id(i64),
 }
 
 impl Property for Aid {
@@ -721,7 +721,7 @@ pub enum Vid {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Id(i64),
 }
 
 impl Property for Vid {
@@ -741,7 +741,7 @@ pub enum Sid {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Id(i64),
 }
 
 impl Property for Sid {
@@ -761,7 +761,7 @@ pub enum SecondarySid {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Id(i64),
 }
 
 impl Property for SecondarySid {
@@ -935,7 +935,7 @@ pub enum HlsBitrate {
     #[serde(rename = "max")]
     Max,
     #[serde(untagged)]
-    Value(i64),
+    Rate(i64),
 }
 
 impl Property for HlsBitrate {
@@ -1705,7 +1705,7 @@ pub enum CursorAutohide {
     #[serde(rename = "always")]
     Always,
     #[serde(untagged)]
-    Value(i64),
+    AfterMs(i64),
 }
 
 impl Property for CursorAutohide {
@@ -1921,7 +1921,7 @@ pub enum LoopPlaylist {
     #[serde(rename = "force")]
     Force,
     #[serde(untagged)]
-    Value(i64),
+    Times(i64),
 }
 
 impl Property for LoopPlaylist {
@@ -1941,7 +1941,7 @@ pub enum LoopFile {
     #[serde(rename = "inf")]
     Inf,
     #[serde(untagged)]
-    Value(i64),
+    Times(i64),
 }
 
 impl Property for LoopFile {
@@ -2233,7 +2233,7 @@ pub enum Autosync {
     #[serde(rename = "no")]
     No,
     #[serde(untagged)]
-    Value(i64),
+    Factor(i64),
 }
 
 impl Property for Autosync {
@@ -2587,7 +2587,7 @@ pub enum DvdRegion {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Code(i64),
 }
 
 impl Property for DvdRegion {
@@ -3018,7 +3018,7 @@ pub enum VideoRotate {
     #[serde(rename = "no")]
     No,
     #[serde(untagged)]
-    Value(i64),
+    Degrees(i64),
 }
 
 impl Property for VideoRotate {
@@ -3506,7 +3506,7 @@ pub enum HwdecExtraFrames {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Frames(i64),
 }
 
 impl Property for HwdecExtraFrames {
@@ -3541,7 +3541,7 @@ pub enum HwdecSoftwareFallback {
     #[serde(rename = "yes")]
     Yes,
     #[serde(untagged)]
-    Value(i64),
+    AfterFrames(i64),
 }
 
 impl Property for HwdecSoftwareFallback {
@@ -5619,7 +5619,7 @@ pub enum PipewireBuffer {
     #[serde(rename = "native")]
     Native,
     #[serde(untagged)]
-    Value(i64),
+    Ms(i64),
 }
 
 impl Property for PipewireBuffer {
@@ -5679,7 +5679,7 @@ pub enum PulseBuffer {
     #[serde(rename = "native")]
     Native,
     #[serde(untagged)]
-    Value(i64),
+    Ms(i64),
 }
 
 impl Property for PulseBuffer {
@@ -6801,7 +6801,7 @@ pub enum OntopLevel {
     #[serde(rename = "desktop")]
     Desktop,
     #[serde(untagged)]
-    Value(i64),
+    Level(i64),
 }
 
 impl Property for OntopLevel {
@@ -7306,7 +7306,7 @@ pub enum Screen {
     #[serde(rename = "default")]
     Default,
     #[serde(untagged)]
-    Value(i64),
+    Number(i64),
 }
 
 impl Property for Screen {
@@ -7338,7 +7338,7 @@ pub enum FsScreen {
     #[serde(rename = "current")]
     Current,
     #[serde(untagged)]
-    Value(i64),
+    Number(i64),
 }
 
 impl Property for FsScreen {
@@ -8523,7 +8523,7 @@ pub enum VideoBackwardOverlap {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Keyframes(i64),
 }
 
 impl Property for VideoBackwardOverlap {
@@ -8541,7 +8541,7 @@ pub enum AudioBackwardOverlap {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Keyframes(i64),
 }
 
 impl Property for AudioBackwardOverlap {
@@ -8905,7 +8905,7 @@ pub enum TargetPeak {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Nits(i64),
 }
 
 impl Property for TargetPeak {
@@ -8923,7 +8923,7 @@ pub enum HdrReferenceWhite {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Nits(i64),
 }
 
 impl Property for HdrReferenceWhite {
@@ -8987,7 +8987,7 @@ pub enum TargetContrast {
     #[serde(rename = "inf")]
     Inf,
     #[serde(untagged)]
-    Value(i64),
+    Nits(i64),
 }
 
 impl Property for TargetContrast {
@@ -9053,10 +9053,7 @@ impl SetProperty for ToneMapping {}
 pub struct ToneMappingParam;
 
 impl Property for ToneMappingParam {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"tone-mapping-param";
 }
@@ -9358,10 +9355,7 @@ impl SetProperty for Scale {}
 pub struct ScaleParam1;
 
 impl Property for ScaleParam1 {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"scale-param1";
 }
@@ -9373,10 +9367,7 @@ impl SetProperty for ScaleParam1 {}
 pub struct ScaleParam2;
 
 impl Property for ScaleParam2 {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"scale-param2";
 }
@@ -9412,10 +9403,7 @@ impl SetProperty for ScaleTaper {}
 pub struct ScaleWparam;
 
 impl Property for ScaleWparam {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"scale-wparam";
 }
@@ -9607,10 +9595,7 @@ impl SetProperty for Dscale {}
 pub struct DscaleParam1;
 
 impl Property for DscaleParam1 {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"dscale-param1";
 }
@@ -9622,10 +9607,7 @@ impl SetProperty for DscaleParam1 {}
 pub struct DscaleParam2;
 
 impl Property for DscaleParam2 {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"dscale-param2";
 }
@@ -9661,10 +9643,7 @@ impl SetProperty for DscaleTaper {}
 pub struct DscaleWparam;
 
 impl Property for DscaleWparam {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"dscale-wparam";
 }
@@ -9856,10 +9835,7 @@ impl SetProperty for Cscale {}
 pub struct CscaleParam1;
 
 impl Property for CscaleParam1 {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"cscale-param1";
 }
@@ -9871,10 +9847,7 @@ impl SetProperty for CscaleParam1 {}
 pub struct CscaleParam2;
 
 impl Property for CscaleParam2 {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"cscale-param2";
 }
@@ -9910,10 +9883,7 @@ impl SetProperty for CscaleTaper {}
 pub struct CscaleWparam;
 
 impl Property for CscaleWparam {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"cscale-wparam";
 }
@@ -10083,10 +10053,7 @@ impl SetProperty for Tscale {}
 pub struct TscaleParam1;
 
 impl Property for TscaleParam1 {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"tscale-param1";
 }
@@ -10098,10 +10065,7 @@ impl SetProperty for TscaleParam1 {}
 pub struct TscaleParam2;
 
 impl Property for TscaleParam2 {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"tscale-param2";
 }
@@ -10137,10 +10101,7 @@ impl SetProperty for TscaleTaper {}
 pub struct TscaleWparam;
 
 impl Property for TscaleWparam {
-    // type: Float
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"tscale-wparam";
 }
@@ -10338,7 +10299,7 @@ pub enum DitherDepth {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Depth(i64),
 }
 
 impl Property for DitherDepth {
@@ -10783,7 +10744,7 @@ pub enum IccForceContrast {
     #[serde(rename = "inf")]
     Inf,
     #[serde(untagged)]
-    Value(i64),
+    Nits(i64),
 }
 
 impl Property for IccForceContrast {
@@ -10959,7 +10920,7 @@ pub enum SubHdrPeak {
     #[serde(rename = "sdr")]
     Sdr,
     #[serde(untagged)]
-    Value(i64),
+    Nits(i64),
 }
 
 impl Property for SubHdrPeak {
@@ -10983,7 +10944,7 @@ pub enum ImageSubsHdrPeak {
     #[serde(rename = "video-dynamic")]
     VideoDynamic,
     #[serde(untagged)]
-    Value(i64),
+    Nits(i64),
 }
 
 impl Property for ImageSubsHdrPeak {
@@ -11528,7 +11489,7 @@ pub enum DrmDrawPlane {
     #[serde(rename = "overlay")]
     Overlay,
     #[serde(untagged)]
-    Value(i64),
+    Index(i64),
 }
 
 impl Property for DrmDrawPlane {
@@ -11548,7 +11509,7 @@ pub enum DrmDrmprimeVideoPlane {
     #[serde(rename = "overlay")]
     Overlay,
     #[serde(untagged)]
-    Value(i64),
+    Index(i64),
 }
 
 impl Property for DrmDrmprimeVideoPlane {
@@ -11627,7 +11588,7 @@ pub enum CudaDecodeDevice {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Device(i64),
 }
 
 impl Property for CudaDecodeDevice {
@@ -11825,10 +11786,7 @@ impl SetProperty for ZimgScaler {}
 pub struct ZimgScalerParamA;
 
 impl Property for ZimgScalerParamA {
-    // type: Double
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f64>;
 
     const NAME: &CStr = c"zimg-scaler-param-a";
 }
@@ -11840,10 +11798,7 @@ impl SetProperty for ZimgScalerParamA {}
 pub struct ZimgScalerParamB;
 
 impl Property for ZimgScalerParamB {
-    // type: Double
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f64>;
 
     const NAME: &CStr = c"zimg-scaler-param-b";
 }
@@ -11881,10 +11836,7 @@ impl SetProperty for ZimgScalerChroma {}
 pub struct ZimgScalerChromaParamA;
 
 impl Property for ZimgScalerChromaParamA {
-    // type: Double
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f64>;
 
     const NAME: &CStr = c"zimg-scaler-chroma-param-a";
 }
@@ -11896,10 +11848,7 @@ impl SetProperty for ZimgScalerChromaParamA {}
 pub struct ZimgScalerChromaParamB;
 
 impl Property for ZimgScalerChromaParamB {
-    // type: Double
-    // default_value: Some(String("default"))
-    // choices: None
-    type Value = ();
+    type Value = DefaultOr<f64>;
 
     const NAME: &CStr = c"zimg-scaler-chroma-param-b";
 }
@@ -11947,7 +11896,7 @@ pub enum ZimgThreads {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Value(i64),
+    Threads(i64),
 }
 
 impl Property for ZimgThreads {

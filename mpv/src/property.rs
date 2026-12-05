@@ -74,3 +74,30 @@ impl<'de> Deserialize<'de> for Color {
         ))
     }
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub enum DefaultOr<T> {
+    #[serde(rename = "default")]
+    Default,
+
+    #[serde(untagged)]
+    Value(T),
+}
+
+impl<T> From<DefaultOr<T>> for Option<T> {
+    fn from(value: DefaultOr<T>) -> Self {
+        match value {
+            DefaultOr::Default => None,
+            DefaultOr::Value(v) => Some(v),
+        }
+    }
+}
+
+impl<T> From<Option<T>> for DefaultOr<T> {
+    fn from(value: Option<T>) -> Self {
+        match value {
+            Some(v) => DefaultOr::Value(v),
+            None => DefaultOr::Default,
+        }
+    }
+}

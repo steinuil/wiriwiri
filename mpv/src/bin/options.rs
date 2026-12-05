@@ -1,13 +1,13 @@
 use mpv::node::Node;
 use serde::Deserialize;
-use std::ffi::CString;
+use std::{borrow::Cow, ffi::CString};
 
 fn main() {
     println!("use std::ffi::{{CStr, CString}};");
     println!();
     println!("use serde::{{Deserialize, Serialize}};");
     println!();
-    println!("use crate::property::{{Color, GetProperty, Property, SetProperty}};");
+    println!("use crate::property::{{Color, DefaultOr, GetProperty, Property, SetProperty}};");
     println!();
 
     let mpv = mpv::handle::Builder::new().unwrap().build().unwrap();
@@ -59,7 +59,11 @@ fn main() {
 
                 if info.min.is_some() || info.max.is_some() {
                     println!("    #[serde(untagged)]");
-                    println!("    Value(i64),");
+                    let value_case = CHOICE_VALUE_CASE_NAMES
+                        .iter()
+                        .find_map(|(option, value_case)| (option == &name).then_some(*value_case))
+                        .unwrap_or("Value");
+                    println!("    {value_case}(i64),");
                 }
 
                 println!("}}");
@@ -81,7 +85,19 @@ fn main() {
                 println!("    type Value = f64;")
             }
 
+            ("Double", default, None)
+                if default == &Some(Node::String(Cow::Borrowed(c"default"))) =>
+            {
+                println!("    type Value = DefaultOr<f64>;")
+            }
+
             ("Float", None | Some(Node::Double(_)), None) => println!("    type Value = f32;"),
+
+            ("Float", default, None)
+                if default == &Some(Node::String(Cow::Borrowed(c"default"))) =>
+            {
+                println!("    type Value = DefaultOr<f32>;")
+            }
 
             ("Integer" | "Integer64", None | Some(Node::Int64(_)), None) => {
                 println!("    type Value = i64;")
@@ -96,7 +112,9 @@ fn main() {
             ("String list", None | Some(Node::Array(_)), None) => {
                 println!("    type Value = Vec<CString>;")
             }
+
             _ if is_enum => println!("    type Value = Self;"),
+
             _ => {
                 println!("    // type: {}", info.r#type);
                 println!("    // default_value: {:?}", info.default_value);
@@ -160,6 +178,44 @@ const CHOICE_RENAMES: &[(&str, &str, &str); 11] = &[
     ("curl-http-version", "2-prior-knowledge", "V2PriorKnowledge"),
     ("curl-http-version", "3", "V3"),
     ("curl-http-version", "3only", "V3Only"),
+];
+
+const CHOICE_VALUE_CASE_NAMES: &[(&str, &str); 35] = &[
+    ("hwdec-software-fallback", "AfterFrames"),
+    ("pipewire-buffer", "Ms"),
+    ("pulse-buffer", "Ms"),
+    ("ontop-level", "Level"),
+    ("screen", "Number"),
+    ("fs-screen", "Number"),
+    ("video-backward-overlap", "Keyframes"),
+    ("audio-backward-overlap", "Keyframes"),
+    ("target-peak", "Nits"),
+    ("hdr-reference-white", "Nits"),
+    ("target-contrast", "Nits"),
+    ("icc-force-contrast", "Nits"),
+    ("sub-hdr-peak", "Nits"),
+    ("image-subs-hdr-peak", "Nits"),
+    ("dither-depth", "Depth"),
+    ("drm-draw-plane", "Index"),
+    ("drm-drmprime-video-plane", "Index"),
+    ("cuda-decode-device", "Device"),
+    ("zimg-threads", "Threads"),
+    ("edition", "Number"),
+    ("frames", "Frames"),
+    ("hwdec-extra-frames", "Frames"),
+    ("ab-loop-count", "Times"),
+    ("loop-playlist", "Times"),
+    ("loop-file", "Times"),
+    ("playlist-start", "Index"),
+    ("aid", "Id"),
+    ("vid", "Id"),
+    ("sid", "Id"),
+    ("secondary-sid", "Id"),
+    ("hls-bitrate", "Rate"),
+    ("cursor-autohide", "AfterMs"),
+    ("autosync", "Factor"),
+    ("dvd-region", "Code"),
+    ("video-rotate", "Degrees"),
 ];
 
 const OPTION_BLOCKLIST: &[&str; 1] = &["playlist"];
