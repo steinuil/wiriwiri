@@ -5,6 +5,8 @@ use std::ffi::CString;
 fn main() {
     println!("use std::ffi::{{CStr, CString}};");
     println!();
+    println!("use serde::{{Deserialize, Serialize}};");
+    println!();
     println!("use crate::property::{{Color, GetProperty, Property, SetProperty}};");
     println!();
 
@@ -14,7 +16,7 @@ fn main() {
 
     for name in mpv.get_property::<Vec<String>>(c"options").unwrap() {
         // Skip commandline-only options
-        if !properties.contains(&name) {
+        if !properties.contains(&name) || OPTION_BLOCKLIST.contains(&name.as_str()) {
             continue;
         }
 
@@ -34,13 +36,14 @@ fn main() {
 
         let is_enum = match (info.r#type.as_str(), &info.choices) {
             ("Choice", Some(choices)) => {
+                println!("#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]");
                 println!("pub enum {camelized_name} {{");
                 for choice in choices {
                     if CHOICE_ALIASES.contains(&(&name, choice)) {
                         continue;
                     }
 
-                    println!("  // {}", choice);
+                    println!("    #[serde(rename = \"{choice}\")]");
                     if let Some(new_name) =
                         CHOICE_RENAMES
                             .iter()
@@ -48,11 +51,17 @@ fn main() {
                                 (option == &name && choice_name == choice).then_some(rename)
                             })
                     {
-                        println!("  {new_name},");
+                        println!("    {new_name},");
                     } else {
-                        println!("  {},", camelize(choice));
+                        println!("    {},", camelize(choice));
                     }
                 }
+
+                if info.min.is_some() || info.max.is_some() {
+                    println!("    #[serde(untagged)]");
+                    println!("    Value(i64),");
+                }
+
                 println!("}}");
 
                 true
@@ -67,14 +76,25 @@ fn main() {
         println!("impl Property for {camelized_name} {{");
         match (info.r#type.as_str(), &info.default_value, &info.choices) {
             ("Flag", None | Some(Node::Flag(_)), None) => println!("    type Value = bool;"),
+
             ("Double", None | Some(Node::Double(_)), None) => println!("    type Value = f64;"),
+
             ("Float", None | Some(Node::Double(_)), None) => println!("    type Value = f32;"),
-            ("Integer", None | Some(Node::Int64(_)), None) => println!("    type Value = i64;"),
-            ("Integer64", None | Some(Node::Int64(_)), None) => println!("    type Value = i64;"),
-            ("ByteSize", None | Some(Node::Int64(_)), None) => println!("    type Value = u32;"),
+
+            ("Integer" | "Integer64", None | Some(Node::Int64(_)), None) => {
+                println!("    type Value = i64;")
+            }
+
+            ("ByteSize", None | Some(Node::Int64(_)), None) => println!("    type Value = i64;"),
+
             ("String", None | Some(Node::String(_)), None) => println!("    type Value = CString;"),
+
             ("Color", None | Some(Node::String(_)), None) => println!("    type Value = Color;"),
-            _ if is_enum => println!("  type Value = Self;"),
+
+            ("String list", None | Some(Node::Array(_)), None) => {
+                println!("    type Value = Vec<CString>;")
+            }
+            _ if is_enum => println!("    type Value = Self;"),
             _ => {
                 println!("    // type: {}", info.r#type);
                 println!("    // default_value: {:?}", info.default_value);
@@ -91,6 +111,11 @@ fn main() {
             println!("impl GetProperty for {camelized_name} {{}}");
             println!();
         }
+
+        if !READ_ONLY_OPTIONS.contains(&name.as_str()) {
+            println!("impl SetProperty for {camelized_name} {{}}");
+            println!();
+        }
     }
 }
 
@@ -103,8 +128,8 @@ struct OptionInfo {
     // set_locally: bool,
     // expects_file: bool,
     default_value: Option<Node<'static>>,
-    // min: Option<f64>,
-    // max: Option<f64>,
+    min: Option<f64>,
+    max: Option<f64>,
     choices: Option<Vec<String>>,
 }
 
@@ -135,7 +160,11 @@ const CHOICE_RENAMES: &[(&str, &str, &str); 11] = &[
     ("curl-http-version", "3only", "V3Only"),
 ];
 
-const SET_ONLY_OPTIONS: &[&str; 3] = &["playlist", "include", "profile"];
+const OPTION_BLOCKLIST: &[&str; 1] = &["playlist"];
+
+const SET_ONLY_OPTIONS: &[&str; 2] = &["include", "profile"];
+
+const READ_ONLY_OPTIONS: &[&str; 1] = &["player-operation-mode"];
 
 fn camelize(s: &str) -> String {
     if s.is_empty() {
