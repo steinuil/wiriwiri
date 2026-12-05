@@ -2,7 +2,8 @@ use std::{ffi::CStr, path::Path, ptr::NonNull};
 
 use crate::{
     MpvError,
-    node::{self, MpvOwnedNode},
+    node::{self, MpvOwnedNode, NodeRef},
+    property::{GetProperty, SetProperty},
 };
 
 #[derive(Debug, thiserror::Error)]
@@ -59,6 +60,29 @@ impl Handle {
 
     pub fn get_time_us(&self) -> i64 {
         unsafe { mpv_sys::mpv_get_time_us(self.as_ptr()) }
+    }
+
+    pub fn get<T: GetProperty<Params = ()>>(&self) -> Result<T::Value, Error> {
+        let mut node = node::empty();
+
+        let res = MpvError::result(unsafe {
+            mpv_sys::mpv_get_property(
+                self.as_ptr(),
+                T::name(&()).as_ptr(),
+                mpv_sys::MPV_FORMAT_NODE,
+                (&raw mut node).cast(),
+            )
+        });
+
+        match res {
+            Ok(_) => {}
+            Err(MpvError::PropertyNotFound) => return Err(Error::PropertyNotFound),
+            Err(e) => panic!("unexpected error: {e}"),
+        }
+
+        Ok(unsafe { MpvOwnedNode::from_raw(node) }
+            .deserialize()
+            .unwrap())
     }
 
     pub fn get_property<T: serde::de::DeserializeOwned>(&self, name: &CStr) -> Result<T, Error> {
@@ -153,5 +177,21 @@ fn test_mpv_get_property() {
     assert_eq!(PathBuf::new(), config_dir);
 
     let selected_color: String = client.get_property(c"osd-selected-color").unwrap();
-    assert_eq!(selected_color, "#FFFABD2F")
+    assert_eq!(selected_color, "#FFFABD2F");
+
+    let selected_color = client
+        .get::<crate::options_generated::OsdSelectedColor>()
+        .unwrap();
+    assert_eq!(
+        selected_color,
+        crate::property::Color {
+            r: 0xFA,
+            g: 0xBD,
+            b: 0x2F,
+            alpha: 0xFF,
+        }
+    );
+
+    let duration = client.get::<crate::properties::Duration>().unwrap();
+    assert_eq!(duration, "");
 }
