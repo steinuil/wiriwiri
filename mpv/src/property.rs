@@ -29,6 +29,10 @@ impl Color {
             return None;
         }
 
+        if !c.bytes().skip(1).all(|b| b.is_ascii_hexdigit()) {
+            return None;
+        }
+
         let alpha = u8::from_str_radix(&c[1..3], 16).ok()?;
         let r = u8::from_str_radix(&c[3..5], 16).ok()?;
         let g = u8::from_str_radix(&c[5..7], 16).ok()?;
