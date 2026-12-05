@@ -410,7 +410,7 @@ pub enum Edition {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Number(i64),
+    Index(i64),
 }
 
 impl Property for Edition {
@@ -7306,7 +7306,7 @@ pub enum Screen {
     #[serde(rename = "default")]
     Default,
     #[serde(untagged)]
-    Number(i64),
+    Index(i64),
 }
 
 impl Property for Screen {
@@ -7338,7 +7338,7 @@ pub enum FsScreen {
     #[serde(rename = "current")]
     Current,
     #[serde(untagged)]
-    Number(i64),
+    Index(i64),
 }
 
 impl Property for FsScreen {
@@ -8987,7 +8987,7 @@ pub enum TargetContrast {
     #[serde(rename = "inf")]
     Inf,
     #[serde(untagged)]
-    Nits(i64),
+    Ratio(i64),
 }
 
 impl Property for TargetContrast {
@@ -10299,7 +10299,7 @@ pub enum DitherDepth {
     #[serde(rename = "auto")]
     Auto,
     #[serde(untagged)]
-    Depth(i64),
+    Bits(i64),
 }
 
 impl Property for DitherDepth {
@@ -10744,7 +10744,7 @@ pub enum IccForceContrast {
     #[serde(rename = "inf")]
     Inf,
     #[serde(untagged)]
-    Nits(i64),
+    Ratio(i64),
 }
 
 impl Property for IccForceContrast {
