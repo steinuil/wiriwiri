@@ -212,7 +212,7 @@ const CHOICE_VALUE_CASE_NAMES: &[(&str, &str); 35] = &[
     ("vid", "Id"),
     ("sid", "Id"),
     ("secondary-sid", "Id"),
-    ("hls-bitrate", "Rate"),
+    ("hls-bitrate", "Bitrate"),
     ("autosync", "Factor"),
     ("dvd-region", "Code"),
     ("video-rotate", "Degrees"),
