@@ -2,11 +2,11 @@ use std::ffi::{CStr, CString};
 
 use serde::{Deserialize, Serialize};
 
-use crate::property::{Color, DefaultOr, GetProperty, Property, SetProperty};
+use crate::property::{Color, DefaultOr, GetProperty, PlainProperty, SetProperty};
 
 pub struct Include;
 
-impl Property for Include {
+impl PlainProperty for Include {
     type Value = CString;
 
     const NAME: &CStr = c"include";
@@ -16,7 +16,7 @@ impl SetProperty for Include {}
 
 pub struct Profile;
 
-impl Property for Profile {
+impl PlainProperty for Profile {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"profile";
@@ -32,7 +32,7 @@ pub enum PlayerOperationMode {
     PseudoGui,
 }
 
-impl Property for PlayerOperationMode {
+impl PlainProperty for PlayerOperationMode {
     type Value = Self;
 
     const NAME: &CStr = c"player-operation-mode";
@@ -42,7 +42,7 @@ impl GetProperty for PlayerOperationMode {}
 
 pub struct Shuffle;
 
-impl Property for Shuffle {
+impl PlainProperty for Shuffle {
     type Value = bool;
 
     const NAME: &CStr = c"shuffle";
@@ -54,7 +54,7 @@ impl SetProperty for Shuffle {}
 
 pub struct Quiet;
 
-impl Property for Quiet {
+impl PlainProperty for Quiet {
     type Value = bool;
 
     const NAME: &CStr = c"quiet";
@@ -66,7 +66,7 @@ impl SetProperty for Quiet {}
 
 pub struct ReallyQuiet;
 
-impl Property for ReallyQuiet {
+impl PlainProperty for ReallyQuiet {
     type Value = bool;
 
     const NAME: &CStr = c"really-quiet";
@@ -78,7 +78,7 @@ impl SetProperty for ReallyQuiet {}
 
 pub struct Terminal;
 
-impl Property for Terminal {
+impl PlainProperty for Terminal {
     type Value = bool;
 
     const NAME: &CStr = c"terminal";
@@ -90,7 +90,7 @@ impl SetProperty for Terminal {}
 
 pub struct MsgLevel;
 
-impl Property for MsgLevel {
+impl PlainProperty for MsgLevel {
     // type: Output verbosity levels
     // default_value: Some(Map([]))
     // choices: None
@@ -105,7 +105,7 @@ impl SetProperty for MsgLevel {}
 
 pub struct DumpStats;
 
-impl Property for DumpStats {
+impl PlainProperty for DumpStats {
     type Value = CString;
 
     const NAME: &CStr = c"dump-stats";
@@ -117,7 +117,7 @@ impl SetProperty for DumpStats {}
 
 pub struct MsgColor;
 
-impl Property for MsgColor {
+impl PlainProperty for MsgColor {
     type Value = bool;
 
     const NAME: &CStr = c"msg-color";
@@ -129,7 +129,7 @@ impl SetProperty for MsgColor {}
 
 pub struct LogFile;
 
-impl Property for LogFile {
+impl PlainProperty for LogFile {
     type Value = CString;
 
     const NAME: &CStr = c"log-file";
@@ -141,7 +141,7 @@ impl SetProperty for LogFile {}
 
 pub struct MsgModule;
 
-impl Property for MsgModule {
+impl PlainProperty for MsgModule {
     type Value = bool;
 
     const NAME: &CStr = c"msg-module";
@@ -153,7 +153,7 @@ impl SetProperty for MsgModule {}
 
 pub struct MsgTime;
 
-impl Property for MsgTime {
+impl PlainProperty for MsgTime {
     type Value = bool;
 
     const NAME: &CStr = c"msg-time";
@@ -165,7 +165,7 @@ impl SetProperty for MsgTime {}
 
 pub struct MediaControls;
 
-impl Property for MediaControls {
+impl PlainProperty for MediaControls {
     type Value = bool;
 
     const NAME: &CStr = c"media-controls";
@@ -177,7 +177,7 @@ impl SetProperty for MediaControls {}
 
 pub struct Config;
 
-impl Property for Config {
+impl PlainProperty for Config {
     type Value = bool;
 
     const NAME: &CStr = c"config";
@@ -189,7 +189,7 @@ impl SetProperty for Config {}
 
 pub struct ConfigDir;
 
-impl Property for ConfigDir {
+impl PlainProperty for ConfigDir {
     type Value = CString;
 
     const NAME: &CStr = c"config-dir";
@@ -201,7 +201,7 @@ impl SetProperty for ConfigDir {}
 
 pub struct ResetOnNextFile;
 
-impl Property for ResetOnNextFile {
+impl PlainProperty for ResetOnNextFile {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"reset-on-next-file";
@@ -213,7 +213,7 @@ impl SetProperty for ResetOnNextFile {}
 
 pub struct Scripts;
 
-impl Property for Scripts {
+impl PlainProperty for Scripts {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"scripts";
@@ -225,7 +225,7 @@ impl SetProperty for Scripts {}
 
 pub struct ScriptOpts;
 
-impl Property for ScriptOpts {
+impl PlainProperty for ScriptOpts {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -240,7 +240,7 @@ impl SetProperty for ScriptOpts {}
 
 pub struct LoadScripts;
 
-impl Property for LoadScripts {
+impl PlainProperty for LoadScripts {
     type Value = bool;
 
     const NAME: &CStr = c"load-scripts";
@@ -252,7 +252,7 @@ impl SetProperty for LoadScripts {}
 
 pub struct JsMemoryReport;
 
-impl Property for JsMemoryReport {
+impl PlainProperty for JsMemoryReport {
     type Value = bool;
 
     const NAME: &CStr = c"js-memory-report";
@@ -264,7 +264,7 @@ impl SetProperty for JsMemoryReport {}
 
 pub struct Osc;
 
-impl Property for Osc {
+impl PlainProperty for Osc {
     type Value = bool;
 
     const NAME: &CStr = c"osc";
@@ -276,7 +276,7 @@ impl SetProperty for Osc {}
 
 pub struct Ytdl;
 
-impl Property for Ytdl {
+impl PlainProperty for Ytdl {
     type Value = bool;
 
     const NAME: &CStr = c"ytdl";
@@ -288,7 +288,7 @@ impl SetProperty for Ytdl {}
 
 pub struct YtdlFormat;
 
-impl Property for YtdlFormat {
+impl PlainProperty for YtdlFormat {
     type Value = CString;
 
     const NAME: &CStr = c"ytdl-format";
@@ -300,7 +300,7 @@ impl SetProperty for YtdlFormat {}
 
 pub struct YtdlRawOptions;
 
-impl Property for YtdlRawOptions {
+impl PlainProperty for YtdlRawOptions {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -315,7 +315,7 @@ impl SetProperty for YtdlRawOptions {}
 
 pub struct LoadStatsOverlay;
 
-impl Property for LoadStatsOverlay {
+impl PlainProperty for LoadStatsOverlay {
     type Value = bool;
 
     const NAME: &CStr = c"load-stats-overlay";
@@ -327,7 +327,7 @@ impl SetProperty for LoadStatsOverlay {}
 
 pub struct LoadConsole;
 
-impl Property for LoadConsole {
+impl PlainProperty for LoadConsole {
     type Value = bool;
 
     const NAME: &CStr = c"load-console";
@@ -347,7 +347,7 @@ pub enum LoadAutoProfiles {
     Auto,
 }
 
-impl Property for LoadAutoProfiles {
+impl PlainProperty for LoadAutoProfiles {
     type Value = Self;
 
     const NAME: &CStr = c"load-auto-profiles";
@@ -359,7 +359,7 @@ impl SetProperty for LoadAutoProfiles {}
 
 pub struct LoadSelect;
 
-impl Property for LoadSelect {
+impl PlainProperty for LoadSelect {
     type Value = bool;
 
     const NAME: &CStr = c"load-select";
@@ -371,7 +371,7 @@ impl SetProperty for LoadSelect {}
 
 pub struct LoadPositioning;
 
-impl Property for LoadPositioning {
+impl PlainProperty for LoadPositioning {
     type Value = bool;
 
     const NAME: &CStr = c"load-positioning";
@@ -383,7 +383,7 @@ impl SetProperty for LoadPositioning {}
 
 pub struct LoadCommands;
 
-impl Property for LoadCommands {
+impl PlainProperty for LoadCommands {
     type Value = bool;
 
     const NAME: &CStr = c"load-commands";
@@ -395,7 +395,7 @@ impl SetProperty for LoadCommands {}
 
 pub struct LoadContextMenu;
 
-impl Property for LoadContextMenu {
+impl PlainProperty for LoadContextMenu {
     type Value = bool;
 
     const NAME: &CStr = c"load-context-menu";
@@ -413,7 +413,7 @@ pub enum Edition {
     Index(i64),
 }
 
-impl Property for Edition {
+impl PlainProperty for Edition {
     type Value = Self;
 
     const NAME: &CStr = c"edition";
@@ -425,7 +425,7 @@ impl SetProperty for Edition {}
 
 pub struct FlattenEditions;
 
-impl Property for FlattenEditions {
+impl PlainProperty for FlattenEditions {
     type Value = bool;
 
     const NAME: &CStr = c"flatten-editions";
@@ -437,7 +437,7 @@ impl SetProperty for FlattenEditions {}
 
 pub struct DiscMenu;
 
-impl Property for DiscMenu {
+impl PlainProperty for DiscMenu {
     type Value = bool;
 
     const NAME: &CStr = c"disc-menu";
@@ -449,7 +449,7 @@ impl SetProperty for DiscMenu {}
 
 pub struct ShowDependentTracks;
 
-impl Property for ShowDependentTracks {
+impl PlainProperty for ShowDependentTracks {
     type Value = bool;
 
     const NAME: &CStr = c"show-dependent-tracks";
@@ -467,7 +467,7 @@ pub enum Frames {
     Frames(i64),
 }
 
-impl Property for Frames {
+impl PlainProperty for Frames {
     type Value = Self;
 
     const NAME: &CStr = c"frames";
@@ -479,7 +479,7 @@ impl SetProperty for Frames {}
 
 pub struct Start;
 
-impl Property for Start {
+impl PlainProperty for Start {
     // type: Relative time or percent position
     // default_value: Some(String("none"))
     // choices: None
@@ -494,7 +494,7 @@ impl SetProperty for Start {}
 
 pub struct End;
 
-impl Property for End {
+impl PlainProperty for End {
     // type: Relative time or percent position
     // default_value: Some(String("none"))
     // choices: None
@@ -509,7 +509,7 @@ impl SetProperty for End {}
 
 pub struct Length;
 
-impl Property for Length {
+impl PlainProperty for Length {
     // type: Relative time or percent position
     // default_value: Some(String("none"))
     // choices: None
@@ -530,7 +530,7 @@ pub enum PlayDirection {
     Backward,
 }
 
-impl Property for PlayDirection {
+impl PlainProperty for PlayDirection {
     type Value = Self;
 
     const NAME: &CStr = c"play-direction";
@@ -542,7 +542,7 @@ impl SetProperty for PlayDirection {}
 
 pub struct RebaseStartTime;
 
-impl Property for RebaseStartTime {
+impl PlainProperty for RebaseStartTime {
     type Value = bool;
 
     const NAME: &CStr = c"rebase-start-time";
@@ -554,7 +554,7 @@ impl SetProperty for RebaseStartTime {}
 
 pub struct AbLoopA;
 
-impl Property for AbLoopA {
+impl PlainProperty for AbLoopA {
     // type: Time
     // default_value: Some(String("no"))
     // choices: None
@@ -569,7 +569,7 @@ impl SetProperty for AbLoopA {}
 
 pub struct AbLoopB;
 
-impl Property for AbLoopB {
+impl PlainProperty for AbLoopB {
     // type: Time
     // default_value: Some(String("no"))
     // choices: None
@@ -590,7 +590,7 @@ pub enum AbLoopCount {
     Times(i64),
 }
 
-impl Property for AbLoopCount {
+impl PlainProperty for AbLoopCount {
     type Value = Self;
 
     const NAME: &CStr = c"ab-loop-count";
@@ -608,7 +608,7 @@ pub enum PlaylistStart {
     Index(i64),
 }
 
-impl Property for PlaylistStart {
+impl PlainProperty for PlaylistStart {
     type Value = Self;
 
     const NAME: &CStr = c"playlist-start";
@@ -628,7 +628,7 @@ pub enum PlaylistInheritOptions {
     Current,
 }
 
-impl Property for PlaylistInheritOptions {
+impl PlainProperty for PlaylistInheritOptions {
     type Value = Self;
 
     const NAME: &CStr = c"playlist-inherit-options";
@@ -640,7 +640,7 @@ impl SetProperty for PlaylistInheritOptions {}
 
 pub struct Pause;
 
-impl Property for Pause {
+impl PlainProperty for Pause {
     type Value = bool;
 
     const NAME: &CStr = c"pause";
@@ -660,7 +660,7 @@ pub enum KeepOpen {
     Always,
 }
 
-impl Property for KeepOpen {
+impl PlainProperty for KeepOpen {
     type Value = Self;
 
     const NAME: &CStr = c"keep-open";
@@ -672,7 +672,7 @@ impl SetProperty for KeepOpen {}
 
 pub struct KeepOpenPause;
 
-impl Property for KeepOpenPause {
+impl PlainProperty for KeepOpenPause {
     type Value = bool;
 
     const NAME: &CStr = c"keep-open-pause";
@@ -684,7 +684,7 @@ impl SetProperty for KeepOpenPause {}
 
 pub struct ImageDisplayDuration;
 
-impl Property for ImageDisplayDuration {
+impl PlainProperty for ImageDisplayDuration {
     type Value = f64;
 
     const NAME: &CStr = c"image-display-duration";
@@ -704,7 +704,7 @@ pub enum Aid {
     Id(i64),
 }
 
-impl Property for Aid {
+impl PlainProperty for Aid {
     type Value = Self;
 
     const NAME: &CStr = c"aid";
@@ -724,7 +724,7 @@ pub enum Vid {
     Id(i64),
 }
 
-impl Property for Vid {
+impl PlainProperty for Vid {
     type Value = Self;
 
     const NAME: &CStr = c"vid";
@@ -744,7 +744,7 @@ pub enum Sid {
     Id(i64),
 }
 
-impl Property for Sid {
+impl PlainProperty for Sid {
     type Value = Self;
 
     const NAME: &CStr = c"sid";
@@ -764,7 +764,7 @@ pub enum SecondarySid {
     Id(i64),
 }
 
-impl Property for SecondarySid {
+impl PlainProperty for SecondarySid {
     type Value = Self;
 
     const NAME: &CStr = c"secondary-sid";
@@ -776,7 +776,7 @@ impl SetProperty for SecondarySid {}
 
 pub struct Alang;
 
-impl Property for Alang {
+impl PlainProperty for Alang {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"alang";
@@ -788,7 +788,7 @@ impl SetProperty for Alang {}
 
 pub struct Slang;
 
-impl Property for Slang {
+impl PlainProperty for Slang {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"slang";
@@ -800,7 +800,7 @@ impl SetProperty for Slang {}
 
 pub struct Vlang;
 
-impl Property for Vlang {
+impl PlainProperty for Vlang {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"vlang";
@@ -812,7 +812,7 @@ impl SetProperty for Vlang {}
 
 pub struct TrackAutoSelection;
 
-impl Property for TrackAutoSelection {
+impl PlainProperty for TrackAutoSelection {
     type Value = bool;
 
     const NAME: &CStr = c"track-auto-selection";
@@ -832,7 +832,7 @@ pub enum SubsWithMatchingAudio {
     Yes,
 }
 
-impl Property for SubsWithMatchingAudio {
+impl PlainProperty for SubsWithMatchingAudio {
     type Value = Self;
 
     const NAME: &CStr = c"subs-with-matching-audio";
@@ -844,7 +844,7 @@ impl SetProperty for SubsWithMatchingAudio {}
 
 pub struct SubsMatchOsLanguage;
 
-impl Property for SubsMatchOsLanguage {
+impl PlainProperty for SubsMatchOsLanguage {
     type Value = bool;
 
     const NAME: &CStr = c"subs-match-os-language";
@@ -864,7 +864,7 @@ pub enum SubsFallback {
     Yes,
 }
 
-impl Property for SubsFallback {
+impl PlainProperty for SubsFallback {
     type Value = Self;
 
     const NAME: &CStr = c"subs-fallback";
@@ -884,7 +884,7 @@ pub enum SubsFallbackForced {
     Always,
 }
 
-impl Property for SubsFallbackForced {
+impl PlainProperty for SubsFallbackForced {
     type Value = Self;
 
     const NAME: &CStr = c"subs-fallback-forced";
@@ -896,7 +896,7 @@ impl SetProperty for SubsFallbackForced {}
 
 pub struct LavfiComplex;
 
-impl Property for LavfiComplex {
+impl PlainProperty for LavfiComplex {
     type Value = CString;
 
     const NAME: &CStr = c"lavfi-complex";
@@ -916,7 +916,7 @@ pub enum AudioDisplay {
     ExternalFirst,
 }
 
-impl Property for AudioDisplay {
+impl PlainProperty for AudioDisplay {
     type Value = Self;
 
     const NAME: &CStr = c"audio-display";
@@ -935,10 +935,10 @@ pub enum HlsBitrate {
     #[serde(rename = "max")]
     Max,
     #[serde(untagged)]
-    Rate(i64),
+    Bitrate(i64),
 }
 
-impl Property for HlsBitrate {
+impl PlainProperty for HlsBitrate {
     type Value = Self;
 
     const NAME: &CStr = c"hls-bitrate";
@@ -950,7 +950,7 @@ impl SetProperty for HlsBitrate {}
 
 pub struct DisplayTags;
 
-impl Property for DisplayTags {
+impl PlainProperty for DisplayTags {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"display-tags";
@@ -962,7 +962,7 @@ impl SetProperty for DisplayTags {}
 
 pub struct Demuxer;
 
-impl Property for Demuxer {
+impl PlainProperty for Demuxer {
     type Value = CString;
 
     const NAME: &CStr = c"demuxer";
@@ -974,7 +974,7 @@ impl SetProperty for Demuxer {}
 
 pub struct AudioDemuxer;
 
-impl Property for AudioDemuxer {
+impl PlainProperty for AudioDemuxer {
     type Value = CString;
 
     const NAME: &CStr = c"audio-demuxer";
@@ -986,7 +986,7 @@ impl SetProperty for AudioDemuxer {}
 
 pub struct SubDemuxer;
 
-impl Property for SubDemuxer {
+impl PlainProperty for SubDemuxer {
     type Value = CString;
 
     const NAME: &CStr = c"sub-demuxer";
@@ -998,7 +998,7 @@ impl SetProperty for SubDemuxer {}
 
 pub struct DemuxerThread;
 
-impl Property for DemuxerThread {
+impl PlainProperty for DemuxerThread {
     type Value = bool;
 
     const NAME: &CStr = c"demuxer-thread";
@@ -1010,7 +1010,7 @@ impl SetProperty for DemuxerThread {}
 
 pub struct DemuxerTerminationTimeout;
 
-impl Property for DemuxerTerminationTimeout {
+impl PlainProperty for DemuxerTerminationTimeout {
     type Value = f64;
 
     const NAME: &CStr = c"demuxer-termination-timeout";
@@ -1022,7 +1022,7 @@ impl SetProperty for DemuxerTerminationTimeout {}
 
 pub struct DemuxerCacheWait;
 
-impl Property for DemuxerCacheWait {
+impl PlainProperty for DemuxerCacheWait {
     type Value = bool;
 
     const NAME: &CStr = c"demuxer-cache-wait";
@@ -1034,7 +1034,7 @@ impl SetProperty for DemuxerCacheWait {}
 
 pub struct PrefetchPlaylist;
 
-impl Property for PrefetchPlaylist {
+impl PlainProperty for PrefetchPlaylist {
     type Value = bool;
 
     const NAME: &CStr = c"prefetch-playlist";
@@ -1046,7 +1046,7 @@ impl SetProperty for PrefetchPlaylist {}
 
 pub struct CachePause;
 
-impl Property for CachePause {
+impl PlainProperty for CachePause {
     type Value = bool;
 
     const NAME: &CStr = c"cache-pause";
@@ -1058,7 +1058,7 @@ impl SetProperty for CachePause {}
 
 pub struct CachePauseInitial;
 
-impl Property for CachePauseInitial {
+impl PlainProperty for CachePauseInitial {
     type Value = bool;
 
     const NAME: &CStr = c"cache-pause-initial";
@@ -1070,7 +1070,7 @@ impl SetProperty for CachePauseInitial {}
 
 pub struct CachePauseWait;
 
-impl Property for CachePauseWait {
+impl PlainProperty for CachePauseWait {
     type Value = f32;
 
     const NAME: &CStr = c"cache-pause-wait";
@@ -1082,7 +1082,7 @@ impl SetProperty for CachePauseWait {}
 
 pub struct Mc;
 
-impl Property for Mc {
+impl PlainProperty for Mc {
     type Value = f32;
 
     const NAME: &CStr = c"mc";
@@ -1094,7 +1094,7 @@ impl SetProperty for Mc {}
 
 pub struct AudioSamplerate;
 
-impl Property for AudioSamplerate {
+impl PlainProperty for AudioSamplerate {
     type Value = i64;
 
     const NAME: &CStr = c"audio-samplerate";
@@ -1106,7 +1106,7 @@ impl SetProperty for AudioSamplerate {}
 
 pub struct AudioChannels;
 
-impl Property for AudioChannels {
+impl PlainProperty for AudioChannels {
     // type: Audio channels or channel map
     // default_value: Some(String("auto-safe"))
     // choices: None
@@ -1121,7 +1121,7 @@ impl SetProperty for AudioChannels {}
 
 pub struct AudioFormat;
 
-impl Property for AudioFormat {
+impl PlainProperty for AudioFormat {
     // type: Audio format
     // default_value: Some(String("no"))
     // choices: None
@@ -1136,7 +1136,7 @@ impl SetProperty for AudioFormat {}
 
 pub struct Speed;
 
-impl Property for Speed {
+impl PlainProperty for Speed {
     type Value = f64;
 
     const NAME: &CStr = c"speed";
@@ -1148,7 +1148,7 @@ impl SetProperty for Speed {}
 
 pub struct Pitch;
 
-impl Property for Pitch {
+impl PlainProperty for Pitch {
     type Value = f64;
 
     const NAME: &CStr = c"pitch";
@@ -1160,7 +1160,7 @@ impl SetProperty for Pitch {}
 
 pub struct AudioPitchCorrection;
 
-impl Property for AudioPitchCorrection {
+impl PlainProperty for AudioPitchCorrection {
     type Value = bool;
 
     const NAME: &CStr = c"audio-pitch-correction";
@@ -1172,7 +1172,7 @@ impl SetProperty for AudioPitchCorrection {}
 
 pub struct AudioDelay;
 
-impl Property for AudioDelay {
+impl PlainProperty for AudioDelay {
     type Value = f64;
 
     const NAME: &CStr = c"audio-delay";
@@ -1184,7 +1184,7 @@ impl SetProperty for AudioDelay {}
 
 pub struct Af;
 
-impl Property for Af {
+impl PlainProperty for Af {
     // type: Object settings list
     // default_value: Some(Array([]))
     // choices: Some(["lavfi", "lavfi-bridge", "scaletempo", "scaletempo2", "lavfi-tempo", "format", "rubberband", "lavcac3enc", "drop", "abench", "acompressor", "acontrast", "acopy", "acue", "acrossfade", "acrossover", "acrusher", "adeclick", "adeclip", "adecorrelate", "adelay", "adenorm", "aderivative", "adrc", "adynamicequalizer", "adynamicsmooth", "aecho", "aemphasis", "aeval", "aexciter", "afade", "afftdn", "afftfilt", "afir", "aformat", "afreqshift", "afwtdn", "agate", "aiir", "aintegral", "ainterleave", "alatency", "alimiter", "allpass", "aloop", "amerge", "ametadata", "amix", "anequalizer", "anlmdn", "anull", "apad", "aperms", "aphaser", "aphaseshift", "apsyclip", "apulsator", "arealtime", "aresample", "areverse", "arnndn", "asegment", "aselect", "asendcmd", "asetnsamples", "asetpts", "asetrate", "asettb", "ashowinfo", "asidedata", "asoftclip", "aspectralstats", "asplit", "astats", "astreamselect", "asubboost", "asubcut", "asupercut", "asuperpass", "asuperstop", "atempo", "atilt", "atrim", "bandpass", "bandreject", "bass", "biquad", "channelmap", "channelsplit", "chorus", "compand", "compensationdelay", "crossfeed", "crystalizer", "dcshift", "deesser", "dialoguenhance", "drmeter", "dynaudnorm", "earwax", "ebur128", "equalizer", "extrastereo", "firequalizer", "flanger", "haas", "hdcd", "headphone", "highpass", "highshelf", "join", "loudnorm", "lowpass", "lowshelf", "mcompand", "pan", "replaygain", "rubberband", "silencedetect", "silenceremove", "speechnorm", "stereotools", "stereowiden", "superequalizer", "surround", "tiltshelf", "treble", "tremolo", "vibrato", "virtualbass", "volume", "volumedetect", "streamselect", "aphasemeter", "concat"])
@@ -1199,7 +1199,7 @@ impl SetProperty for Af {}
 
 pub struct Vf;
 
-impl Property for Vf {
+impl PlainProperty for Vf {
     // type: Object settings list
     // default_value: Some(Array([]))
     // choices: Some(["format", "lavfi", "lavfi-bridge", "sub", "fingerprint", "vdpaupp", "vavpp", "gpu", "astreamselect", "addroi", "alphaextract", "amplify", "ass", "atadenoise", "avgblur", "avgblur_opencl", "backgroundkey", "bbox", "bench", "bilateral", "bilateral_cuda", "bitplanenoise", "blackdetect", "blackframe", "blockdetect", "blurdetect", "bm3d", "boxblur", "boxblur_opencl", "bwdif", "bwdif_cuda", "cas", "ccrepack", "chromahold", "chromakey", "chromakey_cuda", "chromanr", "chromashift", "ciescope", "codecview", "colorbalance", "colorchannelmixer", "colorcontrast", "colorcorrect", "colordetect", "colorize", "colorkey", "colorkey_opencl", "colorhold", "colorlevels", "colormatrix", "colorspace", "colorspace_cuda", "colortemperature", "convolution", "convolution_opencl", "copy", "cover_rect", "crop", "cropdetect", "cue", "curves", "datascope", "dblur", "dctdnoiz", "deband", "deblock", "decimate", "dedot", "deflate", "deflicker", "deinterlace_vaapi", "dejudder", "delogo", "denoise_vaapi", "deshake", "deshake_opencl", "despill", "detelecine", "dilation", "dilation_opencl", "doubleweave", "drawbox", "drawgraph", "drawgrid", "drawtext", "edgedetect", "elbg", "entropy", "epx", "eq", "erosion", "erosion_opencl", "estdif", "exposure", "extractplanes", "fade", "fftdnoiz", "fftfilt", "field", "fieldhint", "fieldmatch", "fieldorder", "fillborders", "find_rect", "floodfill", "format", "fps", "framerate", "framestep", "freezedetect", "fspp", "fsync", "gblur", "geq", "gradfun", "graphmonitor", "grayworld", "greyedge", "guided", "hflip", "histeq", "histogram", "hqdn3d", "hqx", "hstack", "hsvhold", "hsvkey", "hue", "huesaturation", "hwdownload", "hwmap", "hwupload", "hwupload_cuda", "idet", "il", "inflate", "interlace", "interleave", "kerndeint", "kirsch", "lagfun", "latency", "lenscorrection", "limitdiff", "limiter", "loop", "lumakey", "lut", "lut1d", "lut3d", "lutrgb", "lutyuv", "maskfun", "mcdeint", "median", "mergeplanes", "mestimate", "metadata", "minterpolate", "mix", "monochrome", "mpdecimate", "negate", "nlmeans", "nlmeans_opencl", "nnedi", "noformat", "noise", "normalize", "null", "oscilloscope", "owdenoise", "pad", "pad_cuda", "pad_opencl", "palettegen", "perms", "perspective", "phase", "photosensitivity", "pixdesctest", "pixelize", "pixscope", "pp7", "premultiply", "premultiply_dynamic", "prewitt", "prewitt_opencl", "procamp_vaapi", "program_opencl", "pseudocolor", "pullup", "qp", "random", "readeia608", "readvitc", "realtime", "removegrain", "removelogo", "repeatfields", "reverse", "rgbashift", "roberts", "roberts_opencl", "rotate", "sab", "scale", "vpp_amf", "sr_amf", "scale_cuda", "scale_vaapi", "scdet", "scharr", "scroll", "segment", "select", "selectivecolor", "sendcmd", "separatefields", "setdar", "setfield", "setparams", "setpts", "setrange", "setsar", "settb", "sharpness_vaapi", "shear", "showinfo", "showpalette", "shuffleframes", "shufflepixels", "shuffleplanes", "sidedata", "signalstats", "signature", "siti", "smartblur", "sobel", "sobel_opencl", "split", "spp", "stereo3d", "streamselect", "subtitles", "super2xsai", "swaprect", "swapuv", "tblend", "telecine", "thistogram", "thumbnail", "thumbnail_cuda", "tile", "tiltandshift", "tinterlace", "tlut2", "tmedian", "tmidequalizer", "tmix", "tonemap", "tonemap_opencl", "tonemap_vaapi", "tpad", "transpose", "transpose_cuda", "transpose_opencl", "transpose_vaapi", "trim", "unpremultiply", "unsharp", "unsharp_opencl", "untile", "uspp", "v360", "vaguedenoiser", "vectorscope", "vflip", "vfrdet", "vibrance", "vidstabdetect", "vidstabtransform", "vignette", "vmafmotion", "vstack", "w3fdif", "waveform", "weave", "xbr", "xmedian", "xstack", "yadif", "yadif_cuda", "yaepblur", "zoompan", "zscale", "hstack_vaapi", "vstack_vaapi", "xstack_vaapi", "pad_vaapi", "drawbox_vaapi", "concat"])
@@ -1214,7 +1214,7 @@ impl SetProperty for Vf {}
 
 pub struct SubFiles;
 
-impl Property for SubFiles {
+impl PlainProperty for SubFiles {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"sub-files";
@@ -1226,7 +1226,7 @@ impl SetProperty for SubFiles {}
 
 pub struct AudioFiles;
 
-impl Property for AudioFiles {
+impl PlainProperty for AudioFiles {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"audio-files";
@@ -1238,7 +1238,7 @@ impl SetProperty for AudioFiles {}
 
 pub struct CoverArtFiles;
 
-impl Property for CoverArtFiles {
+impl PlainProperty for CoverArtFiles {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"cover-art-files";
@@ -1250,7 +1250,7 @@ impl SetProperty for CoverArtFiles {}
 
 pub struct SubFilePaths;
 
-impl Property for SubFilePaths {
+impl PlainProperty for SubFilePaths {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"sub-file-paths";
@@ -1262,7 +1262,7 @@ impl SetProperty for SubFilePaths {}
 
 pub struct AudioFilePaths;
 
-impl Property for AudioFilePaths {
+impl PlainProperty for AudioFilePaths {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"audio-file-paths";
@@ -1274,7 +1274,7 @@ impl SetProperty for AudioFilePaths {}
 
 pub struct ExternalFiles;
 
-impl Property for ExternalFiles {
+impl PlainProperty for ExternalFiles {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"external-files";
@@ -1286,7 +1286,7 @@ impl SetProperty for ExternalFiles {}
 
 pub struct AutoloadFiles;
 
-impl Property for AutoloadFiles {
+impl PlainProperty for AutoloadFiles {
     type Value = bool;
 
     const NAME: &CStr = c"autoload-files";
@@ -1308,7 +1308,7 @@ pub enum SubAuto {
     All,
 }
 
-impl Property for SubAuto {
+impl PlainProperty for SubAuto {
     type Value = Self;
 
     const NAME: &CStr = c"sub-auto";
@@ -1320,7 +1320,7 @@ impl SetProperty for SubAuto {}
 
 pub struct SubAutoExts;
 
-impl Property for SubAutoExts {
+impl PlainProperty for SubAutoExts {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"sub-auto-exts";
@@ -1342,7 +1342,7 @@ pub enum AudioFileAuto {
     All,
 }
 
-impl Property for AudioFileAuto {
+impl PlainProperty for AudioFileAuto {
     type Value = Self;
 
     const NAME: &CStr = c"audio-file-auto";
@@ -1354,7 +1354,7 @@ impl SetProperty for AudioFileAuto {}
 
 pub struct AudioExts;
 
-impl Property for AudioExts {
+impl PlainProperty for AudioExts {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"audio-exts";
@@ -1376,7 +1376,7 @@ pub enum CoverArtAuto {
     All,
 }
 
-impl Property for CoverArtAuto {
+impl PlainProperty for CoverArtAuto {
     type Value = Self;
 
     const NAME: &CStr = c"cover-art-auto";
@@ -1388,7 +1388,7 @@ impl SetProperty for CoverArtAuto {}
 
 pub struct ImageExts;
 
-impl Property for ImageExts {
+impl PlainProperty for ImageExts {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"image-exts";
@@ -1400,7 +1400,7 @@ impl SetProperty for ImageExts {}
 
 pub struct CoverArtWhitelist;
 
-impl Property for CoverArtWhitelist {
+impl PlainProperty for CoverArtWhitelist {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"cover-art-whitelist";
@@ -1412,7 +1412,7 @@ impl SetProperty for CoverArtWhitelist {}
 
 pub struct VideoExts;
 
-impl Property for VideoExts {
+impl PlainProperty for VideoExts {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"video-exts";
@@ -1424,7 +1424,7 @@ impl SetProperty for VideoExts {}
 
 pub struct ArchiveExts;
 
-impl Property for ArchiveExts {
+impl PlainProperty for ArchiveExts {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"archive-exts";
@@ -1436,7 +1436,7 @@ impl SetProperty for ArchiveExts {}
 
 pub struct PlaylistExts;
 
-impl Property for PlaylistExts {
+impl PlainProperty for PlaylistExts {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"playlist-exts";
@@ -1448,7 +1448,7 @@ impl SetProperty for PlaylistExts {}
 
 pub struct OsdBar;
 
-impl Property for OsdBar {
+impl PlainProperty for OsdBar {
     type Value = bool;
 
     const NAME: &CStr = c"osd-bar";
@@ -1460,7 +1460,7 @@ impl SetProperty for OsdBar {}
 
 pub struct AudioExclusive;
 
-impl Property for AudioExclusive {
+impl PlainProperty for AudioExclusive {
     type Value = bool;
 
     const NAME: &CStr = c"audio-exclusive";
@@ -1472,7 +1472,7 @@ impl SetProperty for AudioExclusive {}
 
 pub struct AudioFallbackToNull;
 
-impl Property for AudioFallbackToNull {
+impl PlainProperty for AudioFallbackToNull {
     type Value = bool;
 
     const NAME: &CStr = c"audio-fallback-to-null";
@@ -1484,7 +1484,7 @@ impl SetProperty for AudioFallbackToNull {}
 
 pub struct AudioStreamSilence;
 
-impl Property for AudioStreamSilence {
+impl PlainProperty for AudioStreamSilence {
     type Value = bool;
 
     const NAME: &CStr = c"audio-stream-silence";
@@ -1496,7 +1496,7 @@ impl SetProperty for AudioStreamSilence {}
 
 pub struct AudioWaitOpen;
 
-impl Property for AudioWaitOpen {
+impl PlainProperty for AudioWaitOpen {
     type Value = f32;
 
     const NAME: &CStr = c"audio-wait-open";
@@ -1516,7 +1516,7 @@ pub enum ForceWindow {
     Immediate,
 }
 
-impl Property for ForceWindow {
+impl PlainProperty for ForceWindow {
     type Value = Self;
 
     const NAME: &CStr = c"force-window";
@@ -1528,7 +1528,7 @@ impl SetProperty for ForceWindow {}
 
 pub struct VolumeMax;
 
-impl Property for VolumeMax {
+impl PlainProperty for VolumeMax {
     type Value = f32;
 
     const NAME: &CStr = c"volume-max";
@@ -1540,7 +1540,7 @@ impl SetProperty for VolumeMax {}
 
 pub struct Volume;
 
-impl Property for Volume {
+impl PlainProperty for Volume {
     type Value = f32;
 
     const NAME: &CStr = c"volume";
@@ -1552,7 +1552,7 @@ impl SetProperty for Volume {}
 
 pub struct VolumeGainMax;
 
-impl Property for VolumeGainMax {
+impl PlainProperty for VolumeGainMax {
     type Value = f32;
 
     const NAME: &CStr = c"volume-gain-max";
@@ -1564,7 +1564,7 @@ impl SetProperty for VolumeGainMax {}
 
 pub struct VolumeGainMin;
 
-impl Property for VolumeGainMin {
+impl PlainProperty for VolumeGainMin {
     type Value = f32;
 
     const NAME: &CStr = c"volume-gain-min";
@@ -1576,7 +1576,7 @@ impl SetProperty for VolumeGainMin {}
 
 pub struct VolumeGain;
 
-impl Property for VolumeGain {
+impl PlainProperty for VolumeGain {
     type Value = f32;
 
     const NAME: &CStr = c"volume-gain";
@@ -1588,7 +1588,7 @@ impl SetProperty for VolumeGain {}
 
 pub struct Mute;
 
-impl Property for Mute {
+impl PlainProperty for Mute {
     type Value = bool;
 
     const NAME: &CStr = c"mute";
@@ -1608,7 +1608,7 @@ pub enum Replaygain {
     Album,
 }
 
-impl Property for Replaygain {
+impl PlainProperty for Replaygain {
     type Value = Self;
 
     const NAME: &CStr = c"replaygain";
@@ -1620,7 +1620,7 @@ impl SetProperty for Replaygain {}
 
 pub struct ReplaygainPreamp;
 
-impl Property for ReplaygainPreamp {
+impl PlainProperty for ReplaygainPreamp {
     type Value = f32;
 
     const NAME: &CStr = c"replaygain-preamp";
@@ -1632,7 +1632,7 @@ impl SetProperty for ReplaygainPreamp {}
 
 pub struct ReplaygainClip;
 
-impl Property for ReplaygainClip {
+impl PlainProperty for ReplaygainClip {
     type Value = bool;
 
     const NAME: &CStr = c"replaygain-clip";
@@ -1644,7 +1644,7 @@ impl SetProperty for ReplaygainClip {}
 
 pub struct ReplaygainFallback;
 
-impl Property for ReplaygainFallback {
+impl PlainProperty for ReplaygainFallback {
     type Value = f32;
 
     const NAME: &CStr = c"replaygain-fallback";
@@ -1664,7 +1664,7 @@ pub enum GaplessAudio {
     Weak,
 }
 
-impl Property for GaplessAudio {
+impl PlainProperty for GaplessAudio {
     type Value = Self;
 
     const NAME: &CStr = c"gapless-audio";
@@ -1676,7 +1676,7 @@ impl SetProperty for GaplessAudio {}
 
 pub struct Title;
 
-impl Property for Title {
+impl PlainProperty for Title {
     type Value = CString;
 
     const NAME: &CStr = c"title";
@@ -1688,7 +1688,7 @@ impl SetProperty for Title {}
 
 pub struct ForceMediaTitle;
 
-impl Property for ForceMediaTitle {
+impl PlainProperty for ForceMediaTitle {
     type Value = CString;
 
     const NAME: &CStr = c"force-media-title";
@@ -1708,7 +1708,7 @@ pub enum CursorAutohide {
     AfterMs(i64),
 }
 
-impl Property for CursorAutohide {
+impl PlainProperty for CursorAutohide {
     type Value = Self;
 
     const NAME: &CStr = c"cursor-autohide";
@@ -1720,7 +1720,7 @@ impl SetProperty for CursorAutohide {}
 
 pub struct CursorAutohideFsOnly;
 
-impl Property for CursorAutohideFsOnly {
+impl PlainProperty for CursorAutohideFsOnly {
     type Value = bool;
 
     const NAME: &CStr = c"cursor-autohide-fs-only";
@@ -1740,7 +1740,7 @@ pub enum StopScreensaver {
     Always,
 }
 
-impl Property for StopScreensaver {
+impl PlainProperty for StopScreensaver {
     type Value = Self;
 
     const NAME: &CStr = c"stop-screensaver";
@@ -1752,7 +1752,7 @@ impl SetProperty for StopScreensaver {}
 
 pub struct UseFiledirConf;
 
-impl Property for UseFiledirConf {
+impl PlainProperty for UseFiledirConf {
     type Value = bool;
 
     const NAME: &CStr = c"use-filedir-conf";
@@ -1774,7 +1774,7 @@ pub enum OsdLevel {
     Level3,
 }
 
-impl Property for OsdLevel {
+impl PlainProperty for OsdLevel {
     type Value = Self;
 
     const NAME: &CStr = c"osd-level";
@@ -1796,7 +1796,7 @@ pub enum OsdOnSeek {
     MsgBar,
 }
 
-impl Property for OsdOnSeek {
+impl PlainProperty for OsdOnSeek {
     type Value = Self;
 
     const NAME: &CStr = c"osd-on-seek";
@@ -1808,7 +1808,7 @@ impl SetProperty for OsdOnSeek {}
 
 pub struct OsdDuration;
 
-impl Property for OsdDuration {
+impl PlainProperty for OsdDuration {
     type Value = i64;
 
     const NAME: &CStr = c"osd-duration";
@@ -1820,7 +1820,7 @@ impl SetProperty for OsdDuration {}
 
 pub struct OsdFractions;
 
-impl Property for OsdFractions {
+impl PlainProperty for OsdFractions {
     type Value = bool;
 
     const NAME: &CStr = c"osd-fractions";
@@ -1832,7 +1832,7 @@ impl SetProperty for OsdFractions {}
 
 pub struct Sstep;
 
-impl Property for Sstep {
+impl PlainProperty for Sstep {
     type Value = f64;
 
     const NAME: &CStr = c"sstep";
@@ -1854,7 +1854,7 @@ pub enum Framedrop {
     DecoderPlusVo,
 }
 
-impl Property for Framedrop {
+impl PlainProperty for Framedrop {
     type Value = Self;
 
     const NAME: &CStr = c"framedrop";
@@ -1866,7 +1866,7 @@ impl SetProperty for Framedrop {}
 
 pub struct VideoLatencyHacks;
 
-impl Property for VideoLatencyHacks {
+impl PlainProperty for VideoLatencyHacks {
     type Value = bool;
 
     const NAME: &CStr = c"video-latency-hacks";
@@ -1878,7 +1878,7 @@ impl SetProperty for VideoLatencyHacks {}
 
 pub struct Untimed;
 
-impl Property for Untimed {
+impl PlainProperty for Untimed {
     type Value = bool;
 
     const NAME: &CStr = c"untimed";
@@ -1890,7 +1890,7 @@ impl SetProperty for Untimed {}
 
 pub struct StreamDump;
 
-impl Property for StreamDump {
+impl PlainProperty for StreamDump {
     type Value = CString;
 
     const NAME: &CStr = c"stream-dump";
@@ -1902,7 +1902,7 @@ impl SetProperty for StreamDump {}
 
 pub struct StopPlaybackOnInitFailure;
 
-impl Property for StopPlaybackOnInitFailure {
+impl PlainProperty for StopPlaybackOnInitFailure {
     type Value = bool;
 
     const NAME: &CStr = c"stop-playback-on-init-failure";
@@ -1924,7 +1924,7 @@ pub enum LoopPlaylist {
     Times(i64),
 }
 
-impl Property for LoopPlaylist {
+impl PlainProperty for LoopPlaylist {
     type Value = Self;
 
     const NAME: &CStr = c"loop-playlist";
@@ -1944,7 +1944,7 @@ pub enum LoopFile {
     Times(i64),
 }
 
-impl Property for LoopFile {
+impl PlainProperty for LoopFile {
     type Value = Self;
 
     const NAME: &CStr = c"loop-file";
@@ -1956,7 +1956,7 @@ impl SetProperty for LoopFile {}
 
 pub struct ResumePlayback;
 
-impl Property for ResumePlayback {
+impl PlainProperty for ResumePlayback {
     type Value = bool;
 
     const NAME: &CStr = c"resume-playback";
@@ -1968,7 +1968,7 @@ impl SetProperty for ResumePlayback {}
 
 pub struct ResumePlaybackCheckMtime;
 
-impl Property for ResumePlaybackCheckMtime {
+impl PlainProperty for ResumePlaybackCheckMtime {
     type Value = bool;
 
     const NAME: &CStr = c"resume-playback-check-mtime";
@@ -1980,7 +1980,7 @@ impl SetProperty for ResumePlaybackCheckMtime {}
 
 pub struct SavePositionOnQuit;
 
-impl Property for SavePositionOnQuit {
+impl PlainProperty for SavePositionOnQuit {
     type Value = bool;
 
     const NAME: &CStr = c"save-position-on-quit";
@@ -1992,7 +1992,7 @@ impl SetProperty for SavePositionOnQuit {}
 
 pub struct WriteFilenameInWatchLaterConfig;
 
-impl Property for WriteFilenameInWatchLaterConfig {
+impl PlainProperty for WriteFilenameInWatchLaterConfig {
     type Value = bool;
 
     const NAME: &CStr = c"write-filename-in-watch-later-config";
@@ -2004,7 +2004,7 @@ impl SetProperty for WriteFilenameInWatchLaterConfig {}
 
 pub struct IgnorePathInWatchLaterConfig;
 
-impl Property for IgnorePathInWatchLaterConfig {
+impl PlainProperty for IgnorePathInWatchLaterConfig {
     type Value = bool;
 
     const NAME: &CStr = c"ignore-path-in-watch-later-config";
@@ -2016,7 +2016,7 @@ impl SetProperty for IgnorePathInWatchLaterConfig {}
 
 pub struct WatchLaterDir;
 
-impl Property for WatchLaterDir {
+impl PlainProperty for WatchLaterDir {
     type Value = CString;
 
     const NAME: &CStr = c"watch-later-dir";
@@ -2028,7 +2028,7 @@ impl SetProperty for WatchLaterDir {}
 
 pub struct WatchLaterOptions;
 
-impl Property for WatchLaterOptions {
+impl PlainProperty for WatchLaterOptions {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"watch-later-options";
@@ -2040,7 +2040,7 @@ impl SetProperty for WatchLaterOptions {}
 
 pub struct SaveWatchHistory;
 
-impl Property for SaveWatchHistory {
+impl PlainProperty for SaveWatchHistory {
     type Value = bool;
 
     const NAME: &CStr = c"save-watch-history";
@@ -2052,7 +2052,7 @@ impl SetProperty for SaveWatchHistory {}
 
 pub struct WatchHistoryPath;
 
-impl Property for WatchHistoryPath {
+impl PlainProperty for WatchHistoryPath {
     type Value = CString;
 
     const NAME: &CStr = c"watch-history-path";
@@ -2064,7 +2064,7 @@ impl SetProperty for WatchHistoryPath {}
 
 pub struct OrderedChapters;
 
-impl Property for OrderedChapters {
+impl PlainProperty for OrderedChapters {
     type Value = bool;
 
     const NAME: &CStr = c"ordered-chapters";
@@ -2076,7 +2076,7 @@ impl SetProperty for OrderedChapters {}
 
 pub struct OrderedChaptersFiles;
 
-impl Property for OrderedChaptersFiles {
+impl PlainProperty for OrderedChaptersFiles {
     type Value = CString;
 
     const NAME: &CStr = c"ordered-chapters-files";
@@ -2088,7 +2088,7 @@ impl SetProperty for OrderedChaptersFiles {}
 
 pub struct ChapterMergeThreshold;
 
-impl Property for ChapterMergeThreshold {
+impl PlainProperty for ChapterMergeThreshold {
     type Value = i64;
 
     const NAME: &CStr = c"chapter-merge-threshold";
@@ -2100,7 +2100,7 @@ impl SetProperty for ChapterMergeThreshold {}
 
 pub struct ChapterSeekThreshold;
 
-impl Property for ChapterSeekThreshold {
+impl PlainProperty for ChapterSeekThreshold {
     type Value = f64;
 
     const NAME: &CStr = c"chapter-seek-threshold";
@@ -2112,7 +2112,7 @@ impl SetProperty for ChapterSeekThreshold {}
 
 pub struct ChaptersFile;
 
-impl Property for ChaptersFile {
+impl PlainProperty for ChaptersFile {
     type Value = CString;
 
     const NAME: &CStr = c"chapters-file";
@@ -2124,7 +2124,7 @@ impl SetProperty for ChaptersFile {}
 
 pub struct MergeFiles;
 
-impl Property for MergeFiles {
+impl PlainProperty for MergeFiles {
     type Value = bool;
 
     const NAME: &CStr = c"merge-files";
@@ -2136,7 +2136,7 @@ impl SetProperty for MergeFiles {}
 
 pub struct InitialAudioSync;
 
-impl Property for InitialAudioSync {
+impl PlainProperty for InitialAudioSync {
     type Value = bool;
 
     const NAME: &CStr = c"initial-audio-sync";
@@ -2148,7 +2148,7 @@ impl SetProperty for InitialAudioSync {}
 
 pub struct VideoSyncMaxVideoChange;
 
-impl Property for VideoSyncMaxVideoChange {
+impl PlainProperty for VideoSyncMaxVideoChange {
     type Value = f64;
 
     const NAME: &CStr = c"video-sync-max-video-change";
@@ -2160,7 +2160,7 @@ impl SetProperty for VideoSyncMaxVideoChange {}
 
 pub struct VideoSyncMaxAudioChange;
 
-impl Property for VideoSyncMaxAudioChange {
+impl PlainProperty for VideoSyncMaxAudioChange {
     type Value = f64;
 
     const NAME: &CStr = c"video-sync-max-audio-change";
@@ -2172,7 +2172,7 @@ impl SetProperty for VideoSyncMaxAudioChange {}
 
 pub struct VideoSyncMaxFactor;
 
-impl Property for VideoSyncMaxFactor {
+impl PlainProperty for VideoSyncMaxFactor {
     type Value = i64;
 
     const NAME: &CStr = c"video-sync-max-factor";
@@ -2194,7 +2194,7 @@ pub enum HrSeek {
     Default,
 }
 
-impl Property for HrSeek {
+impl PlainProperty for HrSeek {
     type Value = Self;
 
     const NAME: &CStr = c"hr-seek";
@@ -2206,7 +2206,7 @@ impl SetProperty for HrSeek {}
 
 pub struct HrSeekDemuxerOffset;
 
-impl Property for HrSeekDemuxerOffset {
+impl PlainProperty for HrSeekDemuxerOffset {
     type Value = f32;
 
     const NAME: &CStr = c"hr-seek-demuxer-offset";
@@ -2218,7 +2218,7 @@ impl SetProperty for HrSeekDemuxerOffset {}
 
 pub struct HrSeekFramedrop;
 
-impl Property for HrSeekFramedrop {
+impl PlainProperty for HrSeekFramedrop {
     type Value = bool;
 
     const NAME: &CStr = c"hr-seek-framedrop";
@@ -2236,7 +2236,7 @@ pub enum Autosync {
     Factor(i64),
 }
 
-impl Property for Autosync {
+impl PlainProperty for Autosync {
     type Value = Self;
 
     const NAME: &CStr = c"autosync";
@@ -2256,7 +2256,7 @@ pub enum TermOsd {
     No,
 }
 
-impl Property for TermOsd {
+impl PlainProperty for TermOsd {
     type Value = Self;
 
     const NAME: &CStr = c"term-osd";
@@ -2268,7 +2268,7 @@ impl SetProperty for TermOsd {}
 
 pub struct TermOsdBar;
 
-impl Property for TermOsdBar {
+impl PlainProperty for TermOsdBar {
     type Value = bool;
 
     const NAME: &CStr = c"term-osd-bar";
@@ -2280,7 +2280,7 @@ impl SetProperty for TermOsdBar {}
 
 pub struct TermOsdBarChars;
 
-impl Property for TermOsdBarChars {
+impl PlainProperty for TermOsdBarChars {
     type Value = CString;
 
     const NAME: &CStr = c"term-osd-bar-chars";
@@ -2292,7 +2292,7 @@ impl SetProperty for TermOsdBarChars {}
 
 pub struct TermTitle;
 
-impl Property for TermTitle {
+impl PlainProperty for TermTitle {
     type Value = CString;
 
     const NAME: &CStr = c"term-title";
@@ -2304,7 +2304,7 @@ impl SetProperty for TermTitle {}
 
 pub struct TermPlayingMsg;
 
-impl Property for TermPlayingMsg {
+impl PlainProperty for TermPlayingMsg {
     type Value = CString;
 
     const NAME: &CStr = c"term-playing-msg";
@@ -2316,7 +2316,7 @@ impl SetProperty for TermPlayingMsg {}
 
 pub struct OsdPlayingMsg;
 
-impl Property for OsdPlayingMsg {
+impl PlainProperty for OsdPlayingMsg {
     type Value = CString;
 
     const NAME: &CStr = c"osd-playing-msg";
@@ -2328,7 +2328,7 @@ impl SetProperty for OsdPlayingMsg {}
 
 pub struct OsdPlayingMsgDuration;
 
-impl Property for OsdPlayingMsgDuration {
+impl PlainProperty for OsdPlayingMsgDuration {
     type Value = i64;
 
     const NAME: &CStr = c"osd-playing-msg-duration";
@@ -2340,7 +2340,7 @@ impl SetProperty for OsdPlayingMsgDuration {}
 
 pub struct TermStatusMsg;
 
-impl Property for TermStatusMsg {
+impl PlainProperty for TermStatusMsg {
     type Value = CString;
 
     const NAME: &CStr = c"term-status-msg";
@@ -2352,7 +2352,7 @@ impl SetProperty for TermStatusMsg {}
 
 pub struct OsdStatusMsg;
 
-impl Property for OsdStatusMsg {
+impl PlainProperty for OsdStatusMsg {
     type Value = CString;
 
     const NAME: &CStr = c"osd-status-msg";
@@ -2364,7 +2364,7 @@ impl SetProperty for OsdStatusMsg {}
 
 pub struct OsdMsg1;
 
-impl Property for OsdMsg1 {
+impl PlainProperty for OsdMsg1 {
     type Value = CString;
 
     const NAME: &CStr = c"osd-msg1";
@@ -2376,7 +2376,7 @@ impl SetProperty for OsdMsg1 {}
 
 pub struct OsdMsg2;
 
-impl Property for OsdMsg2 {
+impl PlainProperty for OsdMsg2 {
     type Value = CString;
 
     const NAME: &CStr = c"osd-msg2";
@@ -2388,7 +2388,7 @@ impl SetProperty for OsdMsg2 {}
 
 pub struct OsdMsg3;
 
-impl Property for OsdMsg3 {
+impl PlainProperty for OsdMsg3 {
     type Value = CString;
 
     const NAME: &CStr = c"osd-msg3";
@@ -2408,7 +2408,7 @@ pub enum OsdPlaylistEntry {
     Both,
 }
 
-impl Property for OsdPlaylistEntry {
+impl PlainProperty for OsdPlaylistEntry {
     type Value = Self;
 
     const NAME: &CStr = c"osd-playlist-entry";
@@ -2420,7 +2420,7 @@ impl SetProperty for OsdPlaylistEntry {}
 
 pub struct VideoOsd;
 
-impl Property for VideoOsd {
+impl PlainProperty for VideoOsd {
     type Value = bool;
 
     const NAME: &CStr = c"video-osd";
@@ -2440,7 +2440,7 @@ pub enum Idle {
     Yes,
 }
 
-impl Property for Idle {
+impl PlainProperty for Idle {
     type Value = Self;
 
     const NAME: &CStr = c"idle";
@@ -2452,7 +2452,7 @@ impl SetProperty for Idle {}
 
 pub struct InputCommands;
 
-impl Property for InputCommands {
+impl PlainProperty for InputCommands {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"input-commands";
@@ -2464,7 +2464,7 @@ impl SetProperty for InputCommands {}
 
 pub struct InputTerminal;
 
-impl Property for InputTerminal {
+impl PlainProperty for InputTerminal {
     type Value = bool;
 
     const NAME: &CStr = c"input-terminal";
@@ -2476,7 +2476,7 @@ impl SetProperty for InputTerminal {}
 
 pub struct InputIpcServer;
 
-impl Property for InputIpcServer {
+impl PlainProperty for InputIpcServer {
     type Value = CString;
 
     const NAME: &CStr = c"input-ipc-server";
@@ -2488,7 +2488,7 @@ impl SetProperty for InputIpcServer {}
 
 pub struct InputIpcClient;
 
-impl Property for InputIpcClient {
+impl PlainProperty for InputIpcClient {
     type Value = CString;
 
     const NAME: &CStr = c"input-ipc-client";
@@ -2500,7 +2500,7 @@ impl SetProperty for InputIpcClient {}
 
 pub struct ScreenshotTemplate;
 
-impl Property for ScreenshotTemplate {
+impl PlainProperty for ScreenshotTemplate {
     type Value = CString;
 
     const NAME: &CStr = c"screenshot-template";
@@ -2512,7 +2512,7 @@ impl SetProperty for ScreenshotTemplate {}
 
 pub struct ScreenshotDir;
 
-impl Property for ScreenshotDir {
+impl PlainProperty for ScreenshotDir {
     type Value = CString;
 
     const NAME: &CStr = c"screenshot-dir";
@@ -2524,7 +2524,7 @@ impl SetProperty for ScreenshotDir {}
 
 pub struct ScreenshotSw;
 
-impl Property for ScreenshotSw {
+impl PlainProperty for ScreenshotSw {
     type Value = bool;
 
     const NAME: &CStr = c"screenshot-sw";
@@ -2536,7 +2536,7 @@ impl SetProperty for ScreenshotSw {}
 
 pub struct InputBuiltinDragAndDrop;
 
-impl Property for InputBuiltinDragAndDrop {
+impl PlainProperty for InputBuiltinDragAndDrop {
     type Value = bool;
 
     const NAME: &CStr = c"input-builtin-drag-and-drop";
@@ -2548,7 +2548,7 @@ impl SetProperty for InputBuiltinDragAndDrop {}
 
 pub struct DvdDevice;
 
-impl Property for DvdDevice {
+impl PlainProperty for DvdDevice {
     type Value = CString;
 
     const NAME: &CStr = c"dvd-device";
@@ -2560,7 +2560,7 @@ impl SetProperty for DvdDevice {}
 
 pub struct DvdSpeed;
 
-impl Property for DvdSpeed {
+impl PlainProperty for DvdSpeed {
     type Value = i64;
 
     const NAME: &CStr = c"dvd-speed";
@@ -2572,7 +2572,7 @@ impl SetProperty for DvdSpeed {}
 
 pub struct DvdAngle;
 
-impl Property for DvdAngle {
+impl PlainProperty for DvdAngle {
     type Value = i64;
 
     const NAME: &CStr = c"dvd-angle";
@@ -2590,7 +2590,7 @@ pub enum DvdRegion {
     Code(i64),
 }
 
-impl Property for DvdRegion {
+impl PlainProperty for DvdRegion {
     type Value = Self;
 
     const NAME: &CStr = c"dvd-region";
@@ -2602,7 +2602,7 @@ impl SetProperty for DvdRegion {}
 
 pub struct BlurayDevice;
 
-impl Property for BlurayDevice {
+impl PlainProperty for BlurayDevice {
     type Value = CString;
 
     const NAME: &CStr = c"bluray-device";
@@ -2614,7 +2614,7 @@ impl SetProperty for BlurayDevice {}
 
 pub struct BlurayKeyFile;
 
-impl Property for BlurayKeyFile {
+impl PlainProperty for BlurayKeyFile {
     type Value = CString;
 
     const NAME: &CStr = c"bluray-key-file";
@@ -2626,7 +2626,7 @@ impl SetProperty for BlurayKeyFile {}
 
 pub struct BlurayAngle;
 
-impl Property for BlurayAngle {
+impl PlainProperty for BlurayAngle {
     type Value = i64;
 
     const NAME: &CStr = c"bluray-angle";
@@ -2638,7 +2638,7 @@ impl SetProperty for BlurayAngle {}
 
 pub struct BlurayMinTitleLength;
 
-impl Property for BlurayMinTitleLength {
+impl PlainProperty for BlurayMinTitleLength {
     type Value = i64;
 
     const NAME: &CStr = c"bluray-min-title-length";
@@ -2660,7 +2660,7 @@ pub enum BlurayRegion {
     C,
 }
 
-impl Property for BlurayRegion {
+impl PlainProperty for BlurayRegion {
     type Value = Self;
 
     const NAME: &CStr = c"bluray-region";
@@ -2684,7 +2684,7 @@ pub enum BlurayUoRestriction {
     Compliant,
 }
 
-impl Property for BlurayUoRestriction {
+impl PlainProperty for BlurayUoRestriction {
     type Value = Self;
 
     const NAME: &CStr = c"bluray-uo-restriction";
@@ -2696,7 +2696,7 @@ impl SetProperty for BlurayUoRestriction {}
 
 pub struct DvbinProg;
 
-impl Property for DvbinProg {
+impl PlainProperty for DvbinProg {
     type Value = CString;
 
     const NAME: &CStr = c"dvbin-prog";
@@ -2708,7 +2708,7 @@ impl SetProperty for DvbinProg {}
 
 pub struct DvbinCard;
 
-impl Property for DvbinCard {
+impl PlainProperty for DvbinCard {
     type Value = i64;
 
     const NAME: &CStr = c"dvbin-card";
@@ -2720,7 +2720,7 @@ impl SetProperty for DvbinCard {}
 
 pub struct DvbinTimeout;
 
-impl Property for DvbinTimeout {
+impl PlainProperty for DvbinTimeout {
     type Value = f32;
 
     const NAME: &CStr = c"dvbin-timeout";
@@ -2732,7 +2732,7 @@ impl SetProperty for DvbinTimeout {}
 
 pub struct DvbinFile;
 
-impl Property for DvbinFile {
+impl PlainProperty for DvbinFile {
     type Value = CString;
 
     const NAME: &CStr = c"dvbin-file";
@@ -2744,7 +2744,7 @@ impl SetProperty for DvbinFile {}
 
 pub struct DvbinFullTransponder;
 
-impl Property for DvbinFullTransponder {
+impl PlainProperty for DvbinFullTransponder {
     type Value = bool;
 
     const NAME: &CStr = c"dvbin-full-transponder";
@@ -2756,7 +2756,7 @@ impl SetProperty for DvbinFullTransponder {}
 
 pub struct DvbinChannelSwitchOffset;
 
-impl Property for DvbinChannelSwitchOffset {
+impl PlainProperty for DvbinChannelSwitchOffset {
     type Value = i64;
 
     const NAME: &CStr = c"dvbin-channel-switch-offset";
@@ -2768,7 +2768,7 @@ impl SetProperty for DvbinChannelSwitchOffset {}
 
 pub struct HttpHeaderFields;
 
-impl Property for HttpHeaderFields {
+impl PlainProperty for HttpHeaderFields {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"http-header-fields";
@@ -2780,7 +2780,7 @@ impl SetProperty for HttpHeaderFields {}
 
 pub struct UserAgent;
 
-impl Property for UserAgent {
+impl PlainProperty for UserAgent {
     type Value = CString;
 
     const NAME: &CStr = c"user-agent";
@@ -2792,7 +2792,7 @@ impl SetProperty for UserAgent {}
 
 pub struct Referrer;
 
-impl Property for Referrer {
+impl PlainProperty for Referrer {
     type Value = CString;
 
     const NAME: &CStr = c"referrer";
@@ -2804,7 +2804,7 @@ impl SetProperty for Referrer {}
 
 pub struct Cookies;
 
-impl Property for Cookies {
+impl PlainProperty for Cookies {
     type Value = bool;
 
     const NAME: &CStr = c"cookies";
@@ -2816,7 +2816,7 @@ impl SetProperty for Cookies {}
 
 pub struct CookiesFile;
 
-impl Property for CookiesFile {
+impl PlainProperty for CookiesFile {
     type Value = CString;
 
     const NAME: &CStr = c"cookies-file";
@@ -2828,7 +2828,7 @@ impl SetProperty for CookiesFile {}
 
 pub struct TlsVerify;
 
-impl Property for TlsVerify {
+impl PlainProperty for TlsVerify {
     type Value = bool;
 
     const NAME: &CStr = c"tls-verify";
@@ -2840,7 +2840,7 @@ impl SetProperty for TlsVerify {}
 
 pub struct TlsCaFile;
 
-impl Property for TlsCaFile {
+impl PlainProperty for TlsCaFile {
     type Value = CString;
 
     const NAME: &CStr = c"tls-ca-file";
@@ -2852,7 +2852,7 @@ impl SetProperty for TlsCaFile {}
 
 pub struct TlsCertFile;
 
-impl Property for TlsCertFile {
+impl PlainProperty for TlsCertFile {
     type Value = CString;
 
     const NAME: &CStr = c"tls-cert-file";
@@ -2864,7 +2864,7 @@ impl SetProperty for TlsCertFile {}
 
 pub struct TlsKeyFile;
 
-impl Property for TlsKeyFile {
+impl PlainProperty for TlsKeyFile {
     type Value = CString;
 
     const NAME: &CStr = c"tls-key-file";
@@ -2876,7 +2876,7 @@ impl SetProperty for TlsKeyFile {}
 
 pub struct NetworkTimeout;
 
-impl Property for NetworkTimeout {
+impl PlainProperty for NetworkTimeout {
     type Value = f64;
 
     const NAME: &CStr = c"network-timeout";
@@ -2888,7 +2888,7 @@ impl SetProperty for NetworkTimeout {}
 
 pub struct HttpProxy;
 
-impl Property for HttpProxy {
+impl PlainProperty for HttpProxy {
     type Value = CString;
 
     const NAME: &CStr = c"http-proxy";
@@ -2900,7 +2900,7 @@ impl SetProperty for HttpProxy {}
 
 pub struct StreamLavfO;
 
-impl Property for StreamLavfO {
+impl PlainProperty for StreamLavfO {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -2923,7 +2923,7 @@ pub enum Deinterlace {
     Auto,
 }
 
-impl Property for Deinterlace {
+impl PlainProperty for Deinterlace {
     type Value = Self;
 
     const NAME: &CStr = c"deinterlace";
@@ -2943,7 +2943,7 @@ pub enum DeinterlaceFieldParity {
     Auto,
 }
 
-impl Property for DeinterlaceFieldParity {
+impl PlainProperty for DeinterlaceFieldParity {
     type Value = Self;
 
     const NAME: &CStr = c"deinterlace-field-parity";
@@ -2955,7 +2955,7 @@ impl SetProperty for DeinterlaceFieldParity {}
 
 pub struct CorrectPts;
 
-impl Property for CorrectPts {
+impl PlainProperty for CorrectPts {
     type Value = bool;
 
     const NAME: &CStr = c"correct-pts";
@@ -2967,7 +2967,7 @@ impl SetProperty for CorrectPts {}
 
 pub struct ContainerFpsOverride;
 
-impl Property for ContainerFpsOverride {
+impl PlainProperty for ContainerFpsOverride {
     type Value = f64;
 
     const NAME: &CStr = c"container-fps-override";
@@ -2979,7 +2979,7 @@ impl SetProperty for ContainerFpsOverride {}
 
 pub struct Ad;
 
-impl Property for Ad {
+impl PlainProperty for Ad {
     type Value = CString;
 
     const NAME: &CStr = c"ad";
@@ -2991,7 +2991,7 @@ impl SetProperty for Ad {}
 
 pub struct Vd;
 
-impl Property for Vd {
+impl PlainProperty for Vd {
     type Value = CString;
 
     const NAME: &CStr = c"vd";
@@ -3003,7 +3003,7 @@ impl SetProperty for Vd {}
 
 pub struct AudioSpdif;
 
-impl Property for AudioSpdif {
+impl PlainProperty for AudioSpdif {
     type Value = CString;
 
     const NAME: &CStr = c"audio-spdif";
@@ -3021,7 +3021,7 @@ pub enum VideoRotate {
     Degrees(i64),
 }
 
-impl Property for VideoRotate {
+impl PlainProperty for VideoRotate {
     type Value = Self;
 
     const NAME: &CStr = c"video-rotate";
@@ -3033,7 +3033,7 @@ impl SetProperty for VideoRotate {}
 
 pub struct VideoAspectOverride;
 
-impl Property for VideoAspectOverride {
+impl PlainProperty for VideoAspectOverride {
     type Value = f64;
 
     const NAME: &CStr = c"video-aspect-override";
@@ -3053,7 +3053,7 @@ pub enum VideoAspectMethod {
     Ignore,
 }
 
-impl Property for VideoAspectMethod {
+impl PlainProperty for VideoAspectMethod {
     type Value = Self;
 
     const NAME: &CStr = c"video-aspect-method";
@@ -3065,7 +3065,7 @@ impl SetProperty for VideoAspectMethod {}
 
 pub struct VideoReversalBuffer;
 
-impl Property for VideoReversalBuffer {
+impl PlainProperty for VideoReversalBuffer {
     type Value = i64;
 
     const NAME: &CStr = c"video-reversal-buffer";
@@ -3077,7 +3077,7 @@ impl SetProperty for VideoReversalBuffer {}
 
 pub struct AudioReversalBuffer;
 
-impl Property for AudioReversalBuffer {
+impl PlainProperty for AudioReversalBuffer {
     type Value = i64;
 
     const NAME: &CStr = c"audio-reversal-buffer";
@@ -3089,7 +3089,7 @@ impl SetProperty for AudioReversalBuffer {}
 
 pub struct VdQueueEnable;
 
-impl Property for VdQueueEnable {
+impl PlainProperty for VdQueueEnable {
     type Value = bool;
 
     const NAME: &CStr = c"vd-queue-enable";
@@ -3101,7 +3101,7 @@ impl SetProperty for VdQueueEnable {}
 
 pub struct VdQueueMaxSecs;
 
-impl Property for VdQueueMaxSecs {
+impl PlainProperty for VdQueueMaxSecs {
     type Value = f64;
 
     const NAME: &CStr = c"vd-queue-max-secs";
@@ -3113,7 +3113,7 @@ impl SetProperty for VdQueueMaxSecs {}
 
 pub struct VdQueueMaxBytes;
 
-impl Property for VdQueueMaxBytes {
+impl PlainProperty for VdQueueMaxBytes {
     type Value = i64;
 
     const NAME: &CStr = c"vd-queue-max-bytes";
@@ -3125,7 +3125,7 @@ impl SetProperty for VdQueueMaxBytes {}
 
 pub struct VdQueueMaxSamples;
 
-impl Property for VdQueueMaxSamples {
+impl PlainProperty for VdQueueMaxSamples {
     type Value = i64;
 
     const NAME: &CStr = c"vd-queue-max-samples";
@@ -3137,7 +3137,7 @@ impl SetProperty for VdQueueMaxSamples {}
 
 pub struct AdQueueEnable;
 
-impl Property for AdQueueEnable {
+impl PlainProperty for AdQueueEnable {
     type Value = bool;
 
     const NAME: &CStr = c"ad-queue-enable";
@@ -3149,7 +3149,7 @@ impl SetProperty for AdQueueEnable {}
 
 pub struct AdQueueMaxSecs;
 
-impl Property for AdQueueMaxSecs {
+impl PlainProperty for AdQueueMaxSecs {
     type Value = f64;
 
     const NAME: &CStr = c"ad-queue-max-secs";
@@ -3161,7 +3161,7 @@ impl SetProperty for AdQueueMaxSecs {}
 
 pub struct AdQueueMaxBytes;
 
-impl Property for AdQueueMaxBytes {
+impl PlainProperty for AdQueueMaxBytes {
     type Value = i64;
 
     const NAME: &CStr = c"ad-queue-max-bytes";
@@ -3173,7 +3173,7 @@ impl SetProperty for AdQueueMaxBytes {}
 
 pub struct AdQueueMaxSamples;
 
-impl Property for AdQueueMaxSamples {
+impl PlainProperty for AdQueueMaxSamples {
     type Value = i64;
 
     const NAME: &CStr = c"ad-queue-max-samples";
@@ -3185,7 +3185,7 @@ impl SetProperty for AdQueueMaxSamples {}
 
 pub struct VdLavcFast;
 
-impl Property for VdLavcFast {
+impl PlainProperty for VdLavcFast {
     type Value = bool;
 
     const NAME: &CStr = c"vd-lavc-fast";
@@ -3205,7 +3205,7 @@ pub enum VdLavcFilmGrain {
     Gpu,
 }
 
-impl Property for VdLavcFilmGrain {
+impl PlainProperty for VdLavcFilmGrain {
     type Value = Self;
 
     const NAME: &CStr = c"vd-lavc-film-grain";
@@ -3217,7 +3217,7 @@ impl SetProperty for VdLavcFilmGrain {}
 
 pub struct VdLavcShowAll;
 
-impl Property for VdLavcShowAll {
+impl PlainProperty for VdLavcShowAll {
     type Value = bool;
 
     const NAME: &CStr = c"vd-lavc-show-all";
@@ -3243,7 +3243,7 @@ pub enum VdLavcSkiploopfilter {
     All,
 }
 
-impl Property for VdLavcSkiploopfilter {
+impl PlainProperty for VdLavcSkiploopfilter {
     type Value = Self;
 
     const NAME: &CStr = c"vd-lavc-skiploopfilter";
@@ -3269,7 +3269,7 @@ pub enum VdLavcSkipidct {
     All,
 }
 
-impl Property for VdLavcSkipidct {
+impl PlainProperty for VdLavcSkipidct {
     type Value = Self;
 
     const NAME: &CStr = c"vd-lavc-skipidct";
@@ -3295,7 +3295,7 @@ pub enum VdLavcSkipframe {
     All,
 }
 
-impl Property for VdLavcSkipframe {
+impl PlainProperty for VdLavcSkipframe {
     type Value = Self;
 
     const NAME: &CStr = c"vd-lavc-skipframe";
@@ -3321,7 +3321,7 @@ pub enum VdLavcFramedrop {
     All,
 }
 
-impl Property for VdLavcFramedrop {
+impl PlainProperty for VdLavcFramedrop {
     type Value = Self;
 
     const NAME: &CStr = c"vd-lavc-framedrop";
@@ -3333,7 +3333,7 @@ impl SetProperty for VdLavcFramedrop {}
 
 pub struct VdLavcThreads;
 
-impl Property for VdLavcThreads {
+impl PlainProperty for VdLavcThreads {
     type Value = i64;
 
     const NAME: &CStr = c"vd-lavc-threads";
@@ -3345,7 +3345,7 @@ impl SetProperty for VdLavcThreads {}
 
 pub struct VdLavcBitexact;
 
-impl Property for VdLavcBitexact {
+impl PlainProperty for VdLavcBitexact {
     type Value = bool;
 
     const NAME: &CStr = c"vd-lavc-bitexact";
@@ -3357,7 +3357,7 @@ impl SetProperty for VdLavcBitexact {}
 
 pub struct VdLavcAssumeOldX264;
 
-impl Property for VdLavcAssumeOldX264 {
+impl PlainProperty for VdLavcAssumeOldX264 {
     type Value = bool;
 
     const NAME: &CStr = c"vd-lavc-assume-old-x264";
@@ -3369,7 +3369,7 @@ impl SetProperty for VdLavcAssumeOldX264 {}
 
 pub struct VdLavcCheckHwProfile;
 
-impl Property for VdLavcCheckHwProfile {
+impl PlainProperty for VdLavcCheckHwProfile {
     type Value = bool;
 
     const NAME: &CStr = c"vd-lavc-check-hw-profile";
@@ -3381,7 +3381,7 @@ impl SetProperty for VdLavcCheckHwProfile {}
 
 pub struct VdLavcO;
 
-impl Property for VdLavcO {
+impl PlainProperty for VdLavcO {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -3404,7 +3404,7 @@ pub enum VdLavcDr {
     Yes,
 }
 
-impl Property for VdLavcDr {
+impl PlainProperty for VdLavcDr {
     type Value = Self;
 
     const NAME: &CStr = c"vd-lavc-dr";
@@ -3416,7 +3416,7 @@ impl SetProperty for VdLavcDr {}
 
 pub struct VdApplyCropping;
 
-impl Property for VdApplyCropping {
+impl PlainProperty for VdApplyCropping {
     type Value = bool;
 
     const NAME: &CStr = c"vd-apply-cropping";
@@ -3428,7 +3428,7 @@ impl SetProperty for VdApplyCropping {}
 
 pub struct AdLavcAc3Drc;
 
-impl Property for AdLavcAc3Drc {
+impl PlainProperty for AdLavcAc3Drc {
     type Value = f32;
 
     const NAME: &CStr = c"ad-lavc-ac3drc";
@@ -3440,7 +3440,7 @@ impl SetProperty for AdLavcAc3Drc {}
 
 pub struct AdLavcDownmix;
 
-impl Property for AdLavcDownmix {
+impl PlainProperty for AdLavcDownmix {
     type Value = bool;
 
     const NAME: &CStr = c"ad-lavc-downmix";
@@ -3452,7 +3452,7 @@ impl SetProperty for AdLavcDownmix {}
 
 pub struct AdLavcThreads;
 
-impl Property for AdLavcThreads {
+impl PlainProperty for AdLavcThreads {
     type Value = i64;
 
     const NAME: &CStr = c"ad-lavc-threads";
@@ -3464,7 +3464,7 @@ impl SetProperty for AdLavcThreads {}
 
 pub struct AdLavcO;
 
-impl Property for AdLavcO {
+impl PlainProperty for AdLavcO {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -3479,7 +3479,7 @@ impl SetProperty for AdLavcO {}
 
 pub struct Hwdec;
 
-impl Property for Hwdec {
+impl PlainProperty for Hwdec {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"hwdec";
@@ -3491,7 +3491,7 @@ impl SetProperty for Hwdec {}
 
 pub struct HwdecCodecs;
 
-impl Property for HwdecCodecs {
+impl PlainProperty for HwdecCodecs {
     type Value = CString;
 
     const NAME: &CStr = c"hwdec-codecs";
@@ -3509,7 +3509,7 @@ pub enum HwdecExtraFrames {
     Frames(i64),
 }
 
-impl Property for HwdecExtraFrames {
+impl PlainProperty for HwdecExtraFrames {
     type Value = Self;
 
     const NAME: &CStr = c"hwdec-extra-frames";
@@ -3521,7 +3521,7 @@ impl SetProperty for HwdecExtraFrames {}
 
 pub struct HwdecImageFormat;
 
-impl Property for HwdecImageFormat {
+impl PlainProperty for HwdecImageFormat {
     // type: Image format
     // default_value: Some(String("no"))
     // choices: None
@@ -3544,7 +3544,7 @@ pub enum HwdecSoftwareFallback {
     AfterFrames(i64),
 }
 
-impl Property for HwdecSoftwareFallback {
+impl PlainProperty for HwdecSoftwareFallback {
     type Value = Self;
 
     const NAME: &CStr = c"hwdec-software-fallback";
@@ -3556,7 +3556,7 @@ impl SetProperty for HwdecSoftwareFallback {}
 
 pub struct HwdecThreads;
 
-impl Property for HwdecThreads {
+impl PlainProperty for HwdecThreads {
     type Value = i64;
 
     const NAME: &CStr = c"hwdec-threads";
@@ -3568,7 +3568,7 @@ impl SetProperty for HwdecThreads {}
 
 pub struct DemuxerLavfProbesize;
 
-impl Property for DemuxerLavfProbesize {
+impl PlainProperty for DemuxerLavfProbesize {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-lavf-probesize";
@@ -3590,7 +3590,7 @@ pub enum DemuxerLavfProbeInfo {
     Nostreams,
 }
 
-impl Property for DemuxerLavfProbeInfo {
+impl PlainProperty for DemuxerLavfProbeInfo {
     type Value = Self;
 
     const NAME: &CStr = c"demuxer-lavf-probe-info";
@@ -3602,7 +3602,7 @@ impl SetProperty for DemuxerLavfProbeInfo {}
 
 pub struct DemuxerLavfFormat;
 
-impl Property for DemuxerLavfFormat {
+impl PlainProperty for DemuxerLavfFormat {
     type Value = CString;
 
     const NAME: &CStr = c"demuxer-lavf-format";
@@ -3614,7 +3614,7 @@ impl SetProperty for DemuxerLavfFormat {}
 
 pub struct DemuxerLavfAnalyzeduration;
 
-impl Property for DemuxerLavfAnalyzeduration {
+impl PlainProperty for DemuxerLavfAnalyzeduration {
     type Value = f32;
 
     const NAME: &CStr = c"demuxer-lavf-analyzeduration";
@@ -3626,7 +3626,7 @@ impl SetProperty for DemuxerLavfAnalyzeduration {}
 
 pub struct DemuxerLavfBuffersize;
 
-impl Property for DemuxerLavfBuffersize {
+impl PlainProperty for DemuxerLavfBuffersize {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-lavf-buffersize";
@@ -3638,7 +3638,7 @@ impl SetProperty for DemuxerLavfBuffersize {}
 
 pub struct DemuxerLavfAllowMimetype;
 
-impl Property for DemuxerLavfAllowMimetype {
+impl PlainProperty for DemuxerLavfAllowMimetype {
     type Value = bool;
 
     const NAME: &CStr = c"demuxer-lavf-allow-mimetype";
@@ -3650,7 +3650,7 @@ impl SetProperty for DemuxerLavfAllowMimetype {}
 
 pub struct DemuxerLavfProbescore;
 
-impl Property for DemuxerLavfProbescore {
+impl PlainProperty for DemuxerLavfProbescore {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-lavf-probescore";
@@ -3662,7 +3662,7 @@ impl SetProperty for DemuxerLavfProbescore {}
 
 pub struct DemuxerLavfHacks;
 
-impl Property for DemuxerLavfHacks {
+impl PlainProperty for DemuxerLavfHacks {
     type Value = bool;
 
     const NAME: &CStr = c"demuxer-lavf-hacks";
@@ -3674,7 +3674,7 @@ impl SetProperty for DemuxerLavfHacks {}
 
 pub struct DemuxerLavfO;
 
-impl Property for DemuxerLavfO {
+impl PlainProperty for DemuxerLavfO {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -3689,7 +3689,7 @@ impl SetProperty for DemuxerLavfO {}
 
 pub struct SubCodepage;
 
-impl Property for SubCodepage {
+impl PlainProperty for SubCodepage {
     type Value = CString;
 
     const NAME: &CStr = c"sub-codepage";
@@ -3713,7 +3713,7 @@ pub enum RtspTransport {
     UdpMulticast,
 }
 
-impl Property for RtspTransport {
+impl PlainProperty for RtspTransport {
     type Value = Self;
 
     const NAME: &CStr = c"rtsp-transport";
@@ -3733,7 +3733,7 @@ pub enum DemuxerLavfLinearizeTimestamps {
     Yes,
 }
 
-impl Property for DemuxerLavfLinearizeTimestamps {
+impl PlainProperty for DemuxerLavfLinearizeTimestamps {
     type Value = Self;
 
     const NAME: &CStr = c"demuxer-lavf-linearize-timestamps";
@@ -3745,7 +3745,7 @@ impl SetProperty for DemuxerLavfLinearizeTimestamps {}
 
 pub struct DemuxerLavfPropagateOpts;
 
-impl Property for DemuxerLavfPropagateOpts {
+impl PlainProperty for DemuxerLavfPropagateOpts {
     type Value = bool;
 
     const NAME: &CStr = c"demuxer-lavf-propagate-opts";
@@ -3757,7 +3757,7 @@ impl SetProperty for DemuxerLavfPropagateOpts {}
 
 pub struct DemuxerRawaudioChannels;
 
-impl Property for DemuxerRawaudioChannels {
+impl PlainProperty for DemuxerRawaudioChannels {
     // type: Audio channels or channel map
     // default_value: Some(String("stereo"))
     // choices: None
@@ -3772,7 +3772,7 @@ impl SetProperty for DemuxerRawaudioChannels {}
 
 pub struct DemuxerRawaudioRate;
 
-impl Property for DemuxerRawaudioRate {
+impl PlainProperty for DemuxerRawaudioRate {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-rawaudio-rate";
@@ -3838,7 +3838,7 @@ pub enum DemuxerRawaudioFormat {
     Double,
 }
 
-impl Property for DemuxerRawaudioFormat {
+impl PlainProperty for DemuxerRawaudioFormat {
     type Value = Self;
 
     const NAME: &CStr = c"demuxer-rawaudio-format";
@@ -3850,7 +3850,7 @@ impl SetProperty for DemuxerRawaudioFormat {}
 
 pub struct DemuxerRawvideoW;
 
-impl Property for DemuxerRawvideoW {
+impl PlainProperty for DemuxerRawvideoW {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-rawvideo-w";
@@ -3862,7 +3862,7 @@ impl SetProperty for DemuxerRawvideoW {}
 
 pub struct DemuxerRawvideoH;
 
-impl Property for DemuxerRawvideoH {
+impl PlainProperty for DemuxerRawvideoH {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-rawvideo-h";
@@ -3874,7 +3874,7 @@ impl SetProperty for DemuxerRawvideoH {}
 
 pub struct DemuxerRawvideoFormat;
 
-impl Property for DemuxerRawvideoFormat {
+impl PlainProperty for DemuxerRawvideoFormat {
     // type: FourCC
     // default_value: Some(String("30323449"))
     // choices: None
@@ -3889,7 +3889,7 @@ impl SetProperty for DemuxerRawvideoFormat {}
 
 pub struct DemuxerRawvideoMpFormat;
 
-impl Property for DemuxerRawvideoMpFormat {
+impl PlainProperty for DemuxerRawvideoMpFormat {
     // type: Image format
     // default_value: Some(String("no"))
     // choices: None
@@ -3904,7 +3904,7 @@ impl SetProperty for DemuxerRawvideoMpFormat {}
 
 pub struct DemuxerRawvideoCodec;
 
-impl Property for DemuxerRawvideoCodec {
+impl PlainProperty for DemuxerRawvideoCodec {
     type Value = CString;
 
     const NAME: &CStr = c"demuxer-rawvideo-codec";
@@ -3916,7 +3916,7 @@ impl SetProperty for DemuxerRawvideoCodec {}
 
 pub struct DemuxerRawvideoFps;
 
-impl Property for DemuxerRawvideoFps {
+impl PlainProperty for DemuxerRawvideoFps {
     type Value = f32;
 
     const NAME: &CStr = c"demuxer-rawvideo-fps";
@@ -3928,7 +3928,7 @@ impl SetProperty for DemuxerRawvideoFps {}
 
 pub struct DemuxerRawvideoSize;
 
-impl Property for DemuxerRawvideoSize {
+impl PlainProperty for DemuxerRawvideoSize {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-rawvideo-size";
@@ -3950,7 +3950,7 @@ pub enum DirectoryMode {
     Ignore,
 }
 
-impl Property for DirectoryMode {
+impl PlainProperty for DirectoryMode {
     type Value = Self;
 
     const NAME: &CStr = c"directory-mode";
@@ -3970,7 +3970,7 @@ pub enum DemuxerMkvSubtitlePreroll {
     Index,
 }
 
-impl Property for DemuxerMkvSubtitlePreroll {
+impl PlainProperty for DemuxerMkvSubtitlePreroll {
     type Value = Self;
 
     const NAME: &CStr = c"demuxer-mkv-subtitle-preroll";
@@ -3982,7 +3982,7 @@ impl SetProperty for DemuxerMkvSubtitlePreroll {}
 
 pub struct DemuxerMkvSubtitlePrerollSecs;
 
-impl Property for DemuxerMkvSubtitlePrerollSecs {
+impl PlainProperty for DemuxerMkvSubtitlePrerollSecs {
     type Value = f64;
 
     const NAME: &CStr = c"demuxer-mkv-subtitle-preroll-secs";
@@ -3994,7 +3994,7 @@ impl SetProperty for DemuxerMkvSubtitlePrerollSecs {}
 
 pub struct DemuxerMkvSubtitlePrerollSecsIndex;
 
-impl Property for DemuxerMkvSubtitlePrerollSecsIndex {
+impl PlainProperty for DemuxerMkvSubtitlePrerollSecsIndex {
     type Value = f64;
 
     const NAME: &CStr = c"demuxer-mkv-subtitle-preroll-secs-index";
@@ -4014,7 +4014,7 @@ pub enum DemuxerMkvProbeVideoDuration {
     Full,
 }
 
-impl Property for DemuxerMkvProbeVideoDuration {
+impl PlainProperty for DemuxerMkvProbeVideoDuration {
     type Value = Self;
 
     const NAME: &CStr = c"demuxer-mkv-probe-video-duration";
@@ -4026,7 +4026,7 @@ impl SetProperty for DemuxerMkvProbeVideoDuration {}
 
 pub struct DemuxerMkvProbeStartTime;
 
-impl Property for DemuxerMkvProbeStartTime {
+impl PlainProperty for DemuxerMkvProbeStartTime {
     type Value = bool;
 
     const NAME: &CStr = c"demuxer-mkv-probe-start-time";
@@ -4038,7 +4038,7 @@ impl SetProperty for DemuxerMkvProbeStartTime {}
 
 pub struct DemuxerMkvCropCompat;
 
-impl Property for DemuxerMkvCropCompat {
+impl PlainProperty for DemuxerMkvCropCompat {
     type Value = bool;
 
     const NAME: &CStr = c"demuxer-mkv-crop-compat";
@@ -4050,7 +4050,7 @@ impl SetProperty for DemuxerMkvCropCompat {}
 
 pub struct SubFps;
 
-impl Property for SubFps {
+impl PlainProperty for SubFps {
     type Value = f32;
 
     const NAME: &CStr = c"sub-fps";
@@ -4062,7 +4062,7 @@ impl SetProperty for SubFps {}
 
 pub struct SubSpeed;
 
-impl Property for SubSpeed {
+impl PlainProperty for SubSpeed {
     type Value = f32;
 
     const NAME: &CStr = c"sub-speed";
@@ -4074,7 +4074,7 @@ impl SetProperty for SubSpeed {}
 
 pub struct SubForcedEventsOnly;
 
-impl Property for SubForcedEventsOnly {
+impl PlainProperty for SubForcedEventsOnly {
     type Value = bool;
 
     const NAME: &CStr = c"sub-forced-events-only";
@@ -4086,7 +4086,7 @@ impl SetProperty for SubForcedEventsOnly {}
 
 pub struct StretchDvdSubs;
 
-impl Property for StretchDvdSubs {
+impl PlainProperty for StretchDvdSubs {
     type Value = bool;
 
     const NAME: &CStr = c"stretch-dvd-subs";
@@ -4098,7 +4098,7 @@ impl SetProperty for StretchDvdSubs {}
 
 pub struct StretchImageSubsToScreen;
 
-impl Property for StretchImageSubsToScreen {
+impl PlainProperty for StretchImageSubsToScreen {
     type Value = bool;
 
     const NAME: &CStr = c"stretch-image-subs-to-screen";
@@ -4110,7 +4110,7 @@ impl SetProperty for StretchImageSubsToScreen {}
 
 pub struct ImageSubsVideoResolution;
 
-impl Property for ImageSubsVideoResolution {
+impl PlainProperty for ImageSubsVideoResolution {
     type Value = bool;
 
     const NAME: &CStr = c"image-subs-video-resolution";
@@ -4122,7 +4122,7 @@ impl SetProperty for ImageSubsVideoResolution {}
 
 pub struct SubFixTiming;
 
-impl Property for SubFixTiming {
+impl PlainProperty for SubFixTiming {
     type Value = bool;
 
     const NAME: &CStr = c"sub-fix-timing";
@@ -4134,7 +4134,7 @@ impl SetProperty for SubFixTiming {}
 
 pub struct SubFixTimingThreshold;
 
-impl Property for SubFixTimingThreshold {
+impl PlainProperty for SubFixTimingThreshold {
     type Value = i64;
 
     const NAME: &CStr = c"sub-fix-timing-threshold";
@@ -4146,7 +4146,7 @@ impl SetProperty for SubFixTimingThreshold {}
 
 pub struct SubFixTimingKeep;
 
-impl Property for SubFixTimingKeep {
+impl PlainProperty for SubFixTimingKeep {
     type Value = i64;
 
     const NAME: &CStr = c"sub-fix-timing-keep";
@@ -4158,7 +4158,7 @@ impl SetProperty for SubFixTimingKeep {}
 
 pub struct SubStretchDurations;
 
-impl Property for SubStretchDurations {
+impl PlainProperty for SubStretchDurations {
     type Value = bool;
 
     const NAME: &CStr = c"sub-stretch-durations";
@@ -4170,7 +4170,7 @@ impl SetProperty for SubStretchDurations {}
 
 pub struct SubGauss;
 
-impl Property for SubGauss {
+impl PlainProperty for SubGauss {
     type Value = f32;
 
     const NAME: &CStr = c"sub-gauss";
@@ -4182,7 +4182,7 @@ impl SetProperty for SubGauss {}
 
 pub struct SubGray;
 
-impl Property for SubGray {
+impl PlainProperty for SubGray {
     type Value = bool;
 
     const NAME: &CStr = c"sub-gray";
@@ -4194,7 +4194,7 @@ impl SetProperty for SubGray {}
 
 pub struct SubAss;
 
-impl Property for SubAss {
+impl PlainProperty for SubAss {
     type Value = bool;
 
     const NAME: &CStr = c"sub-ass";
@@ -4206,7 +4206,7 @@ impl SetProperty for SubAss {}
 
 pub struct SubScaleSigns;
 
-impl Property for SubScaleSigns {
+impl PlainProperty for SubScaleSigns {
     type Value = bool;
 
     const NAME: &CStr = c"sub-scale-signs";
@@ -4218,7 +4218,7 @@ impl SetProperty for SubScaleSigns {}
 
 pub struct SubLineSpacing;
 
-impl Property for SubLineSpacing {
+impl PlainProperty for SubLineSpacing {
     type Value = f32;
 
     const NAME: &CStr = c"sub-line-spacing";
@@ -4230,7 +4230,7 @@ impl SetProperty for SubLineSpacing {}
 
 pub struct SubUseMargins;
 
-impl Property for SubUseMargins {
+impl PlainProperty for SubUseMargins {
     type Value = bool;
 
     const NAME: &CStr = c"sub-use-margins";
@@ -4242,7 +4242,7 @@ impl SetProperty for SubUseMargins {}
 
 pub struct SubAssForceMargins;
 
-impl Property for SubAssForceMargins {
+impl PlainProperty for SubAssForceMargins {
     type Value = bool;
 
     const NAME: &CStr = c"sub-ass-force-margins";
@@ -4264,7 +4264,7 @@ pub enum SubAssVsfilterColorCompat {
     Force601,
 }
 
-impl Property for SubAssVsfilterColorCompat {
+impl PlainProperty for SubAssVsfilterColorCompat {
     type Value = Self;
 
     const NAME: &CStr = c"sub-ass-vsfilter-color-compat";
@@ -4276,7 +4276,7 @@ impl SetProperty for SubAssVsfilterColorCompat {}
 
 pub struct SubVsfilterBidiCompat;
 
-impl Property for SubVsfilterBidiCompat {
+impl PlainProperty for SubVsfilterBidiCompat {
     type Value = bool;
 
     const NAME: &CStr = c"sub-vsfilter-bidi-compat";
@@ -4296,7 +4296,7 @@ pub enum SubAssUseVideoData {
     All,
 }
 
-impl Property for SubAssUseVideoData {
+impl PlainProperty for SubAssUseVideoData {
     type Value = Self;
 
     const NAME: &CStr = c"sub-ass-use-video-data";
@@ -4308,7 +4308,7 @@ impl SetProperty for SubAssUseVideoData {}
 
 pub struct SubAssVideoAspectOverride;
 
-impl Property for SubAssVideoAspectOverride {
+impl PlainProperty for SubAssVideoAspectOverride {
     type Value = f64;
 
     const NAME: &CStr = c"sub-ass-video-aspect-override";
@@ -4320,7 +4320,7 @@ impl SetProperty for SubAssVideoAspectOverride {}
 
 pub struct Embeddedfonts;
 
-impl Property for Embeddedfonts {
+impl PlainProperty for Embeddedfonts {
     type Value = bool;
 
     const NAME: &CStr = c"embeddedfonts";
@@ -4332,7 +4332,7 @@ impl SetProperty for Embeddedfonts {}
 
 pub struct SubAssStyleOverrides;
 
-impl Property for SubAssStyleOverrides {
+impl PlainProperty for SubAssStyleOverrides {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"sub-ass-style-overrides";
@@ -4344,7 +4344,7 @@ impl SetProperty for SubAssStyleOverrides {}
 
 pub struct SubAssStyles;
 
-impl Property for SubAssStyles {
+impl PlainProperty for SubAssStyles {
     type Value = CString;
 
     const NAME: &CStr = c"sub-ass-styles";
@@ -4366,7 +4366,7 @@ pub enum SubHinting {
     Native,
 }
 
-impl Property for SubHinting {
+impl PlainProperty for SubHinting {
     type Value = Self;
 
     const NAME: &CStr = c"sub-hinting";
@@ -4384,7 +4384,7 @@ pub enum SubShaper {
     Complex,
 }
 
-impl Property for SubShaper {
+impl PlainProperty for SubShaper {
     type Value = Self;
 
     const NAME: &CStr = c"sub-shaper";
@@ -4396,7 +4396,7 @@ impl SetProperty for SubShaper {}
 
 pub struct SubAssPruneDelay;
 
-impl Property for SubAssPruneDelay {
+impl PlainProperty for SubAssPruneDelay {
     type Value = f64;
 
     const NAME: &CStr = c"sub-ass-prune-delay";
@@ -4408,7 +4408,7 @@ impl SetProperty for SubAssPruneDelay {}
 
 pub struct SubAssJustify;
 
-impl Property for SubAssJustify {
+impl PlainProperty for SubAssJustify {
     type Value = bool;
 
     const NAME: &CStr = c"sub-ass-justify";
@@ -4420,7 +4420,7 @@ impl SetProperty for SubAssJustify {}
 
 pub struct SubScaleByWindow;
 
-impl Property for SubScaleByWindow {
+impl PlainProperty for SubScaleByWindow {
     type Value = bool;
 
     const NAME: &CStr = c"sub-scale-by-window";
@@ -4432,7 +4432,7 @@ impl SetProperty for SubScaleByWindow {}
 
 pub struct SubScaleWithWindow;
 
-impl Property for SubScaleWithWindow {
+impl PlainProperty for SubScaleWithWindow {
     type Value = bool;
 
     const NAME: &CStr = c"sub-scale-with-window";
@@ -4444,7 +4444,7 @@ impl SetProperty for SubScaleWithWindow {}
 
 pub struct SubAssScaleWithWindow;
 
-impl Property for SubAssScaleWithWindow {
+impl PlainProperty for SubAssScaleWithWindow {
     type Value = bool;
 
     const NAME: &CStr = c"sub-ass-scale-with-window";
@@ -4456,7 +4456,7 @@ impl SetProperty for SubAssScaleWithWindow {}
 
 pub struct SubClearOnSeek;
 
-impl Property for SubClearOnSeek {
+impl PlainProperty for SubClearOnSeek {
     type Value = bool;
 
     const NAME: &CStr = c"sub-clear-on-seek";
@@ -4468,7 +4468,7 @@ impl SetProperty for SubClearOnSeek {}
 
 pub struct TeletextPage;
 
-impl Property for TeletextPage {
+impl PlainProperty for TeletextPage {
     type Value = i64;
 
     const NAME: &CStr = c"teletext-page";
@@ -4480,7 +4480,7 @@ impl SetProperty for TeletextPage {}
 
 pub struct SubPastVideoEnd;
 
-impl Property for SubPastVideoEnd {
+impl PlainProperty for SubPastVideoEnd {
     type Value = bool;
 
     const NAME: &CStr = c"sub-past-video-end";
@@ -4492,7 +4492,7 @@ impl SetProperty for SubPastVideoEnd {}
 
 pub struct SubLavcO;
 
-impl Property for SubLavcO {
+impl PlainProperty for SubLavcO {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -4507,7 +4507,7 @@ impl SetProperty for SubLavcO {}
 
 pub struct SubGlyphLimit;
 
-impl Property for SubGlyphLimit {
+impl PlainProperty for SubGlyphLimit {
     type Value = i64;
 
     const NAME: &CStr = c"sub-glyph-limit";
@@ -4519,7 +4519,7 @@ impl SetProperty for SubGlyphLimit {}
 
 pub struct SubBitmapMaxSize;
 
-impl Property for SubBitmapMaxSize {
+impl PlainProperty for SubBitmapMaxSize {
     type Value = i64;
 
     const NAME: &CStr = c"sub-bitmap-max-size";
@@ -4531,7 +4531,7 @@ impl SetProperty for SubBitmapMaxSize {}
 
 pub struct SubFont;
 
-impl Property for SubFont {
+impl PlainProperty for SubFont {
     type Value = CString;
 
     const NAME: &CStr = c"sub-font";
@@ -4543,7 +4543,7 @@ impl SetProperty for SubFont {}
 
 pub struct SubFontSize;
 
-impl Property for SubFontSize {
+impl PlainProperty for SubFontSize {
     type Value = f32;
 
     const NAME: &CStr = c"sub-font-size";
@@ -4555,7 +4555,7 @@ impl SetProperty for SubFontSize {}
 
 pub struct SubColor;
 
-impl Property for SubColor {
+impl PlainProperty for SubColor {
     type Value = Color;
 
     const NAME: &CStr = c"sub-color";
@@ -4567,7 +4567,7 @@ impl SetProperty for SubColor {}
 
 pub struct SubOutlineColor;
 
-impl Property for SubOutlineColor {
+impl PlainProperty for SubOutlineColor {
     type Value = Color;
 
     const NAME: &CStr = c"sub-outline-color";
@@ -4579,7 +4579,7 @@ impl SetProperty for SubOutlineColor {}
 
 pub struct SubBackColor;
 
-impl Property for SubBackColor {
+impl PlainProperty for SubBackColor {
     type Value = Color;
 
     const NAME: &CStr = c"sub-back-color";
@@ -4591,7 +4591,7 @@ impl SetProperty for SubBackColor {}
 
 pub struct SubOutlineSize;
 
-impl Property for SubOutlineSize {
+impl PlainProperty for SubOutlineSize {
     type Value = f32;
 
     const NAME: &CStr = c"sub-outline-size";
@@ -4611,7 +4611,7 @@ pub enum SubBorderStyle {
     BackgroundBox,
 }
 
-impl Property for SubBorderStyle {
+impl PlainProperty for SubBorderStyle {
     type Value = Self;
 
     const NAME: &CStr = c"sub-border-style";
@@ -4623,7 +4623,7 @@ impl SetProperty for SubBorderStyle {}
 
 pub struct SubShadowOffset;
 
-impl Property for SubShadowOffset {
+impl PlainProperty for SubShadowOffset {
     type Value = f32;
 
     const NAME: &CStr = c"sub-shadow-offset";
@@ -4635,7 +4635,7 @@ impl SetProperty for SubShadowOffset {}
 
 pub struct SubSpacing;
 
-impl Property for SubSpacing {
+impl PlainProperty for SubSpacing {
     type Value = f32;
 
     const NAME: &CStr = c"sub-spacing";
@@ -4647,7 +4647,7 @@ impl SetProperty for SubSpacing {}
 
 pub struct SubMarginX;
 
-impl Property for SubMarginX {
+impl PlainProperty for SubMarginX {
     type Value = i64;
 
     const NAME: &CStr = c"sub-margin-x";
@@ -4659,7 +4659,7 @@ impl SetProperty for SubMarginX {}
 
 pub struct SubMarginY;
 
-impl Property for SubMarginY {
+impl PlainProperty for SubMarginY {
     type Value = i64;
 
     const NAME: &CStr = c"sub-margin-y";
@@ -4671,7 +4671,7 @@ impl SetProperty for SubMarginY {}
 
 pub struct SubMarginYOffset;
 
-impl Property for SubMarginYOffset {
+impl PlainProperty for SubMarginYOffset {
     type Value = i64;
 
     const NAME: &CStr = c"sub-margin-y-offset";
@@ -4691,7 +4691,7 @@ pub enum SubAlignX {
     Right,
 }
 
-impl Property for SubAlignX {
+impl PlainProperty for SubAlignX {
     type Value = Self;
 
     const NAME: &CStr = c"sub-align-x";
@@ -4711,7 +4711,7 @@ pub enum SubAlignY {
     Bottom,
 }
 
-impl Property for SubAlignY {
+impl PlainProperty for SubAlignY {
     type Value = Self;
 
     const NAME: &CStr = c"sub-align-y";
@@ -4723,7 +4723,7 @@ impl SetProperty for SubAlignY {}
 
 pub struct SubBlur;
 
-impl Property for SubBlur {
+impl PlainProperty for SubBlur {
     type Value = f32;
 
     const NAME: &CStr = c"sub-blur";
@@ -4735,7 +4735,7 @@ impl SetProperty for SubBlur {}
 
 pub struct SubBold;
 
-impl Property for SubBold {
+impl PlainProperty for SubBold {
     type Value = bool;
 
     const NAME: &CStr = c"sub-bold";
@@ -4747,7 +4747,7 @@ impl SetProperty for SubBold {}
 
 pub struct SubItalic;
 
-impl Property for SubItalic {
+impl PlainProperty for SubItalic {
     type Value = bool;
 
     const NAME: &CStr = c"sub-italic";
@@ -4769,7 +4769,7 @@ pub enum SubJustify {
     Right,
 }
 
-impl Property for SubJustify {
+impl PlainProperty for SubJustify {
     type Value = Self;
 
     const NAME: &CStr = c"sub-justify";
@@ -4789,7 +4789,7 @@ pub enum SubFontProvider {
     Fontconfig,
 }
 
-impl Property for SubFontProvider {
+impl PlainProperty for SubFontProvider {
     type Value = Self;
 
     const NAME: &CStr = c"sub-font-provider";
@@ -4801,7 +4801,7 @@ impl SetProperty for SubFontProvider {}
 
 pub struct SubFontsDir;
 
-impl Property for SubFontsDir {
+impl PlainProperty for SubFontsDir {
     type Value = CString;
 
     const NAME: &CStr = c"sub-fonts-dir";
@@ -4813,7 +4813,7 @@ impl SetProperty for SubFontsDir {}
 
 pub struct SubDelay;
 
-impl Property for SubDelay {
+impl PlainProperty for SubDelay {
     type Value = f64;
 
     const NAME: &CStr = c"sub-delay";
@@ -4825,7 +4825,7 @@ impl SetProperty for SubDelay {}
 
 pub struct SecondarySubDelay;
 
-impl Property for SecondarySubDelay {
+impl PlainProperty for SecondarySubDelay {
     type Value = f64;
 
     const NAME: &CStr = c"secondary-sub-delay";
@@ -4837,7 +4837,7 @@ impl SetProperty for SecondarySubDelay {}
 
 pub struct SubPos;
 
-impl Property for SubPos {
+impl PlainProperty for SubPos {
     type Value = f32;
 
     const NAME: &CStr = c"sub-pos";
@@ -4849,7 +4849,7 @@ impl SetProperty for SubPos {}
 
 pub struct SecondarySubPos;
 
-impl Property for SecondarySubPos {
+impl PlainProperty for SecondarySubPos {
     type Value = f32;
 
     const NAME: &CStr = c"secondary-sub-pos";
@@ -4861,7 +4861,7 @@ impl SetProperty for SecondarySubPos {}
 
 pub struct SubScale;
 
-impl Property for SubScale {
+impl PlainProperty for SubScale {
     type Value = f32;
 
     const NAME: &CStr = c"sub-scale";
@@ -4873,7 +4873,7 @@ impl SetProperty for SubScale {}
 
 pub struct SecondarySubScale;
 
-impl Property for SecondarySubScale {
+impl PlainProperty for SecondarySubScale {
     type Value = f32;
 
     const NAME: &CStr = c"secondary-sub-scale";
@@ -4885,7 +4885,7 @@ impl SetProperty for SecondarySubScale {}
 
 pub struct SubVisibility;
 
-impl Property for SubVisibility {
+impl PlainProperty for SubVisibility {
     type Value = bool;
 
     const NAME: &CStr = c"sub-visibility";
@@ -4897,7 +4897,7 @@ impl SetProperty for SubVisibility {}
 
 pub struct SecondarySubVisibility;
 
-impl Property for SecondarySubVisibility {
+impl PlainProperty for SecondarySubVisibility {
     type Value = bool;
 
     const NAME: &CStr = c"secondary-sub-visibility";
@@ -4921,7 +4921,7 @@ pub enum SubAssOverride {
     Strip,
 }
 
-impl Property for SubAssOverride {
+impl PlainProperty for SubAssOverride {
     type Value = Self;
 
     const NAME: &CStr = c"sub-ass-override";
@@ -4945,7 +4945,7 @@ pub enum SecondarySubAssOverride {
     Strip,
 }
 
-impl Property for SecondarySubAssOverride {
+impl PlainProperty for SecondarySubAssOverride {
     type Value = Self;
 
     const NAME: &CStr = c"secondary-sub-ass-override";
@@ -4957,7 +4957,7 @@ impl SetProperty for SecondarySubAssOverride {}
 
 pub struct SubFilterSdh;
 
-impl Property for SubFilterSdh {
+impl PlainProperty for SubFilterSdh {
     type Value = bool;
 
     const NAME: &CStr = c"sub-filter-sdh";
@@ -4969,7 +4969,7 @@ impl SetProperty for SubFilterSdh {}
 
 pub struct SubFilterSdhHarder;
 
-impl Property for SubFilterSdhHarder {
+impl PlainProperty for SubFilterSdhHarder {
     type Value = bool;
 
     const NAME: &CStr = c"sub-filter-sdh-harder";
@@ -4981,7 +4981,7 @@ impl SetProperty for SubFilterSdhHarder {}
 
 pub struct SubFilterSdhEnclosures;
 
-impl Property for SubFilterSdhEnclosures {
+impl PlainProperty for SubFilterSdhEnclosures {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"sub-filter-sdh-enclosures";
@@ -4993,7 +4993,7 @@ impl SetProperty for SubFilterSdhEnclosures {}
 
 pub struct SubFilterRegexEnable;
 
-impl Property for SubFilterRegexEnable {
+impl PlainProperty for SubFilterRegexEnable {
     type Value = bool;
 
     const NAME: &CStr = c"sub-filter-regex-enable";
@@ -5005,7 +5005,7 @@ impl SetProperty for SubFilterRegexEnable {}
 
 pub struct SubFilterRegexPlain;
 
-impl Property for SubFilterRegexPlain {
+impl PlainProperty for SubFilterRegexPlain {
     type Value = bool;
 
     const NAME: &CStr = c"sub-filter-regex-plain";
@@ -5017,7 +5017,7 @@ impl SetProperty for SubFilterRegexPlain {}
 
 pub struct SubFilterRegex;
 
-impl Property for SubFilterRegex {
+impl PlainProperty for SubFilterRegex {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"sub-filter-regex";
@@ -5029,7 +5029,7 @@ impl SetProperty for SubFilterRegex {}
 
 pub struct SubFilterJsre;
 
-impl Property for SubFilterJsre {
+impl PlainProperty for SubFilterJsre {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"sub-filter-jsre";
@@ -5041,7 +5041,7 @@ impl SetProperty for SubFilterJsre {}
 
 pub struct SubFilterRegexWarn;
 
-impl Property for SubFilterRegexWarn {
+impl PlainProperty for SubFilterRegexWarn {
     type Value = bool;
 
     const NAME: &CStr = c"sub-filter-regex-warn";
@@ -5053,7 +5053,7 @@ impl SetProperty for SubFilterRegexWarn {}
 
 pub struct OsdScale;
 
-impl Property for OsdScale {
+impl PlainProperty for OsdScale {
     type Value = f32;
 
     const NAME: &CStr = c"osd-scale";
@@ -5065,7 +5065,7 @@ impl SetProperty for OsdScale {}
 
 pub struct OsdScaleByWindow;
 
-impl Property for OsdScaleByWindow {
+impl PlainProperty for OsdScaleByWindow {
     type Value = bool;
 
     const NAME: &CStr = c"osd-scale-by-window";
@@ -5077,7 +5077,7 @@ impl SetProperty for OsdScaleByWindow {}
 
 pub struct OsdSelectedColor;
 
-impl Property for OsdSelectedColor {
+impl PlainProperty for OsdSelectedColor {
     type Value = Color;
 
     const NAME: &CStr = c"osd-selected-color";
@@ -5089,7 +5089,7 @@ impl SetProperty for OsdSelectedColor {}
 
 pub struct OsdSelectedOutlineColor;
 
-impl Property for OsdSelectedOutlineColor {
+impl PlainProperty for OsdSelectedOutlineColor {
     type Value = Color;
 
     const NAME: &CStr = c"osd-selected-outline-color";
@@ -5101,7 +5101,7 @@ impl SetProperty for OsdSelectedOutlineColor {}
 
 pub struct ForceRgbaOsdRendering;
 
-impl Property for ForceRgbaOsdRendering {
+impl PlainProperty for ForceRgbaOsdRendering {
     type Value = bool;
 
     const NAME: &CStr = c"force-rgba-osd-rendering";
@@ -5113,7 +5113,7 @@ impl SetProperty for ForceRgbaOsdRendering {}
 
 pub struct OsdPruneDelay;
 
-impl Property for OsdPruneDelay {
+impl PlainProperty for OsdPruneDelay {
     type Value = f64;
 
     const NAME: &CStr = c"osd-prune-delay";
@@ -5125,7 +5125,7 @@ impl SetProperty for OsdPruneDelay {}
 
 pub struct OsdGlyphLimit;
 
-impl Property for OsdGlyphLimit {
+impl PlainProperty for OsdGlyphLimit {
     type Value = i64;
 
     const NAME: &CStr = c"osd-glyph-limit";
@@ -5137,7 +5137,7 @@ impl SetProperty for OsdGlyphLimit {}
 
 pub struct OsdBitmapMaxSize;
 
-impl Property for OsdBitmapMaxSize {
+impl PlainProperty for OsdBitmapMaxSize {
     type Value = i64;
 
     const NAME: &CStr = c"osd-bitmap-max-size";
@@ -5155,7 +5155,7 @@ pub enum OsdShaper {
     Complex,
 }
 
-impl Property for OsdShaper {
+impl PlainProperty for OsdShaper {
     type Value = Self;
 
     const NAME: &CStr = c"osd-shaper";
@@ -5167,7 +5167,7 @@ impl SetProperty for OsdShaper {}
 
 pub struct OsdFont;
 
-impl Property for OsdFont {
+impl PlainProperty for OsdFont {
     type Value = CString;
 
     const NAME: &CStr = c"osd-font";
@@ -5179,7 +5179,7 @@ impl SetProperty for OsdFont {}
 
 pub struct OsdFontSize;
 
-impl Property for OsdFontSize {
+impl PlainProperty for OsdFontSize {
     type Value = f32;
 
     const NAME: &CStr = c"osd-font-size";
@@ -5191,7 +5191,7 @@ impl SetProperty for OsdFontSize {}
 
 pub struct OsdColor;
 
-impl Property for OsdColor {
+impl PlainProperty for OsdColor {
     type Value = Color;
 
     const NAME: &CStr = c"osd-color";
@@ -5203,7 +5203,7 @@ impl SetProperty for OsdColor {}
 
 pub struct OsdOutlineColor;
 
-impl Property for OsdOutlineColor {
+impl PlainProperty for OsdOutlineColor {
     type Value = Color;
 
     const NAME: &CStr = c"osd-outline-color";
@@ -5215,7 +5215,7 @@ impl SetProperty for OsdOutlineColor {}
 
 pub struct OsdBackColor;
 
-impl Property for OsdBackColor {
+impl PlainProperty for OsdBackColor {
     type Value = Color;
 
     const NAME: &CStr = c"osd-back-color";
@@ -5227,7 +5227,7 @@ impl SetProperty for OsdBackColor {}
 
 pub struct OsdOutlineSize;
 
-impl Property for OsdOutlineSize {
+impl PlainProperty for OsdOutlineSize {
     type Value = f32;
 
     const NAME: &CStr = c"osd-outline-size";
@@ -5247,7 +5247,7 @@ pub enum OsdBorderStyle {
     BackgroundBox,
 }
 
-impl Property for OsdBorderStyle {
+impl PlainProperty for OsdBorderStyle {
     type Value = Self;
 
     const NAME: &CStr = c"osd-border-style";
@@ -5259,7 +5259,7 @@ impl SetProperty for OsdBorderStyle {}
 
 pub struct OsdShadowOffset;
 
-impl Property for OsdShadowOffset {
+impl PlainProperty for OsdShadowOffset {
     type Value = f32;
 
     const NAME: &CStr = c"osd-shadow-offset";
@@ -5271,7 +5271,7 @@ impl SetProperty for OsdShadowOffset {}
 
 pub struct OsdSpacing;
 
-impl Property for OsdSpacing {
+impl PlainProperty for OsdSpacing {
     type Value = f32;
 
     const NAME: &CStr = c"osd-spacing";
@@ -5283,7 +5283,7 @@ impl SetProperty for OsdSpacing {}
 
 pub struct OsdMarginX;
 
-impl Property for OsdMarginX {
+impl PlainProperty for OsdMarginX {
     type Value = i64;
 
     const NAME: &CStr = c"osd-margin-x";
@@ -5295,7 +5295,7 @@ impl SetProperty for OsdMarginX {}
 
 pub struct OsdMarginY;
 
-impl Property for OsdMarginY {
+impl PlainProperty for OsdMarginY {
     type Value = i64;
 
     const NAME: &CStr = c"osd-margin-y";
@@ -5307,7 +5307,7 @@ impl SetProperty for OsdMarginY {}
 
 pub struct OsdMarginYOffset;
 
-impl Property for OsdMarginYOffset {
+impl PlainProperty for OsdMarginYOffset {
     type Value = i64;
 
     const NAME: &CStr = c"osd-margin-y-offset";
@@ -5327,7 +5327,7 @@ pub enum OsdAlignX {
     Right,
 }
 
-impl Property for OsdAlignX {
+impl PlainProperty for OsdAlignX {
     type Value = Self;
 
     const NAME: &CStr = c"osd-align-x";
@@ -5347,7 +5347,7 @@ pub enum OsdAlignY {
     Bottom,
 }
 
-impl Property for OsdAlignY {
+impl PlainProperty for OsdAlignY {
     type Value = Self;
 
     const NAME: &CStr = c"osd-align-y";
@@ -5359,7 +5359,7 @@ impl SetProperty for OsdAlignY {}
 
 pub struct OsdBlur;
 
-impl Property for OsdBlur {
+impl PlainProperty for OsdBlur {
     type Value = f32;
 
     const NAME: &CStr = c"osd-blur";
@@ -5371,7 +5371,7 @@ impl SetProperty for OsdBlur {}
 
 pub struct OsdBold;
 
-impl Property for OsdBold {
+impl PlainProperty for OsdBold {
     type Value = bool;
 
     const NAME: &CStr = c"osd-bold";
@@ -5383,7 +5383,7 @@ impl SetProperty for OsdBold {}
 
 pub struct OsdItalic;
 
-impl Property for OsdItalic {
+impl PlainProperty for OsdItalic {
     type Value = bool;
 
     const NAME: &CStr = c"osd-italic";
@@ -5405,7 +5405,7 @@ pub enum OsdJustify {
     Right,
 }
 
-impl Property for OsdJustify {
+impl PlainProperty for OsdJustify {
     type Value = Self;
 
     const NAME: &CStr = c"osd-justify";
@@ -5425,7 +5425,7 @@ pub enum OsdFontProvider {
     Fontconfig,
 }
 
-impl Property for OsdFontProvider {
+impl PlainProperty for OsdFontProvider {
     type Value = Self;
 
     const NAME: &CStr = c"osd-font-provider";
@@ -5437,7 +5437,7 @@ impl SetProperty for OsdFontProvider {}
 
 pub struct OsdFontsDir;
 
-impl Property for OsdFontsDir {
+impl PlainProperty for OsdFontsDir {
     type Value = CString;
 
     const NAME: &CStr = c"osd-fonts-dir";
@@ -5449,7 +5449,7 @@ impl SetProperty for OsdFontsDir {}
 
 pub struct OsdBarAlignX;
 
-impl Property for OsdBarAlignX {
+impl PlainProperty for OsdBarAlignX {
     type Value = f32;
 
     const NAME: &CStr = c"osd-bar-align-x";
@@ -5461,7 +5461,7 @@ impl SetProperty for OsdBarAlignX {}
 
 pub struct OsdBarAlignY;
 
-impl Property for OsdBarAlignY {
+impl PlainProperty for OsdBarAlignY {
     type Value = f32;
 
     const NAME: &CStr = c"osd-bar-align-y";
@@ -5473,7 +5473,7 @@ impl SetProperty for OsdBarAlignY {}
 
 pub struct OsdBarW;
 
-impl Property for OsdBarW {
+impl PlainProperty for OsdBarW {
     type Value = f32;
 
     const NAME: &CStr = c"osd-bar-w";
@@ -5485,7 +5485,7 @@ impl SetProperty for OsdBarW {}
 
 pub struct OsdBarH;
 
-impl Property for OsdBarH {
+impl PlainProperty for OsdBarH {
     type Value = f32;
 
     const NAME: &CStr = c"osd-bar-h";
@@ -5497,7 +5497,7 @@ impl SetProperty for OsdBarH {}
 
 pub struct OsdBarOutlineSize;
 
-impl Property for OsdBarOutlineSize {
+impl PlainProperty for OsdBarOutlineSize {
     type Value = f32;
 
     const NAME: &CStr = c"osd-bar-outline-size";
@@ -5509,7 +5509,7 @@ impl SetProperty for OsdBarOutlineSize {}
 
 pub struct OsdBarMarkerScale;
 
-impl Property for OsdBarMarkerScale {
+impl PlainProperty for OsdBarMarkerScale {
     type Value = f32;
 
     const NAME: &CStr = c"osd-bar-marker-scale";
@@ -5521,7 +5521,7 @@ impl SetProperty for OsdBarMarkerScale {}
 
 pub struct OsdBarMarkerMinSize;
 
-impl Property for OsdBarMarkerMinSize {
+impl PlainProperty for OsdBarMarkerMinSize {
     type Value = f32;
 
     const NAME: &CStr = c"osd-bar-marker-min-size";
@@ -5541,7 +5541,7 @@ pub enum OsdBarMarkerStyle {
     Line,
 }
 
-impl Property for OsdBarMarkerStyle {
+impl PlainProperty for OsdBarMarkerStyle {
     type Value = Self;
 
     const NAME: &CStr = c"osd-bar-marker-style";
@@ -5553,7 +5553,7 @@ impl SetProperty for OsdBarMarkerStyle {}
 
 pub struct Ao;
 
-impl Property for Ao {
+impl PlainProperty for Ao {
     // type: Object settings list
     // default_value: Some(Array([]))
     // choices: Some(["pipewire", "pulse", "alsa", "openal", "null", "pcm", "lavc"])
@@ -5568,7 +5568,7 @@ impl SetProperty for Ao {}
 
 pub struct AudioDevice;
 
-impl Property for AudioDevice {
+impl PlainProperty for AudioDevice {
     type Value = CString;
 
     const NAME: &CStr = c"audio-device";
@@ -5580,7 +5580,7 @@ impl SetProperty for AudioDevice {}
 
 pub struct AudioClientName;
 
-impl Property for AudioClientName {
+impl PlainProperty for AudioClientName {
     type Value = CString;
 
     const NAME: &CStr = c"audio-client-name";
@@ -5592,7 +5592,7 @@ impl SetProperty for AudioClientName {}
 
 pub struct AudioBuffer;
 
-impl Property for AudioBuffer {
+impl PlainProperty for AudioBuffer {
     type Value = f64;
 
     const NAME: &CStr = c"audio-buffer";
@@ -5604,7 +5604,7 @@ impl SetProperty for AudioBuffer {}
 
 pub struct AudioSetMediaRole;
 
-impl Property for AudioSetMediaRole {
+impl PlainProperty for AudioSetMediaRole {
     type Value = bool;
 
     const NAME: &CStr = c"audio-set-media-role";
@@ -5622,7 +5622,7 @@ pub enum PipewireBuffer {
     Ms(i64),
 }
 
-impl Property for PipewireBuffer {
+impl PlainProperty for PipewireBuffer {
     type Value = Self;
 
     const NAME: &CStr = c"pipewire-buffer";
@@ -5634,7 +5634,7 @@ impl SetProperty for PipewireBuffer {}
 
 pub struct PipewireRemote;
 
-impl Property for PipewireRemote {
+impl PlainProperty for PipewireRemote {
     type Value = CString;
 
     const NAME: &CStr = c"pipewire-remote";
@@ -5652,7 +5652,7 @@ pub enum PipewireVolumeMode {
     Global,
 }
 
-impl Property for PipewireVolumeMode {
+impl PlainProperty for PipewireVolumeMode {
     type Value = Self;
 
     const NAME: &CStr = c"pipewire-volume-mode";
@@ -5664,7 +5664,7 @@ impl SetProperty for PipewireVolumeMode {}
 
 pub struct PulseHost;
 
-impl Property for PulseHost {
+impl PlainProperty for PulseHost {
     type Value = CString;
 
     const NAME: &CStr = c"pulse-host";
@@ -5682,7 +5682,7 @@ pub enum PulseBuffer {
     Ms(i64),
 }
 
-impl Property for PulseBuffer {
+impl PlainProperty for PulseBuffer {
     type Value = Self;
 
     const NAME: &CStr = c"pulse-buffer";
@@ -5694,7 +5694,7 @@ impl SetProperty for PulseBuffer {}
 
 pub struct PulseLatencyHacks;
 
-impl Property for PulseLatencyHacks {
+impl PlainProperty for PulseLatencyHacks {
     type Value = bool;
 
     const NAME: &CStr = c"pulse-latency-hacks";
@@ -5706,7 +5706,7 @@ impl SetProperty for PulseLatencyHacks {}
 
 pub struct PulseAllowSuspended;
 
-impl Property for PulseAllowSuspended {
+impl PlainProperty for PulseAllowSuspended {
     type Value = bool;
 
     const NAME: &CStr = c"pulse-allow-suspended";
@@ -5718,7 +5718,7 @@ impl SetProperty for PulseAllowSuspended {}
 
 pub struct AlsaResample;
 
-impl Property for AlsaResample {
+impl PlainProperty for AlsaResample {
     type Value = bool;
 
     const NAME: &CStr = c"alsa-resample";
@@ -5730,7 +5730,7 @@ impl SetProperty for AlsaResample {}
 
 pub struct AlsaMixerDevice;
 
-impl Property for AlsaMixerDevice {
+impl PlainProperty for AlsaMixerDevice {
     type Value = CString;
 
     const NAME: &CStr = c"alsa-mixer-device";
@@ -5742,7 +5742,7 @@ impl SetProperty for AlsaMixerDevice {}
 
 pub struct AlsaMixerName;
 
-impl Property for AlsaMixerName {
+impl PlainProperty for AlsaMixerName {
     type Value = CString;
 
     const NAME: &CStr = c"alsa-mixer-name";
@@ -5754,7 +5754,7 @@ impl SetProperty for AlsaMixerName {}
 
 pub struct AlsaMixerIndex;
 
-impl Property for AlsaMixerIndex {
+impl PlainProperty for AlsaMixerIndex {
     type Value = i64;
 
     const NAME: &CStr = c"alsa-mixer-index";
@@ -5766,7 +5766,7 @@ impl SetProperty for AlsaMixerIndex {}
 
 pub struct AlsaNonInterleaved;
 
-impl Property for AlsaNonInterleaved {
+impl PlainProperty for AlsaNonInterleaved {
     type Value = bool;
 
     const NAME: &CStr = c"alsa-non-interleaved";
@@ -5778,7 +5778,7 @@ impl SetProperty for AlsaNonInterleaved {}
 
 pub struct AlsaIgnoreChmap;
 
-impl Property for AlsaIgnoreChmap {
+impl PlainProperty for AlsaIgnoreChmap {
     type Value = bool;
 
     const NAME: &CStr = c"alsa-ignore-chmap";
@@ -5790,7 +5790,7 @@ impl SetProperty for AlsaIgnoreChmap {}
 
 pub struct AlsaBufferTime;
 
-impl Property for AlsaBufferTime {
+impl PlainProperty for AlsaBufferTime {
     type Value = i64;
 
     const NAME: &CStr = c"alsa-buffer-time";
@@ -5802,7 +5802,7 @@ impl SetProperty for AlsaBufferTime {}
 
 pub struct AlsaPeriods;
 
-impl Property for AlsaPeriods {
+impl PlainProperty for AlsaPeriods {
     type Value = i64;
 
     const NAME: &CStr = c"alsa-periods";
@@ -5814,7 +5814,7 @@ impl SetProperty for AlsaPeriods {}
 
 pub struct OpenalNumBuffers;
 
-impl Property for OpenalNumBuffers {
+impl PlainProperty for OpenalNumBuffers {
     type Value = i64;
 
     const NAME: &CStr = c"openal-num-buffers";
@@ -5826,7 +5826,7 @@ impl SetProperty for OpenalNumBuffers {}
 
 pub struct OpenalNumSamples;
 
-impl Property for OpenalNumSamples {
+impl PlainProperty for OpenalNumSamples {
     type Value = i64;
 
     const NAME: &CStr = c"openal-num-samples";
@@ -5838,7 +5838,7 @@ impl SetProperty for OpenalNumSamples {}
 
 pub struct OpenalDirectChannels;
 
-impl Property for OpenalDirectChannels {
+impl PlainProperty for OpenalDirectChannels {
     type Value = bool;
 
     const NAME: &CStr = c"openal-direct-channels";
@@ -5850,7 +5850,7 @@ impl SetProperty for OpenalDirectChannels {}
 
 pub struct AoNullUntimed;
 
-impl Property for AoNullUntimed {
+impl PlainProperty for AoNullUntimed {
     type Value = bool;
 
     const NAME: &CStr = c"ao-null-untimed";
@@ -5862,7 +5862,7 @@ impl SetProperty for AoNullUntimed {}
 
 pub struct AoNullBuffer;
 
-impl Property for AoNullBuffer {
+impl PlainProperty for AoNullBuffer {
     type Value = f32;
 
     const NAME: &CStr = c"ao-null-buffer";
@@ -5874,7 +5874,7 @@ impl SetProperty for AoNullBuffer {}
 
 pub struct AoNullOutburst;
 
-impl Property for AoNullOutburst {
+impl PlainProperty for AoNullOutburst {
     type Value = i64;
 
     const NAME: &CStr = c"ao-null-outburst";
@@ -5886,7 +5886,7 @@ impl SetProperty for AoNullOutburst {}
 
 pub struct AoNullSpeed;
 
-impl Property for AoNullSpeed {
+impl PlainProperty for AoNullSpeed {
     type Value = f32;
 
     const NAME: &CStr = c"ao-null-speed";
@@ -5898,7 +5898,7 @@ impl SetProperty for AoNullSpeed {}
 
 pub struct AoNullLatency;
 
-impl Property for AoNullLatency {
+impl PlainProperty for AoNullLatency {
     type Value = f32;
 
     const NAME: &CStr = c"ao-null-latency";
@@ -5910,7 +5910,7 @@ impl SetProperty for AoNullLatency {}
 
 pub struct AoNullBrokenEof;
 
-impl Property for AoNullBrokenEof {
+impl PlainProperty for AoNullBrokenEof {
     type Value = bool;
 
     const NAME: &CStr = c"ao-null-broken-eof";
@@ -5922,7 +5922,7 @@ impl SetProperty for AoNullBrokenEof {}
 
 pub struct AoNullBrokenDelay;
 
-impl Property for AoNullBrokenDelay {
+impl PlainProperty for AoNullBrokenDelay {
     type Value = bool;
 
     const NAME: &CStr = c"ao-null-broken-delay";
@@ -5934,7 +5934,7 @@ impl SetProperty for AoNullBrokenDelay {}
 
 pub struct AoNullChannelLayouts;
 
-impl Property for AoNullChannelLayouts {
+impl PlainProperty for AoNullChannelLayouts {
     // type: Audio channels or channel map
     // default_value: Some(String(""))
     // choices: None
@@ -5949,7 +5949,7 @@ impl SetProperty for AoNullChannelLayouts {}
 
 pub struct AoNullFormat;
 
-impl Property for AoNullFormat {
+impl PlainProperty for AoNullFormat {
     // type: Audio format
     // default_value: Some(String("no"))
     // choices: None
@@ -5964,7 +5964,7 @@ impl SetProperty for AoNullFormat {}
 
 pub struct AoPcmFile;
 
-impl Property for AoPcmFile {
+impl PlainProperty for AoPcmFile {
     type Value = CString;
 
     const NAME: &CStr = c"ao-pcm-file";
@@ -5976,7 +5976,7 @@ impl SetProperty for AoPcmFile {}
 
 pub struct AoPcmWaveheader;
 
-impl Property for AoPcmWaveheader {
+impl PlainProperty for AoPcmWaveheader {
     type Value = bool;
 
     const NAME: &CStr = c"ao-pcm-waveheader";
@@ -5988,7 +5988,7 @@ impl SetProperty for AoPcmWaveheader {}
 
 pub struct AoPcmAppend;
 
-impl Property for AoPcmAppend {
+impl PlainProperty for AoPcmAppend {
     type Value = bool;
 
     const NAME: &CStr = c"ao-pcm-append";
@@ -6000,7 +6000,7 @@ impl SetProperty for AoPcmAppend {}
 
 pub struct Brightness;
 
-impl Property for Brightness {
+impl PlainProperty for Brightness {
     type Value = f32;
 
     const NAME: &CStr = c"brightness";
@@ -6012,7 +6012,7 @@ impl SetProperty for Brightness {}
 
 pub struct Saturation;
 
-impl Property for Saturation {
+impl PlainProperty for Saturation {
     type Value = f32;
 
     const NAME: &CStr = c"saturation";
@@ -6024,7 +6024,7 @@ impl SetProperty for Saturation {}
 
 pub struct Contrast;
 
-impl Property for Contrast {
+impl PlainProperty for Contrast {
     type Value = f32;
 
     const NAME: &CStr = c"contrast";
@@ -6036,7 +6036,7 @@ impl SetProperty for Contrast {}
 
 pub struct Hue;
 
-impl Property for Hue {
+impl PlainProperty for Hue {
     type Value = f32;
 
     const NAME: &CStr = c"hue";
@@ -6048,7 +6048,7 @@ impl SetProperty for Hue {}
 
 pub struct Gamma;
 
-impl Property for Gamma {
+impl PlainProperty for Gamma {
     type Value = f32;
 
     const NAME: &CStr = c"gamma";
@@ -6068,7 +6068,7 @@ pub enum VideoOutputLevels {
     Full,
 }
 
-impl Property for VideoOutputLevels {
+impl PlainProperty for VideoOutputLevels {
     type Value = Self;
 
     const NAME: &CStr = c"video-output-levels";
@@ -6092,7 +6092,7 @@ pub enum ScreenshotFormat {
     Avif,
 }
 
-impl Property for ScreenshotFormat {
+impl PlainProperty for ScreenshotFormat {
     type Value = Self;
 
     const NAME: &CStr = c"screenshot-format";
@@ -6104,7 +6104,7 @@ impl SetProperty for ScreenshotFormat {}
 
 pub struct ScreenshotJpegQuality;
 
-impl Property for ScreenshotJpegQuality {
+impl PlainProperty for ScreenshotJpegQuality {
     type Value = i64;
 
     const NAME: &CStr = c"screenshot-jpeg-quality";
@@ -6116,7 +6116,7 @@ impl SetProperty for ScreenshotJpegQuality {}
 
 pub struct ScreenshotJpegSourceChroma;
 
-impl Property for ScreenshotJpegSourceChroma {
+impl PlainProperty for ScreenshotJpegSourceChroma {
     type Value = bool;
 
     const NAME: &CStr = c"screenshot-jpeg-source-chroma";
@@ -6128,7 +6128,7 @@ impl SetProperty for ScreenshotJpegSourceChroma {}
 
 pub struct ScreenshotPngCompression;
 
-impl Property for ScreenshotPngCompression {
+impl PlainProperty for ScreenshotPngCompression {
     type Value = i64;
 
     const NAME: &CStr = c"screenshot-png-compression";
@@ -6140,7 +6140,7 @@ impl SetProperty for ScreenshotPngCompression {}
 
 pub struct ScreenshotPngFilter;
 
-impl Property for ScreenshotPngFilter {
+impl PlainProperty for ScreenshotPngFilter {
     type Value = i64;
 
     const NAME: &CStr = c"screenshot-png-filter";
@@ -6152,7 +6152,7 @@ impl SetProperty for ScreenshotPngFilter {}
 
 pub struct ScreenshotWebpLossless;
 
-impl Property for ScreenshotWebpLossless {
+impl PlainProperty for ScreenshotWebpLossless {
     type Value = bool;
 
     const NAME: &CStr = c"screenshot-webp-lossless";
@@ -6164,7 +6164,7 @@ impl SetProperty for ScreenshotWebpLossless {}
 
 pub struct ScreenshotWebpQuality;
 
-impl Property for ScreenshotWebpQuality {
+impl PlainProperty for ScreenshotWebpQuality {
     type Value = i64;
 
     const NAME: &CStr = c"screenshot-webp-quality";
@@ -6176,7 +6176,7 @@ impl SetProperty for ScreenshotWebpQuality {}
 
 pub struct ScreenshotWebpCompression;
 
-impl Property for ScreenshotWebpCompression {
+impl PlainProperty for ScreenshotWebpCompression {
     type Value = i64;
 
     const NAME: &CStr = c"screenshot-webp-compression";
@@ -6188,7 +6188,7 @@ impl SetProperty for ScreenshotWebpCompression {}
 
 pub struct ScreenshotJxlDistance;
 
-impl Property for ScreenshotJxlDistance {
+impl PlainProperty for ScreenshotJxlDistance {
     type Value = f64;
 
     const NAME: &CStr = c"screenshot-jxl-distance";
@@ -6200,7 +6200,7 @@ impl SetProperty for ScreenshotJxlDistance {}
 
 pub struct ScreenshotJxlEffort;
 
-impl Property for ScreenshotJxlEffort {
+impl PlainProperty for ScreenshotJxlEffort {
     type Value = i64;
 
     const NAME: &CStr = c"screenshot-jxl-effort";
@@ -6212,7 +6212,7 @@ impl SetProperty for ScreenshotJxlEffort {}
 
 pub struct ScreenshotAvifEncoder;
 
-impl Property for ScreenshotAvifEncoder {
+impl PlainProperty for ScreenshotAvifEncoder {
     type Value = CString;
 
     const NAME: &CStr = c"screenshot-avif-encoder";
@@ -6224,7 +6224,7 @@ impl SetProperty for ScreenshotAvifEncoder {}
 
 pub struct ScreenshotAvifOpts;
 
-impl Property for ScreenshotAvifOpts {
+impl PlainProperty for ScreenshotAvifOpts {
     // type: Key/value list
     // default_value: Some(Map([("usage", String("allintra")), ("crf", String("0")), ("cpu-used", String("8"))]))
     // choices: None
@@ -6239,7 +6239,7 @@ impl SetProperty for ScreenshotAvifOpts {}
 
 pub struct ScreenshotAvifPixfmt;
 
-impl Property for ScreenshotAvifPixfmt {
+impl PlainProperty for ScreenshotAvifPixfmt {
     type Value = CString;
 
     const NAME: &CStr = c"screenshot-avif-pixfmt";
@@ -6251,7 +6251,7 @@ impl SetProperty for ScreenshotAvifPixfmt {}
 
 pub struct ScreenshotHighBitDepth;
 
-impl Property for ScreenshotHighBitDepth {
+impl PlainProperty for ScreenshotHighBitDepth {
     type Value = bool;
 
     const NAME: &CStr = c"screenshot-high-bit-depth";
@@ -6263,7 +6263,7 @@ impl SetProperty for ScreenshotHighBitDepth {}
 
 pub struct ScreenshotTagColorspace;
 
-impl Property for ScreenshotTagColorspace {
+impl PlainProperty for ScreenshotTagColorspace {
     type Value = bool;
 
     const NAME: &CStr = c"screenshot-tag-colorspace";
@@ -6275,7 +6275,7 @@ impl SetProperty for ScreenshotTagColorspace {}
 
 pub struct AudioResampleFilterSize;
 
-impl Property for AudioResampleFilterSize {
+impl PlainProperty for AudioResampleFilterSize {
     type Value = i64;
 
     const NAME: &CStr = c"audio-resample-filter-size";
@@ -6287,7 +6287,7 @@ impl SetProperty for AudioResampleFilterSize {}
 
 pub struct AudioResamplePhaseShift;
 
-impl Property for AudioResamplePhaseShift {
+impl PlainProperty for AudioResamplePhaseShift {
     type Value = i64;
 
     const NAME: &CStr = c"audio-resample-phase-shift";
@@ -6299,7 +6299,7 @@ impl SetProperty for AudioResamplePhaseShift {}
 
 pub struct AudioResampleLinear;
 
-impl Property for AudioResampleLinear {
+impl PlainProperty for AudioResampleLinear {
     type Value = bool;
 
     const NAME: &CStr = c"audio-resample-linear";
@@ -6311,7 +6311,7 @@ impl SetProperty for AudioResampleLinear {}
 
 pub struct AudioResampleCutoff;
 
-impl Property for AudioResampleCutoff {
+impl PlainProperty for AudioResampleCutoff {
     type Value = f64;
 
     const NAME: &CStr = c"audio-resample-cutoff";
@@ -6323,7 +6323,7 @@ impl SetProperty for AudioResampleCutoff {}
 
 pub struct AudioNormalizeDownmix;
 
-impl Property for AudioNormalizeDownmix {
+impl PlainProperty for AudioNormalizeDownmix {
     type Value = bool;
 
     const NAME: &CStr = c"audio-normalize-downmix";
@@ -6335,7 +6335,7 @@ impl SetProperty for AudioNormalizeDownmix {}
 
 pub struct AudioResampleMaxOutputSize;
 
-impl Property for AudioResampleMaxOutputSize {
+impl PlainProperty for AudioResampleMaxOutputSize {
     type Value = f64;
 
     const NAME: &CStr = c"audio-resample-max-output-size";
@@ -6347,7 +6347,7 @@ impl SetProperty for AudioResampleMaxOutputSize {}
 
 pub struct AudioSwresampleO;
 
-impl Property for AudioSwresampleO {
+impl PlainProperty for AudioSwresampleO {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -6362,7 +6362,7 @@ impl SetProperty for AudioSwresampleO {}
 
 pub struct InputConf;
 
-impl Property for InputConf {
+impl PlainProperty for InputConf {
     type Value = CString;
 
     const NAME: &CStr = c"input-conf";
@@ -6374,7 +6374,7 @@ impl SetProperty for InputConf {}
 
 pub struct InputArDelay;
 
-impl Property for InputArDelay {
+impl PlainProperty for InputArDelay {
     type Value = i64;
 
     const NAME: &CStr = c"input-ar-delay";
@@ -6386,7 +6386,7 @@ impl SetProperty for InputArDelay {}
 
 pub struct InputArRate;
 
-impl Property for InputArRate {
+impl PlainProperty for InputArRate {
     type Value = i64;
 
     const NAME: &CStr = c"input-ar-rate";
@@ -6398,7 +6398,7 @@ impl SetProperty for InputArRate {}
 
 pub struct InputDefaultBindings;
 
-impl Property for InputDefaultBindings {
+impl PlainProperty for InputDefaultBindings {
     type Value = bool;
 
     const NAME: &CStr = c"input-default-bindings";
@@ -6410,7 +6410,7 @@ impl SetProperty for InputDefaultBindings {}
 
 pub struct InputBuiltinBindings;
 
-impl Property for InputBuiltinBindings {
+impl PlainProperty for InputBuiltinBindings {
     type Value = bool;
 
     const NAME: &CStr = c"input-builtin-bindings";
@@ -6422,7 +6422,7 @@ impl SetProperty for InputBuiltinBindings {}
 
 pub struct InputBuiltinDragging;
 
-impl Property for InputBuiltinDragging {
+impl PlainProperty for InputBuiltinDragging {
     type Value = bool;
 
     const NAME: &CStr = c"input-builtin-dragging";
@@ -6434,7 +6434,7 @@ impl SetProperty for InputBuiltinDragging {}
 
 pub struct InputTest;
 
-impl Property for InputTest {
+impl PlainProperty for InputTest {
     type Value = bool;
 
     const NAME: &CStr = c"input-test";
@@ -6446,7 +6446,7 @@ impl SetProperty for InputTest {}
 
 pub struct InputDoubleclickTime;
 
-impl Property for InputDoubleclickTime {
+impl PlainProperty for InputDoubleclickTime {
     type Value = i64;
 
     const NAME: &CStr = c"input-doubleclick-time";
@@ -6458,7 +6458,7 @@ impl SetProperty for InputDoubleclickTime {}
 
 pub struct InputRightAltGr;
 
-impl Property for InputRightAltGr {
+impl PlainProperty for InputRightAltGr {
     type Value = bool;
 
     const NAME: &CStr = c"input-right-alt-gr";
@@ -6470,7 +6470,7 @@ impl SetProperty for InputRightAltGr {}
 
 pub struct InputKeyFifoSize;
 
-impl Property for InputKeyFifoSize {
+impl PlainProperty for InputKeyFifoSize {
     type Value = i64;
 
     const NAME: &CStr = c"input-key-fifo-size";
@@ -6482,7 +6482,7 @@ impl SetProperty for InputKeyFifoSize {}
 
 pub struct InputCursor;
 
-impl Property for InputCursor {
+impl PlainProperty for InputCursor {
     type Value = bool;
 
     const NAME: &CStr = c"input-cursor";
@@ -6494,7 +6494,7 @@ impl SetProperty for InputCursor {}
 
 pub struct InputVoKeyboard;
 
-impl Property for InputVoKeyboard {
+impl PlainProperty for InputVoKeyboard {
     type Value = bool;
 
     const NAME: &CStr = c"input-vo-keyboard";
@@ -6506,7 +6506,7 @@ impl SetProperty for InputVoKeyboard {}
 
 pub struct InputMediaKeys;
 
-impl Property for InputMediaKeys {
+impl PlainProperty for InputMediaKeys {
     type Value = bool;
 
     const NAME: &CStr = c"input-media-keys";
@@ -6518,7 +6518,7 @@ impl SetProperty for InputMediaKeys {}
 
 pub struct InputPreprocessWheel;
 
-impl Property for InputPreprocessWheel {
+impl PlainProperty for InputPreprocessWheel {
     type Value = bool;
 
     const NAME: &CStr = c"input-preprocess-wheel";
@@ -6530,7 +6530,7 @@ impl SetProperty for InputPreprocessWheel {}
 
 pub struct InputTouchEmulateMouse;
 
-impl Property for InputTouchEmulateMouse {
+impl PlainProperty for InputTouchEmulateMouse {
     type Value = bool;
 
     const NAME: &CStr = c"input-touch-emulate-mouse";
@@ -6542,7 +6542,7 @@ impl SetProperty for InputTouchEmulateMouse {}
 
 pub struct InputTabletEmulateMouse;
 
-impl Property for InputTabletEmulateMouse {
+impl PlainProperty for InputTabletEmulateMouse {
     type Value = bool;
 
     const NAME: &CStr = c"input-tablet-emulate-mouse";
@@ -6554,7 +6554,7 @@ impl SetProperty for InputTabletEmulateMouse {}
 
 pub struct InputDraggingDeadzone;
 
-impl Property for InputDraggingDeadzone {
+impl PlainProperty for InputDraggingDeadzone {
     type Value = i64;
 
     const NAME: &CStr = c"input-dragging-deadzone";
@@ -6566,7 +6566,7 @@ impl SetProperty for InputDraggingDeadzone {}
 
 pub struct WindowDragging;
 
-impl Property for WindowDragging {
+impl PlainProperty for WindowDragging {
     type Value = bool;
 
     const NAME: &CStr = c"window-dragging";
@@ -6578,7 +6578,7 @@ impl SetProperty for WindowDragging {}
 
 pub struct ClipboardMonitor;
 
-impl Property for ClipboardMonitor {
+impl PlainProperty for ClipboardMonitor {
     type Value = bool;
 
     const NAME: &CStr = c"clipboard-monitor";
@@ -6590,7 +6590,7 @@ impl SetProperty for ClipboardMonitor {}
 
 pub struct ClipboardXwayland;
 
-impl Property for ClipboardXwayland {
+impl PlainProperty for ClipboardXwayland {
     type Value = bool;
 
     const NAME: &CStr = c"clipboard-xwayland";
@@ -6602,7 +6602,7 @@ impl SetProperty for ClipboardXwayland {}
 
 pub struct ClipboardBackends;
 
-impl Property for ClipboardBackends {
+impl PlainProperty for ClipboardBackends {
     // type: Object settings list
     // default_value: Some(Array([Map([("name", String("win32")), ("enabled", Flag(true)), ("params", Map([]))]), Map([("name", String("mac")), ("enabled", Flag(true)), ("params", Map([]))]), Map([("name", String("wayland")), ("enabled", Flag(true)), ("params", Map([]))]), Map([("name", String("x11")), ("enabled", Flag(true)), ("params", Map([]))]), Map([("name", String("vo")), ("enabled", Flag(true)), ("params", Map([]))])]))
     // choices: Some(["wayland", "x11", "vo"])
@@ -6617,7 +6617,7 @@ impl SetProperty for ClipboardBackends {}
 
 pub struct CurlEnabled;
 
-impl Property for CurlEnabled {
+impl PlainProperty for CurlEnabled {
     type Value = bool;
 
     const NAME: &CStr = c"curl-enabled";
@@ -6647,7 +6647,7 @@ pub enum CurlHttpVersion {
     V3Only,
 }
 
-impl Property for CurlHttpVersion {
+impl PlainProperty for CurlHttpVersion {
     type Value = Self;
 
     const NAME: &CStr = c"curl-http-version";
@@ -6659,7 +6659,7 @@ impl SetProperty for CurlHttpVersion {}
 
 pub struct CurlMaxRedirects;
 
-impl Property for CurlMaxRedirects {
+impl PlainProperty for CurlMaxRedirects {
     type Value = i64;
 
     const NAME: &CStr = c"curl-max-redirects";
@@ -6671,7 +6671,7 @@ impl SetProperty for CurlMaxRedirects {}
 
 pub struct CurlMaxRetries;
 
-impl Property for CurlMaxRetries {
+impl PlainProperty for CurlMaxRetries {
     type Value = i64;
 
     const NAME: &CStr = c"curl-max-retries";
@@ -6683,7 +6683,7 @@ impl SetProperty for CurlMaxRetries {}
 
 pub struct CurlConnectTimeout;
 
-impl Property for CurlConnectTimeout {
+impl PlainProperty for CurlConnectTimeout {
     type Value = f64;
 
     const NAME: &CStr = c"curl-connect-timeout";
@@ -6695,7 +6695,7 @@ impl SetProperty for CurlConnectTimeout {}
 
 pub struct CurlBufferSize;
 
-impl Property for CurlBufferSize {
+impl PlainProperty for CurlBufferSize {
     type Value = i64;
 
     const NAME: &CStr = c"curl-buffer-size";
@@ -6707,7 +6707,7 @@ impl SetProperty for CurlBufferSize {}
 
 pub struct CurlMaxRequestSize;
 
-impl Property for CurlMaxRequestSize {
+impl PlainProperty for CurlMaxRequestSize {
     type Value = i64;
 
     const NAME: &CStr = c"curl-max-request-size";
@@ -6719,7 +6719,7 @@ impl SetProperty for CurlMaxRequestSize {}
 
 pub struct Vo;
 
-impl Property for Vo {
+impl PlainProperty for Vo {
     // type: Object settings list
     // default_value: Some(Array([]))
     // choices: Some(["gpu-next", "gpu", "vdpau", "dmabuf-wayland", "wlshm", "vaapi", "x11", "libmpv", "null", "image", "tct", "caca", "drm", "kitty", "lavc"])
@@ -6734,7 +6734,7 @@ impl SetProperty for Vo {}
 
 pub struct TaskbarProgress;
 
-impl Property for TaskbarProgress {
+impl PlainProperty for TaskbarProgress {
     type Value = bool;
 
     const NAME: &CStr = c"taskbar-progress";
@@ -6758,7 +6758,7 @@ pub enum DragAndDrop {
     InsertNext,
 }
 
-impl Property for DragAndDrop {
+impl PlainProperty for DragAndDrop {
     type Value = Self;
 
     const NAME: &CStr = c"drag-and-drop";
@@ -6770,7 +6770,7 @@ impl SetProperty for DragAndDrop {}
 
 pub struct SnapWindow;
 
-impl Property for SnapWindow {
+impl PlainProperty for SnapWindow {
     type Value = bool;
 
     const NAME: &CStr = c"snap-window";
@@ -6782,7 +6782,7 @@ impl SetProperty for SnapWindow {}
 
 pub struct Ontop;
 
-impl Property for Ontop {
+impl PlainProperty for Ontop {
     type Value = bool;
 
     const NAME: &CStr = c"ontop";
@@ -6804,7 +6804,7 @@ pub enum OntopLevel {
     Level(i64),
 }
 
-impl Property for OntopLevel {
+impl PlainProperty for OntopLevel {
     type Value = Self;
 
     const NAME: &CStr = c"ontop-level";
@@ -6816,7 +6816,7 @@ impl SetProperty for OntopLevel {}
 
 pub struct Border;
 
-impl Property for Border {
+impl PlainProperty for Border {
     type Value = bool;
 
     const NAME: &CStr = c"border";
@@ -6828,7 +6828,7 @@ impl SetProperty for Border {}
 
 pub struct TitleBar;
 
-impl Property for TitleBar {
+impl PlainProperty for TitleBar {
     type Value = bool;
 
     const NAME: &CStr = c"title-bar";
@@ -6840,7 +6840,7 @@ impl SetProperty for TitleBar {}
 
 pub struct OnAllWorkspaces;
 
-impl Property for OnAllWorkspaces {
+impl PlainProperty for OnAllWorkspaces {
     type Value = bool;
 
     const NAME: &CStr = c"on-all-workspaces";
@@ -6852,7 +6852,7 @@ impl SetProperty for OnAllWorkspaces {}
 
 pub struct Geometry;
 
-impl Property for Geometry {
+impl PlainProperty for Geometry {
     // type: Window geometry
     // default_value: Some(String(""))
     // choices: None
@@ -6867,7 +6867,7 @@ impl SetProperty for Geometry {}
 
 pub struct Autofit;
 
-impl Property for Autofit {
+impl PlainProperty for Autofit {
     // type: Window size
     // default_value: Some(String(""))
     // choices: None
@@ -6882,7 +6882,7 @@ impl SetProperty for Autofit {}
 
 pub struct AutofitLarger;
 
-impl Property for AutofitLarger {
+impl PlainProperty for AutofitLarger {
     // type: Window size
     // default_value: Some(String(""))
     // choices: None
@@ -6897,7 +6897,7 @@ impl SetProperty for AutofitLarger {}
 
 pub struct AutofitSmaller;
 
-impl Property for AutofitSmaller {
+impl PlainProperty for AutofitSmaller {
     // type: Window size
     // default_value: Some(String(""))
     // choices: None
@@ -6912,7 +6912,7 @@ impl SetProperty for AutofitSmaller {}
 
 pub struct AutoWindowResize;
 
-impl Property for AutoWindowResize {
+impl PlainProperty for AutoWindowResize {
     type Value = bool;
 
     const NAME: &CStr = c"auto-window-resize";
@@ -6924,7 +6924,7 @@ impl SetProperty for AutoWindowResize {}
 
 pub struct WindowScale;
 
-impl Property for WindowScale {
+impl PlainProperty for WindowScale {
     type Value = f64;
 
     const NAME: &CStr = c"window-scale";
@@ -6936,7 +6936,7 @@ impl SetProperty for WindowScale {}
 
 pub struct WindowMinimized;
 
-impl Property for WindowMinimized {
+impl PlainProperty for WindowMinimized {
     type Value = bool;
 
     const NAME: &CStr = c"window-minimized";
@@ -6948,7 +6948,7 @@ impl SetProperty for WindowMinimized {}
 
 pub struct WindowMaximized;
 
-impl Property for WindowMaximized {
+impl PlainProperty for WindowMaximized {
     type Value = bool;
 
     const NAME: &CStr = c"window-maximized";
@@ -6968,7 +6968,7 @@ pub enum FocusOn {
     All,
 }
 
-impl Property for FocusOn {
+impl PlainProperty for FocusOn {
     type Value = Self;
 
     const NAME: &CStr = c"focus-on";
@@ -6980,7 +6980,7 @@ impl SetProperty for FocusOn {}
 
 pub struct ForceRender;
 
-impl Property for ForceRender {
+impl PlainProperty for ForceRender {
     type Value = bool;
 
     const NAME: &CStr = c"force-render";
@@ -6992,7 +6992,7 @@ impl SetProperty for ForceRender {}
 
 pub struct ForceWindowPosition;
 
-impl Property for ForceWindowPosition {
+impl PlainProperty for ForceWindowPosition {
     type Value = bool;
 
     const NAME: &CStr = c"force-window-position";
@@ -7004,7 +7004,7 @@ impl SetProperty for ForceWindowPosition {}
 
 pub struct X11Name;
 
-impl Property for X11Name {
+impl PlainProperty for X11Name {
     type Value = CString;
 
     const NAME: &CStr = c"x11-name";
@@ -7016,7 +7016,7 @@ impl SetProperty for X11Name {}
 
 pub struct WaylandAppId;
 
-impl Property for WaylandAppId {
+impl PlainProperty for WaylandAppId {
     type Value = CString;
 
     const NAME: &CStr = c"wayland-app-id";
@@ -7028,7 +7028,7 @@ impl SetProperty for WaylandAppId {}
 
 pub struct Monitoraspect;
 
-impl Property for Monitoraspect {
+impl PlainProperty for Monitoraspect {
     type Value = f32;
 
     const NAME: &CStr = c"monitoraspect";
@@ -7040,7 +7040,7 @@ impl SetProperty for Monitoraspect {}
 
 pub struct Monitorpixelaspect;
 
-impl Property for Monitorpixelaspect {
+impl PlainProperty for Monitorpixelaspect {
     type Value = f32;
 
     const NAME: &CStr = c"monitorpixelaspect";
@@ -7052,7 +7052,7 @@ impl SetProperty for Monitorpixelaspect {}
 
 pub struct Fullscreen;
 
-impl Property for Fullscreen {
+impl PlainProperty for Fullscreen {
     type Value = bool;
 
     const NAME: &CStr = c"fullscreen";
@@ -7064,7 +7064,7 @@ impl SetProperty for Fullscreen {}
 
 pub struct InputCursorPassthrough;
 
-impl Property for InputCursorPassthrough {
+impl PlainProperty for InputCursorPassthrough {
     type Value = bool;
 
     const NAME: &CStr = c"input-cursor-passthrough";
@@ -7076,7 +7076,7 @@ impl SetProperty for InputCursorPassthrough {}
 
 pub struct NativeKeyrepeat;
 
-impl Property for NativeKeyrepeat {
+impl PlainProperty for NativeKeyrepeat {
     type Value = bool;
 
     const NAME: &CStr = c"native-keyrepeat";
@@ -7088,7 +7088,7 @@ impl SetProperty for NativeKeyrepeat {}
 
 pub struct InputIme;
 
-impl Property for InputIme {
+impl PlainProperty for InputIme {
     type Value = bool;
 
     const NAME: &CStr = c"input-ime";
@@ -7100,7 +7100,7 @@ impl SetProperty for InputIme {}
 
 pub struct Panscan;
 
-impl Property for Panscan {
+impl PlainProperty for Panscan {
     type Value = f32;
 
     const NAME: &CStr = c"panscan";
@@ -7112,7 +7112,7 @@ impl SetProperty for Panscan {}
 
 pub struct VideoZoom;
 
-impl Property for VideoZoom {
+impl PlainProperty for VideoZoom {
     type Value = f32;
 
     const NAME: &CStr = c"video-zoom";
@@ -7124,7 +7124,7 @@ impl SetProperty for VideoZoom {}
 
 pub struct VideoPanX;
 
-impl Property for VideoPanX {
+impl PlainProperty for VideoPanX {
     type Value = f32;
 
     const NAME: &CStr = c"video-pan-x";
@@ -7136,7 +7136,7 @@ impl SetProperty for VideoPanX {}
 
 pub struct VideoPanY;
 
-impl Property for VideoPanY {
+impl PlainProperty for VideoPanY {
     type Value = f32;
 
     const NAME: &CStr = c"video-pan-y";
@@ -7148,7 +7148,7 @@ impl SetProperty for VideoPanY {}
 
 pub struct VideoAlignX;
 
-impl Property for VideoAlignX {
+impl PlainProperty for VideoAlignX {
     type Value = f32;
 
     const NAME: &CStr = c"video-align-x";
@@ -7160,7 +7160,7 @@ impl SetProperty for VideoAlignX {}
 
 pub struct VideoAlignY;
 
-impl Property for VideoAlignY {
+impl PlainProperty for VideoAlignY {
     type Value = f32;
 
     const NAME: &CStr = c"video-align-y";
@@ -7172,7 +7172,7 @@ impl SetProperty for VideoAlignY {}
 
 pub struct VideoScaleX;
 
-impl Property for VideoScaleX {
+impl PlainProperty for VideoScaleX {
     type Value = f32;
 
     const NAME: &CStr = c"video-scale-x";
@@ -7184,7 +7184,7 @@ impl SetProperty for VideoScaleX {}
 
 pub struct VideoScaleY;
 
-impl Property for VideoScaleY {
+impl PlainProperty for VideoScaleY {
     type Value = f32;
 
     const NAME: &CStr = c"video-scale-y";
@@ -7196,7 +7196,7 @@ impl SetProperty for VideoScaleY {}
 
 pub struct VideoMarginRatioLeft;
 
-impl Property for VideoMarginRatioLeft {
+impl PlainProperty for VideoMarginRatioLeft {
     type Value = f32;
 
     const NAME: &CStr = c"video-margin-ratio-left";
@@ -7208,7 +7208,7 @@ impl SetProperty for VideoMarginRatioLeft {}
 
 pub struct VideoMarginRatioRight;
 
-impl Property for VideoMarginRatioRight {
+impl PlainProperty for VideoMarginRatioRight {
     type Value = f32;
 
     const NAME: &CStr = c"video-margin-ratio-right";
@@ -7220,7 +7220,7 @@ impl SetProperty for VideoMarginRatioRight {}
 
 pub struct VideoMarginRatioTop;
 
-impl Property for VideoMarginRatioTop {
+impl PlainProperty for VideoMarginRatioTop {
     type Value = f32;
 
     const NAME: &CStr = c"video-margin-ratio-top";
@@ -7232,7 +7232,7 @@ impl SetProperty for VideoMarginRatioTop {}
 
 pub struct VideoMarginRatioBottom;
 
-impl Property for VideoMarginRatioBottom {
+impl PlainProperty for VideoMarginRatioBottom {
     type Value = f32;
 
     const NAME: &CStr = c"video-margin-ratio-bottom";
@@ -7244,7 +7244,7 @@ impl SetProperty for VideoMarginRatioBottom {}
 
 pub struct VideoCrop;
 
-impl Property for VideoCrop {
+impl PlainProperty for VideoCrop {
     // type: Video rect
     // default_value: Some(String(""))
     // choices: None
@@ -7267,7 +7267,7 @@ pub enum VideoUnscaled {
     DownscaleBig,
 }
 
-impl Property for VideoUnscaled {
+impl PlainProperty for VideoUnscaled {
     type Value = Self;
 
     const NAME: &CStr = c"video-unscaled";
@@ -7279,7 +7279,7 @@ impl SetProperty for VideoUnscaled {}
 
 pub struct VideoRecenter;
 
-impl Property for VideoRecenter {
+impl PlainProperty for VideoRecenter {
     type Value = bool;
 
     const NAME: &CStr = c"video-recenter";
@@ -7291,7 +7291,7 @@ impl SetProperty for VideoRecenter {}
 
 pub struct Wid;
 
-impl Property for Wid {
+impl PlainProperty for Wid {
     type Value = i64;
 
     const NAME: &CStr = c"wid";
@@ -7309,7 +7309,7 @@ pub enum Screen {
     Index(i64),
 }
 
-impl Property for Screen {
+impl PlainProperty for Screen {
     type Value = Self;
 
     const NAME: &CStr = c"screen";
@@ -7321,7 +7321,7 @@ impl SetProperty for Screen {}
 
 pub struct ScreenName;
 
-impl Property for ScreenName {
+impl PlainProperty for ScreenName {
     type Value = CString;
 
     const NAME: &CStr = c"screen-name";
@@ -7341,7 +7341,7 @@ pub enum FsScreen {
     Index(i64),
 }
 
-impl Property for FsScreen {
+impl PlainProperty for FsScreen {
     type Value = Self;
 
     const NAME: &CStr = c"fs-screen";
@@ -7353,7 +7353,7 @@ impl SetProperty for FsScreen {}
 
 pub struct FsScreenName;
 
-impl Property for FsScreenName {
+impl PlainProperty for FsScreenName {
     type Value = CString;
 
     const NAME: &CStr = c"fs-screen-name";
@@ -7365,7 +7365,7 @@ impl SetProperty for FsScreenName {}
 
 pub struct Keepaspect;
 
-impl Property for Keepaspect {
+impl PlainProperty for Keepaspect {
     type Value = bool;
 
     const NAME: &CStr = c"keepaspect";
@@ -7377,7 +7377,7 @@ impl SetProperty for Keepaspect {}
 
 pub struct KeepaspectWindow;
 
-impl Property for KeepaspectWindow {
+impl PlainProperty for KeepaspectWindow {
     type Value = bool;
 
     const NAME: &CStr = c"keepaspect-window";
@@ -7389,7 +7389,7 @@ impl SetProperty for KeepaspectWindow {}
 
 pub struct HidpiWindowScale;
 
-impl Property for HidpiWindowScale {
+impl PlainProperty for HidpiWindowScale {
     type Value = bool;
 
     const NAME: &CStr = c"hidpi-window-scale";
@@ -7401,7 +7401,7 @@ impl SetProperty for HidpiWindowScale {}
 
 pub struct NativeFs;
 
-impl Property for NativeFs {
+impl PlainProperty for NativeFs {
     type Value = bool;
 
     const NAME: &CStr = c"native-fs";
@@ -7413,7 +7413,7 @@ impl SetProperty for NativeFs {}
 
 pub struct NativeTouch;
 
-impl Property for NativeTouch {
+impl PlainProperty for NativeTouch {
     type Value = bool;
 
     const NAME: &CStr = c"native-touch";
@@ -7425,7 +7425,7 @@ impl SetProperty for NativeTouch {}
 
 pub struct ShowInTaskbar;
 
-impl Property for ShowInTaskbar {
+impl PlainProperty for ShowInTaskbar {
     type Value = bool;
 
     const NAME: &CStr = c"show-in-taskbar";
@@ -7437,7 +7437,7 @@ impl SetProperty for ShowInTaskbar {}
 
 pub struct DisplayFpsOverride;
 
-impl Property for DisplayFpsOverride {
+impl PlainProperty for DisplayFpsOverride {
     type Value = f64;
 
     const NAME: &CStr = c"display-fps-override";
@@ -7449,7 +7449,7 @@ impl SetProperty for DisplayFpsOverride {}
 
 pub struct VideoTimingOffset;
 
-impl Property for VideoTimingOffset {
+impl PlainProperty for VideoTimingOffset {
     type Value = f64;
 
     const NAME: &CStr = c"video-timing-offset";
@@ -7481,7 +7481,7 @@ pub enum VideoSync {
     Desync,
 }
 
-impl Property for VideoSync {
+impl PlainProperty for VideoSync {
     type Value = Self;
 
     const NAME: &CStr = c"video-sync";
@@ -7501,7 +7501,7 @@ pub enum X11Netwm {
     Yes,
 }
 
-impl Property for X11Netwm {
+impl PlainProperty for X11Netwm {
     type Value = Self;
 
     const NAME: &CStr = c"x11-netwm";
@@ -7523,7 +7523,7 @@ pub enum X11BypassCompositor {
     Never,
 }
 
-impl Property for X11BypassCompositor {
+impl PlainProperty for X11BypassCompositor {
     type Value = Self;
 
     const NAME: &CStr = c"x11-bypass-compositor";
@@ -7543,7 +7543,7 @@ pub enum X11Present {
     Yes,
 }
 
-impl Property for X11Present {
+impl PlainProperty for X11Present {
     type Value = Self;
 
     const NAME: &CStr = c"x11-present";
@@ -7555,7 +7555,7 @@ impl SetProperty for X11Present {}
 
 pub struct X11WidTitle;
 
-impl Property for X11WidTitle {
+impl PlainProperty for X11WidTitle {
     type Value = bool;
 
     const NAME: &CStr = c"x11-wid-title";
@@ -7575,7 +7575,7 @@ pub enum WaylandConfigureBounds {
     Yes,
 }
 
-impl Property for WaylandConfigureBounds {
+impl PlainProperty for WaylandConfigureBounds {
     type Value = Self;
 
     const NAME: &CStr = c"wayland-configure-bounds";
@@ -7599,7 +7599,7 @@ pub enum WaylandContentType {
     Game,
 }
 
-impl Property for WaylandContentType {
+impl PlainProperty for WaylandContentType {
     type Value = Self;
 
     const NAME: &CStr = c"wayland-content-type";
@@ -7611,7 +7611,7 @@ impl SetProperty for WaylandContentType {}
 
 pub struct WaylandDisableVsync;
 
-impl Property for WaylandDisableVsync {
+impl PlainProperty for WaylandDisableVsync {
     type Value = bool;
 
     const NAME: &CStr = c"wayland-disable-vsync";
@@ -7631,7 +7631,7 @@ pub enum WaylandInternalVsync {
     Yes,
 }
 
-impl Property for WaylandInternalVsync {
+impl PlainProperty for WaylandInternalVsync {
     type Value = Self;
 
     const NAME: &CStr = c"wayland-internal-vsync";
@@ -7643,7 +7643,7 @@ impl SetProperty for WaylandInternalVsync {}
 
 pub struct WaylandEdgePixelsPointer;
 
-impl Property for WaylandEdgePixelsPointer {
+impl PlainProperty for WaylandEdgePixelsPointer {
     type Value = i64;
 
     const NAME: &CStr = c"wayland-edge-pixels-pointer";
@@ -7655,7 +7655,7 @@ impl SetProperty for WaylandEdgePixelsPointer {}
 
 pub struct WaylandEdgePixelsTouch;
 
-impl Property for WaylandEdgePixelsTouch {
+impl PlainProperty for WaylandEdgePixelsTouch {
     type Value = i64;
 
     const NAME: &CStr = c"wayland-edge-pixels-touch";
@@ -7667,7 +7667,7 @@ impl SetProperty for WaylandEdgePixelsTouch {}
 
 pub struct WaylandPresent;
 
-impl Property for WaylandPresent {
+impl PlainProperty for WaylandPresent {
     type Value = bool;
 
     const NAME: &CStr = c"wayland-present";
@@ -7679,7 +7679,7 @@ impl SetProperty for WaylandPresent {}
 
 pub struct WaylandSession;
 
-impl Property for WaylandSession {
+impl PlainProperty for WaylandSession {
     type Value = CString;
 
     const NAME: &CStr = c"wayland-session";
@@ -7691,7 +7691,7 @@ impl SetProperty for WaylandSession {}
 
 pub struct SwapchainDepth;
 
-impl Property for SwapchainDepth {
+impl PlainProperty for SwapchainDepth {
     type Value = i64;
 
     const NAME: &CStr = c"swapchain-depth";
@@ -7703,7 +7703,7 @@ impl SetProperty for SwapchainDepth {}
 
 pub struct VoVdpauChromaDeint;
 
-impl Property for VoVdpauChromaDeint {
+impl PlainProperty for VoVdpauChromaDeint {
     type Value = bool;
 
     const NAME: &CStr = c"vo-vdpau-chroma-deint";
@@ -7715,7 +7715,7 @@ impl SetProperty for VoVdpauChromaDeint {}
 
 pub struct VoVdpauPullup;
 
-impl Property for VoVdpauPullup {
+impl PlainProperty for VoVdpauPullup {
     type Value = bool;
 
     const NAME: &CStr = c"vo-vdpau-pullup";
@@ -7727,7 +7727,7 @@ impl SetProperty for VoVdpauPullup {}
 
 pub struct VoVdpauDenoise;
 
-impl Property for VoVdpauDenoise {
+impl PlainProperty for VoVdpauDenoise {
     type Value = f32;
 
     const NAME: &CStr = c"vo-vdpau-denoise";
@@ -7739,7 +7739,7 @@ impl SetProperty for VoVdpauDenoise {}
 
 pub struct VoVdpauSharpen;
 
-impl Property for VoVdpauSharpen {
+impl PlainProperty for VoVdpauSharpen {
     type Value = f32;
 
     const NAME: &CStr = c"vo-vdpau-sharpen";
@@ -7751,7 +7751,7 @@ impl SetProperty for VoVdpauSharpen {}
 
 pub struct VoVdpauHqscaling;
 
-impl Property for VoVdpauHqscaling {
+impl PlainProperty for VoVdpauHqscaling {
     type Value = i64;
 
     const NAME: &CStr = c"vo-vdpau-hqscaling";
@@ -7763,7 +7763,7 @@ impl SetProperty for VoVdpauHqscaling {}
 
 pub struct VoVdpauFps;
 
-impl Property for VoVdpauFps {
+impl PlainProperty for VoVdpauFps {
     type Value = f64;
 
     const NAME: &CStr = c"vo-vdpau-fps";
@@ -7775,7 +7775,7 @@ impl SetProperty for VoVdpauFps {}
 
 pub struct VoVdpauCompositeDetect;
 
-impl Property for VoVdpauCompositeDetect {
+impl PlainProperty for VoVdpauCompositeDetect {
     type Value = bool;
 
     const NAME: &CStr = c"vo-vdpau-composite-detect";
@@ -7787,7 +7787,7 @@ impl SetProperty for VoVdpauCompositeDetect {}
 
 pub struct VoVdpauQueuetimeWindowed;
 
-impl Property for VoVdpauQueuetimeWindowed {
+impl PlainProperty for VoVdpauQueuetimeWindowed {
     type Value = i64;
 
     const NAME: &CStr = c"vo-vdpau-queuetime-windowed";
@@ -7799,7 +7799,7 @@ impl SetProperty for VoVdpauQueuetimeWindowed {}
 
 pub struct VoVdpauQueuetimeFs;
 
-impl Property for VoVdpauQueuetimeFs {
+impl PlainProperty for VoVdpauQueuetimeFs {
     type Value = i64;
 
     const NAME: &CStr = c"vo-vdpau-queuetime-fs";
@@ -7811,7 +7811,7 @@ impl SetProperty for VoVdpauQueuetimeFs {}
 
 pub struct VoVdpauOutputSurfaces;
 
-impl Property for VoVdpauOutputSurfaces {
+impl PlainProperty for VoVdpauOutputSurfaces {
     type Value = i64;
 
     const NAME: &CStr = c"vo-vdpau-output-surfaces";
@@ -7823,7 +7823,7 @@ impl SetProperty for VoVdpauOutputSurfaces {}
 
 pub struct VoVdpauColorkey;
 
-impl Property for VoVdpauColorkey {
+impl PlainProperty for VoVdpauColorkey {
     type Value = Color;
 
     const NAME: &CStr = c"vo-vdpau-colorkey";
@@ -7835,7 +7835,7 @@ impl SetProperty for VoVdpauColorkey {}
 
 pub struct VoVdpauForceYuv;
 
-impl Property for VoVdpauForceYuv {
+impl PlainProperty for VoVdpauForceYuv {
     type Value = bool;
 
     const NAME: &CStr = c"vo-vdpau-force-yuv";
@@ -7857,7 +7857,7 @@ pub enum VoVaapiScaling {
     Nla,
 }
 
-impl Property for VoVaapiScaling {
+impl PlainProperty for VoVaapiScaling {
     type Value = Self;
 
     const NAME: &CStr = c"vo-vaapi-scaling";
@@ -7869,7 +7869,7 @@ impl SetProperty for VoVaapiScaling {}
 
 pub struct VoVaapiScaledOsd;
 
-impl Property for VoVaapiScaledOsd {
+impl PlainProperty for VoVaapiScaledOsd {
     type Value = bool;
 
     const NAME: &CStr = c"vo-vaapi-scaled-osd";
@@ -7881,7 +7881,7 @@ impl SetProperty for VoVaapiScaledOsd {}
 
 pub struct VoNullFps;
 
-impl Property for VoNullFps {
+impl PlainProperty for VoNullFps {
     type Value = f64;
 
     const NAME: &CStr = c"vo-null-fps";
@@ -7893,7 +7893,7 @@ impl SetProperty for VoNullFps {}
 
 pub struct VoImageOutdir;
 
-impl Property for VoImageOutdir {
+impl PlainProperty for VoImageOutdir {
     type Value = CString;
 
     const NAME: &CStr = c"vo-image-outdir";
@@ -7917,7 +7917,7 @@ pub enum VoImageFormat {
     Avif,
 }
 
-impl Property for VoImageFormat {
+impl PlainProperty for VoImageFormat {
     type Value = Self;
 
     const NAME: &CStr = c"vo-image-format";
@@ -7929,7 +7929,7 @@ impl SetProperty for VoImageFormat {}
 
 pub struct VoImageJpegQuality;
 
-impl Property for VoImageJpegQuality {
+impl PlainProperty for VoImageJpegQuality {
     type Value = i64;
 
     const NAME: &CStr = c"vo-image-jpeg-quality";
@@ -7941,7 +7941,7 @@ impl SetProperty for VoImageJpegQuality {}
 
 pub struct VoImageJpegSourceChroma;
 
-impl Property for VoImageJpegSourceChroma {
+impl PlainProperty for VoImageJpegSourceChroma {
     type Value = bool;
 
     const NAME: &CStr = c"vo-image-jpeg-source-chroma";
@@ -7953,7 +7953,7 @@ impl SetProperty for VoImageJpegSourceChroma {}
 
 pub struct VoImagePngCompression;
 
-impl Property for VoImagePngCompression {
+impl PlainProperty for VoImagePngCompression {
     type Value = i64;
 
     const NAME: &CStr = c"vo-image-png-compression";
@@ -7965,7 +7965,7 @@ impl SetProperty for VoImagePngCompression {}
 
 pub struct VoImagePngFilter;
 
-impl Property for VoImagePngFilter {
+impl PlainProperty for VoImagePngFilter {
     type Value = i64;
 
     const NAME: &CStr = c"vo-image-png-filter";
@@ -7977,7 +7977,7 @@ impl SetProperty for VoImagePngFilter {}
 
 pub struct VoImageWebpLossless;
 
-impl Property for VoImageWebpLossless {
+impl PlainProperty for VoImageWebpLossless {
     type Value = bool;
 
     const NAME: &CStr = c"vo-image-webp-lossless";
@@ -7989,7 +7989,7 @@ impl SetProperty for VoImageWebpLossless {}
 
 pub struct VoImageWebpQuality;
 
-impl Property for VoImageWebpQuality {
+impl PlainProperty for VoImageWebpQuality {
     type Value = i64;
 
     const NAME: &CStr = c"vo-image-webp-quality";
@@ -8001,7 +8001,7 @@ impl SetProperty for VoImageWebpQuality {}
 
 pub struct VoImageWebpCompression;
 
-impl Property for VoImageWebpCompression {
+impl PlainProperty for VoImageWebpCompression {
     type Value = i64;
 
     const NAME: &CStr = c"vo-image-webp-compression";
@@ -8013,7 +8013,7 @@ impl SetProperty for VoImageWebpCompression {}
 
 pub struct VoImageJxlDistance;
 
-impl Property for VoImageJxlDistance {
+impl PlainProperty for VoImageJxlDistance {
     type Value = f64;
 
     const NAME: &CStr = c"vo-image-jxl-distance";
@@ -8025,7 +8025,7 @@ impl SetProperty for VoImageJxlDistance {}
 
 pub struct VoImageJxlEffort;
 
-impl Property for VoImageJxlEffort {
+impl PlainProperty for VoImageJxlEffort {
     type Value = i64;
 
     const NAME: &CStr = c"vo-image-jxl-effort";
@@ -8037,7 +8037,7 @@ impl SetProperty for VoImageJxlEffort {}
 
 pub struct VoImageAvifEncoder;
 
-impl Property for VoImageAvifEncoder {
+impl PlainProperty for VoImageAvifEncoder {
     type Value = CString;
 
     const NAME: &CStr = c"vo-image-avif-encoder";
@@ -8049,7 +8049,7 @@ impl SetProperty for VoImageAvifEncoder {}
 
 pub struct VoImageAvifOpts;
 
-impl Property for VoImageAvifOpts {
+impl PlainProperty for VoImageAvifOpts {
     // type: Key/value list
     // default_value: Some(Map([("usage", String("allintra")), ("crf", String("0")), ("cpu-used", String("8"))]))
     // choices: None
@@ -8064,7 +8064,7 @@ impl SetProperty for VoImageAvifOpts {}
 
 pub struct VoImageAvifPixfmt;
 
-impl Property for VoImageAvifPixfmt {
+impl PlainProperty for VoImageAvifPixfmt {
     type Value = CString;
 
     const NAME: &CStr = c"vo-image-avif-pixfmt";
@@ -8076,7 +8076,7 @@ impl SetProperty for VoImageAvifPixfmt {}
 
 pub struct VoImageHighBitDepth;
 
-impl Property for VoImageHighBitDepth {
+impl PlainProperty for VoImageHighBitDepth {
     type Value = bool;
 
     const NAME: &CStr = c"vo-image-high-bit-depth";
@@ -8088,7 +8088,7 @@ impl SetProperty for VoImageHighBitDepth {}
 
 pub struct VoImageTagColorspace;
 
-impl Property for VoImageTagColorspace {
+impl PlainProperty for VoImageTagColorspace {
     type Value = bool;
 
     const NAME: &CStr = c"vo-image-tag-colorspace";
@@ -8106,7 +8106,7 @@ pub enum VoTctAlgo {
     HalfBlocks,
 }
 
-impl Property for VoTctAlgo {
+impl PlainProperty for VoTctAlgo {
     type Value = Self;
 
     const NAME: &CStr = c"vo-tct-algo";
@@ -8118,7 +8118,7 @@ impl SetProperty for VoTctAlgo {}
 
 pub struct VoTctWidth;
 
-impl Property for VoTctWidth {
+impl PlainProperty for VoTctWidth {
     type Value = i64;
 
     const NAME: &CStr = c"vo-tct-width";
@@ -8130,7 +8130,7 @@ impl SetProperty for VoTctWidth {}
 
 pub struct VoTctHeight;
 
-impl Property for VoTctHeight {
+impl PlainProperty for VoTctHeight {
     type Value = i64;
 
     const NAME: &CStr = c"vo-tct-height";
@@ -8142,7 +8142,7 @@ impl SetProperty for VoTctHeight {}
 
 pub struct VoTct256;
 
-impl Property for VoTct256 {
+impl PlainProperty for VoTct256 {
     type Value = bool;
 
     const NAME: &CStr = c"vo-tct-256";
@@ -8162,7 +8162,7 @@ pub enum VoTctBuffering {
     Frame,
 }
 
-impl Property for VoTctBuffering {
+impl PlainProperty for VoTctBuffering {
     type Value = Self;
 
     const NAME: &CStr = c"vo-tct-buffering";
@@ -8174,7 +8174,7 @@ impl SetProperty for VoTctBuffering {}
 
 pub struct VoKittyWidth;
 
-impl Property for VoKittyWidth {
+impl PlainProperty for VoKittyWidth {
     type Value = i64;
 
     const NAME: &CStr = c"vo-kitty-width";
@@ -8186,7 +8186,7 @@ impl SetProperty for VoKittyWidth {}
 
 pub struct VoKittyHeight;
 
-impl Property for VoKittyHeight {
+impl PlainProperty for VoKittyHeight {
     type Value = i64;
 
     const NAME: &CStr = c"vo-kitty-height";
@@ -8198,7 +8198,7 @@ impl SetProperty for VoKittyHeight {}
 
 pub struct VoKittyTop;
 
-impl Property for VoKittyTop {
+impl PlainProperty for VoKittyTop {
     type Value = i64;
 
     const NAME: &CStr = c"vo-kitty-top";
@@ -8210,7 +8210,7 @@ impl SetProperty for VoKittyTop {}
 
 pub struct VoKittyLeft;
 
-impl Property for VoKittyLeft {
+impl PlainProperty for VoKittyLeft {
     type Value = i64;
 
     const NAME: &CStr = c"vo-kitty-left";
@@ -8222,7 +8222,7 @@ impl SetProperty for VoKittyLeft {}
 
 pub struct VoKittyRows;
 
-impl Property for VoKittyRows {
+impl PlainProperty for VoKittyRows {
     type Value = i64;
 
     const NAME: &CStr = c"vo-kitty-rows";
@@ -8234,7 +8234,7 @@ impl SetProperty for VoKittyRows {}
 
 pub struct VoKittyCols;
 
-impl Property for VoKittyCols {
+impl PlainProperty for VoKittyCols {
     type Value = i64;
 
     const NAME: &CStr = c"vo-kitty-cols";
@@ -8246,7 +8246,7 @@ impl SetProperty for VoKittyCols {}
 
 pub struct VoKittyConfigClear;
 
-impl Property for VoKittyConfigClear {
+impl PlainProperty for VoKittyConfigClear {
     type Value = bool;
 
     const NAME: &CStr = c"vo-kitty-config-clear";
@@ -8258,7 +8258,7 @@ impl SetProperty for VoKittyConfigClear {}
 
 pub struct VoKittyAltScreen;
 
-impl Property for VoKittyAltScreen {
+impl PlainProperty for VoKittyAltScreen {
     type Value = bool;
 
     const NAME: &CStr = c"vo-kitty-alt-screen";
@@ -8270,7 +8270,7 @@ impl SetProperty for VoKittyAltScreen {}
 
 pub struct VoKittyUseShm;
 
-impl Property for VoKittyUseShm {
+impl PlainProperty for VoKittyUseShm {
     type Value = bool;
 
     const NAME: &CStr = c"vo-kitty-use-shm";
@@ -8282,7 +8282,7 @@ impl SetProperty for VoKittyUseShm {}
 
 pub struct VoKittyAutoMultiplexerPassthrough;
 
-impl Property for VoKittyAutoMultiplexerPassthrough {
+impl PlainProperty for VoKittyAutoMultiplexerPassthrough {
     type Value = bool;
 
     const NAME: &CStr = c"vo-kitty-auto-multiplexer-passthrough";
@@ -8302,7 +8302,7 @@ pub enum Cache {
     Yes,
 }
 
-impl Property for Cache {
+impl PlainProperty for Cache {
     type Value = Self;
 
     const NAME: &CStr = c"cache";
@@ -8314,7 +8314,7 @@ impl SetProperty for Cache {}
 
 pub struct CacheOnDisk;
 
-impl Property for CacheOnDisk {
+impl PlainProperty for CacheOnDisk {
     type Value = bool;
 
     const NAME: &CStr = c"cache-on-disk";
@@ -8326,7 +8326,7 @@ impl SetProperty for CacheOnDisk {}
 
 pub struct DemuxerReadaheadSecs;
 
-impl Property for DemuxerReadaheadSecs {
+impl PlainProperty for DemuxerReadaheadSecs {
     type Value = f64;
 
     const NAME: &CStr = c"demuxer-readahead-secs";
@@ -8338,7 +8338,7 @@ impl SetProperty for DemuxerReadaheadSecs {}
 
 pub struct DemuxerHysteresisSecs;
 
-impl Property for DemuxerHysteresisSecs {
+impl PlainProperty for DemuxerHysteresisSecs {
     type Value = f64;
 
     const NAME: &CStr = c"demuxer-hysteresis-secs";
@@ -8350,7 +8350,7 @@ impl SetProperty for DemuxerHysteresisSecs {}
 
 pub struct DemuxerHysteresisBytes;
 
-impl Property for DemuxerHysteresisBytes {
+impl PlainProperty for DemuxerHysteresisBytes {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-hysteresis-bytes";
@@ -8362,7 +8362,7 @@ impl SetProperty for DemuxerHysteresisBytes {}
 
 pub struct DemuxerMaxBytes;
 
-impl Property for DemuxerMaxBytes {
+impl PlainProperty for DemuxerMaxBytes {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-max-bytes";
@@ -8374,7 +8374,7 @@ impl SetProperty for DemuxerMaxBytes {}
 
 pub struct DemuxerMaxBackBytes;
 
-impl Property for DemuxerMaxBackBytes {
+impl PlainProperty for DemuxerMaxBackBytes {
     type Value = i64;
 
     const NAME: &CStr = c"demuxer-max-back-bytes";
@@ -8386,7 +8386,7 @@ impl SetProperty for DemuxerMaxBackBytes {}
 
 pub struct DemuxerDonateBuffer;
 
-impl Property for DemuxerDonateBuffer {
+impl PlainProperty for DemuxerDonateBuffer {
     type Value = bool;
 
     const NAME: &CStr = c"demuxer-donate-buffer";
@@ -8398,7 +8398,7 @@ impl SetProperty for DemuxerDonateBuffer {}
 
 pub struct ForceSeekable;
 
-impl Property for ForceSeekable {
+impl PlainProperty for ForceSeekable {
     type Value = bool;
 
     const NAME: &CStr = c"force-seekable";
@@ -8410,7 +8410,7 @@ impl SetProperty for ForceSeekable {}
 
 pub struct CacheSecs;
 
-impl Property for CacheSecs {
+impl PlainProperty for CacheSecs {
     type Value = f64;
 
     const NAME: &CStr = c"cache-secs";
@@ -8422,7 +8422,7 @@ impl SetProperty for CacheSecs {}
 
 pub struct AccessReferences;
 
-impl Property for AccessReferences {
+impl PlainProperty for AccessReferences {
     type Value = bool;
 
     const NAME: &CStr = c"access-references";
@@ -8442,7 +8442,7 @@ pub enum DemuxerSeekableCache {
     Yes,
 }
 
-impl Property for DemuxerSeekableCache {
+impl PlainProperty for DemuxerSeekableCache {
     type Value = Self;
 
     const NAME: &CStr = c"demuxer-seekable-cache";
@@ -8460,7 +8460,7 @@ pub enum Index {
     Recreate,
 }
 
-impl Property for Index {
+impl PlainProperty for Index {
     type Value = Self;
 
     const NAME: &CStr = c"index";
@@ -8472,7 +8472,7 @@ impl SetProperty for Index {}
 
 pub struct MfFps;
 
-impl Property for MfFps {
+impl PlainProperty for MfFps {
     type Value = f64;
 
     const NAME: &CStr = c"mf-fps";
@@ -8484,7 +8484,7 @@ impl SetProperty for MfFps {}
 
 pub struct MfType;
 
-impl Property for MfType {
+impl PlainProperty for MfType {
     type Value = CString;
 
     const NAME: &CStr = c"mf-type";
@@ -8496,7 +8496,7 @@ impl SetProperty for MfType {}
 
 pub struct SubCreateCcTrack;
 
-impl Property for SubCreateCcTrack {
+impl PlainProperty for SubCreateCcTrack {
     type Value = bool;
 
     const NAME: &CStr = c"sub-create-cc-track";
@@ -8508,7 +8508,7 @@ impl SetProperty for SubCreateCcTrack {}
 
 pub struct StreamRecord;
 
-impl Property for StreamRecord {
+impl PlainProperty for StreamRecord {
     type Value = CString;
 
     const NAME: &CStr = c"stream-record";
@@ -8526,7 +8526,7 @@ pub enum VideoBackwardOverlap {
     Keyframes(i64),
 }
 
-impl Property for VideoBackwardOverlap {
+impl PlainProperty for VideoBackwardOverlap {
     type Value = Self;
 
     const NAME: &CStr = c"video-backward-overlap";
@@ -8544,7 +8544,7 @@ pub enum AudioBackwardOverlap {
     Keyframes(i64),
 }
 
-impl Property for AudioBackwardOverlap {
+impl PlainProperty for AudioBackwardOverlap {
     type Value = Self;
 
     const NAME: &CStr = c"audio-backward-overlap";
@@ -8556,7 +8556,7 @@ impl SetProperty for AudioBackwardOverlap {}
 
 pub struct VideoBackwardBatch;
 
-impl Property for VideoBackwardBatch {
+impl PlainProperty for VideoBackwardBatch {
     type Value = i64;
 
     const NAME: &CStr = c"video-backward-batch";
@@ -8568,7 +8568,7 @@ impl SetProperty for VideoBackwardBatch {}
 
 pub struct AudioBackwardBatch;
 
-impl Property for AudioBackwardBatch {
+impl PlainProperty for AudioBackwardBatch {
     type Value = i64;
 
     const NAME: &CStr = c"audio-backward-batch";
@@ -8580,7 +8580,7 @@ impl SetProperty for AudioBackwardBatch {}
 
 pub struct DemuxerBackwardPlaybackStep;
 
-impl Property for DemuxerBackwardPlaybackStep {
+impl PlainProperty for DemuxerBackwardPlaybackStep {
     type Value = f64;
 
     const NAME: &CStr = c"demuxer-backward-playback-step";
@@ -8592,7 +8592,7 @@ impl SetProperty for DemuxerBackwardPlaybackStep {}
 
 pub struct MetadataCodepage;
 
-impl Property for MetadataCodepage {
+impl PlainProperty for MetadataCodepage {
     type Value = CString;
 
     const NAME: &CStr = c"metadata-codepage";
@@ -8604,7 +8604,7 @@ impl SetProperty for MetadataCodepage {}
 
 pub struct DirectoryFilterTypes;
 
-impl Property for DirectoryFilterTypes {
+impl PlainProperty for DirectoryFilterTypes {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"directory-filter-types";
@@ -8624,7 +8624,7 @@ pub enum AutocreatePlaylist {
     Same,
 }
 
-impl Property for AutocreatePlaylist {
+impl PlainProperty for AutocreatePlaylist {
     type Value = Self;
 
     const NAME: &CStr = c"autocreate-playlist";
@@ -8636,7 +8636,7 @@ impl SetProperty for AutocreatePlaylist {}
 
 pub struct RarListAllVolumes;
 
-impl Property for RarListAllVolumes {
+impl PlainProperty for RarListAllVolumes {
     type Value = bool;
 
     const NAME: &CStr = c"rar-list-all-volumes";
@@ -8648,7 +8648,7 @@ impl SetProperty for RarListAllVolumes {}
 
 pub struct DemuxerCacheDir;
 
-impl Property for DemuxerCacheDir {
+impl PlainProperty for DemuxerCacheDir {
     type Value = CString;
 
     const NAME: &CStr = c"demuxer-cache-dir";
@@ -8668,7 +8668,7 @@ pub enum DemuxerCacheUnlinkFiles {
     No,
 }
 
-impl Property for DemuxerCacheUnlinkFiles {
+impl PlainProperty for DemuxerCacheUnlinkFiles {
     type Value = Self;
 
     const NAME: &CStr = c"demuxer-cache-unlink-files";
@@ -8680,7 +8680,7 @@ impl SetProperty for DemuxerCacheUnlinkFiles {}
 
 pub struct StreamBufferSize;
 
-impl Property for StreamBufferSize {
+impl PlainProperty for StreamBufferSize {
     type Value = i64;
 
     const NAME: &CStr = c"stream-buffer-size";
@@ -8692,7 +8692,7 @@ impl SetProperty for StreamBufferSize {}
 
 pub struct LoadUnsafePlaylists;
 
-impl Property for LoadUnsafePlaylists {
+impl PlainProperty for LoadUnsafePlaylists {
     type Value = bool;
 
     const NAME: &CStr = c"load-unsafe-playlists";
@@ -8704,7 +8704,7 @@ impl SetProperty for LoadUnsafePlaylists {}
 
 pub struct GpuContext;
 
-impl Property for GpuContext {
+impl PlainProperty for GpuContext {
     // type: Object settings list
     // default_value: Some(Array([]))
     // choices: Some(["auto", "waylandvk", "x11vk", "wayland", "x11egl", "drm", "displayvk"])
@@ -8719,7 +8719,7 @@ impl SetProperty for GpuContext {}
 
 pub struct GpuApi;
 
-impl Property for GpuApi {
+impl PlainProperty for GpuApi {
     // type: Object settings list
     // default_value: Some(Array([]))
     // choices: Some(["auto", "vulkan", "opengl", "vulkan"])
@@ -8734,7 +8734,7 @@ impl SetProperty for GpuApi {}
 
 pub struct GpuDebug;
 
-impl Property for GpuDebug {
+impl PlainProperty for GpuDebug {
     type Value = bool;
 
     const NAME: &CStr = c"gpu-debug";
@@ -8746,7 +8746,7 @@ impl SetProperty for GpuDebug {}
 
 pub struct GpuSw;
 
-impl Property for GpuSw {
+impl PlainProperty for GpuSw {
     type Value = bool;
 
     const NAME: &CStr = c"gpu-sw";
@@ -8766,7 +8766,7 @@ pub enum GpuDumbMode {
     No,
 }
 
-impl Property for GpuDumbMode {
+impl PlainProperty for GpuDumbMode {
     type Value = Self;
 
     const NAME: &CStr = c"gpu-dumb-mode";
@@ -8778,7 +8778,7 @@ impl SetProperty for GpuDumbMode {}
 
 pub struct GammaFactor;
 
-impl Property for GammaFactor {
+impl PlainProperty for GammaFactor {
     type Value = f32;
 
     const NAME: &CStr = c"gamma-factor";
@@ -8790,7 +8790,7 @@ impl SetProperty for GammaFactor {}
 
 pub struct GammaAuto;
 
-impl Property for GammaAuto {
+impl PlainProperty for GammaAuto {
     type Value = bool;
 
     const NAME: &CStr = c"gamma-auto";
@@ -8840,7 +8840,7 @@ pub enum TargetPrim {
     AcesAp1,
 }
 
-impl Property for TargetPrim {
+impl PlainProperty for TargetPrim {
     type Value = Self;
 
     const NAME: &CStr = c"target-prim";
@@ -8890,7 +8890,7 @@ pub enum TargetTrc {
     Scrgb,
 }
 
-impl Property for TargetTrc {
+impl PlainProperty for TargetTrc {
     type Value = Self;
 
     const NAME: &CStr = c"target-trc";
@@ -8908,7 +8908,7 @@ pub enum TargetPeak {
     Nits(i64),
 }
 
-impl Property for TargetPeak {
+impl PlainProperty for TargetPeak {
     type Value = Self;
 
     const NAME: &CStr = c"target-peak";
@@ -8926,7 +8926,7 @@ pub enum HdrReferenceWhite {
     Nits(i64),
 }
 
-impl Property for HdrReferenceWhite {
+impl PlainProperty for HdrReferenceWhite {
     type Value = Self;
 
     const NAME: &CStr = c"hdr-reference-white";
@@ -8946,7 +8946,7 @@ pub enum SdrAdjustGamma {
     No,
 }
 
-impl Property for SdrAdjustGamma {
+impl PlainProperty for SdrAdjustGamma {
     type Value = Self;
 
     const NAME: &CStr = c"sdr-adjust-gamma";
@@ -8970,7 +8970,7 @@ pub enum TreatSrgbAsPower22 {
     Auto,
 }
 
-impl Property for TreatSrgbAsPower22 {
+impl PlainProperty for TreatSrgbAsPower22 {
     type Value = Self;
 
     const NAME: &CStr = c"treat-srgb-as-power22";
@@ -8990,7 +8990,7 @@ pub enum TargetContrast {
     Ratio(i64),
 }
 
-impl Property for TargetContrast {
+impl PlainProperty for TargetContrast {
     type Value = Self;
 
     const NAME: &CStr = c"target-contrast";
@@ -9002,7 +9002,7 @@ impl SetProperty for TargetContrast {}
 
 pub struct TargetGamut;
 
-impl Property for TargetGamut {
+impl PlainProperty for TargetGamut {
     type Value = CString;
 
     const NAME: &CStr = c"target-gamut";
@@ -9040,7 +9040,7 @@ pub enum ToneMapping {
     St209410,
 }
 
-impl Property for ToneMapping {
+impl PlainProperty for ToneMapping {
     type Value = Self;
 
     const NAME: &CStr = c"tone-mapping";
@@ -9052,7 +9052,7 @@ impl SetProperty for ToneMapping {}
 
 pub struct ToneMappingParam;
 
-impl Property for ToneMappingParam {
+impl PlainProperty for ToneMappingParam {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"tone-mapping-param";
@@ -9064,7 +9064,7 @@ impl SetProperty for ToneMappingParam {}
 
 pub struct InverseToneMapping;
 
-impl Property for InverseToneMapping {
+impl PlainProperty for InverseToneMapping {
     type Value = bool;
 
     const NAME: &CStr = c"inverse-tone-mapping";
@@ -9076,7 +9076,7 @@ impl SetProperty for InverseToneMapping {}
 
 pub struct ToneMappingMaxBoost;
 
-impl Property for ToneMappingMaxBoost {
+impl PlainProperty for ToneMappingMaxBoost {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-max-boost";
@@ -9088,7 +9088,7 @@ impl SetProperty for ToneMappingMaxBoost {}
 
 pub struct ToneMappingVisualize;
 
-impl Property for ToneMappingVisualize {
+impl PlainProperty for ToneMappingVisualize {
     type Value = bool;
 
     const NAME: &CStr = c"tone-mapping-visualize";
@@ -9122,7 +9122,7 @@ pub enum GamutMappingMode {
     Linear,
 }
 
-impl Property for GamutMappingMode {
+impl PlainProperty for GamutMappingMode {
     type Value = Self;
 
     const NAME: &CStr = c"gamut-mapping-mode";
@@ -9142,7 +9142,7 @@ pub enum HdrComputePeak {
     No,
 }
 
-impl Property for HdrComputePeak {
+impl PlainProperty for HdrComputePeak {
     type Value = Self;
 
     const NAME: &CStr = c"hdr-compute-peak";
@@ -9154,7 +9154,7 @@ impl SetProperty for HdrComputePeak {}
 
 pub struct HdrPeakPercentile;
 
-impl Property for HdrPeakPercentile {
+impl PlainProperty for HdrPeakPercentile {
     type Value = f32;
 
     const NAME: &CStr = c"hdr-peak-percentile";
@@ -9166,7 +9166,7 @@ impl SetProperty for HdrPeakPercentile {}
 
 pub struct HdrPeakDecayRate;
 
-impl Property for HdrPeakDecayRate {
+impl PlainProperty for HdrPeakDecayRate {
     type Value = f32;
 
     const NAME: &CStr = c"hdr-peak-decay-rate";
@@ -9178,7 +9178,7 @@ impl SetProperty for HdrPeakDecayRate {}
 
 pub struct HdrSceneThresholdLow;
 
-impl Property for HdrSceneThresholdLow {
+impl PlainProperty for HdrSceneThresholdLow {
     type Value = f32;
 
     const NAME: &CStr = c"hdr-scene-threshold-low";
@@ -9190,7 +9190,7 @@ impl SetProperty for HdrSceneThresholdLow {}
 
 pub struct HdrSceneThresholdHigh;
 
-impl Property for HdrSceneThresholdHigh {
+impl PlainProperty for HdrSceneThresholdHigh {
     type Value = f32;
 
     const NAME: &CStr = c"hdr-scene-threshold-high";
@@ -9202,7 +9202,7 @@ impl SetProperty for HdrSceneThresholdHigh {}
 
 pub struct HdrContrastRecovery;
 
-impl Property for HdrContrastRecovery {
+impl PlainProperty for HdrContrastRecovery {
     type Value = f32;
 
     const NAME: &CStr = c"hdr-contrast-recovery";
@@ -9214,7 +9214,7 @@ impl SetProperty for HdrContrastRecovery {}
 
 pub struct HdrContrastSmoothness;
 
-impl Property for HdrContrastSmoothness {
+impl PlainProperty for HdrContrastSmoothness {
     type Value = f32;
 
     const NAME: &CStr = c"hdr-contrast-smoothness";
@@ -9226,7 +9226,7 @@ impl SetProperty for HdrContrastSmoothness {}
 
 pub struct HdrMasteringClip;
 
-impl Property for HdrMasteringClip {
+impl PlainProperty for HdrMasteringClip {
     type Value = f32;
 
     const NAME: &CStr = c"hdr-mastering-clip";
@@ -9238,7 +9238,7 @@ impl SetProperty for HdrMasteringClip {}
 
 pub struct HdrFilmStrength;
 
-impl Property for HdrFilmStrength {
+impl PlainProperty for HdrFilmStrength {
     type Value = f32;
 
     const NAME: &CStr = c"hdr-film-strength";
@@ -9250,7 +9250,7 @@ impl SetProperty for HdrFilmStrength {}
 
 pub struct OpenglPbo;
 
-impl Property for OpenglPbo {
+impl PlainProperty for OpenglPbo {
     type Value = bool;
 
     const NAME: &CStr = c"opengl-pbo";
@@ -9342,7 +9342,7 @@ pub enum Scale {
     Sphinx,
 }
 
-impl Property for Scale {
+impl PlainProperty for Scale {
     type Value = Self;
 
     const NAME: &CStr = c"scale";
@@ -9354,7 +9354,7 @@ impl SetProperty for Scale {}
 
 pub struct ScaleParam1;
 
-impl Property for ScaleParam1 {
+impl PlainProperty for ScaleParam1 {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"scale-param1";
@@ -9366,7 +9366,7 @@ impl SetProperty for ScaleParam1 {}
 
 pub struct ScaleParam2;
 
-impl Property for ScaleParam2 {
+impl PlainProperty for ScaleParam2 {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"scale-param2";
@@ -9378,7 +9378,7 @@ impl SetProperty for ScaleParam2 {}
 
 pub struct ScaleBlur;
 
-impl Property for ScaleBlur {
+impl PlainProperty for ScaleBlur {
     type Value = f32;
 
     const NAME: &CStr = c"scale-blur";
@@ -9390,7 +9390,7 @@ impl SetProperty for ScaleBlur {}
 
 pub struct ScaleTaper;
 
-impl Property for ScaleTaper {
+impl PlainProperty for ScaleTaper {
     type Value = f32;
 
     const NAME: &CStr = c"scale-taper";
@@ -9402,7 +9402,7 @@ impl SetProperty for ScaleTaper {}
 
 pub struct ScaleWparam;
 
-impl Property for ScaleWparam {
+impl PlainProperty for ScaleWparam {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"scale-wparam";
@@ -9414,7 +9414,7 @@ impl SetProperty for ScaleWparam {}
 
 pub struct ScaleWtaper;
 
-impl Property for ScaleWtaper {
+impl PlainProperty for ScaleWtaper {
     type Value = f32;
 
     const NAME: &CStr = c"scale-wtaper";
@@ -9426,7 +9426,7 @@ impl SetProperty for ScaleWtaper {}
 
 pub struct ScaleClamp;
 
-impl Property for ScaleClamp {
+impl PlainProperty for ScaleClamp {
     type Value = f32;
 
     const NAME: &CStr = c"scale-clamp";
@@ -9438,7 +9438,7 @@ impl SetProperty for ScaleClamp {}
 
 pub struct ScaleRadius;
 
-impl Property for ScaleRadius {
+impl PlainProperty for ScaleRadius {
     type Value = f32;
 
     const NAME: &CStr = c"scale-radius";
@@ -9450,7 +9450,7 @@ impl SetProperty for ScaleRadius {}
 
 pub struct ScaleAntiring;
 
-impl Property for ScaleAntiring {
+impl PlainProperty for ScaleAntiring {
     type Value = f32;
 
     const NAME: &CStr = c"scale-antiring";
@@ -9488,7 +9488,7 @@ pub enum ScaleWindow {
     Jinc,
 }
 
-impl Property for ScaleWindow {
+impl PlainProperty for ScaleWindow {
     type Value = Self;
 
     const NAME: &CStr = c"scale-window";
@@ -9582,7 +9582,7 @@ pub enum Dscale {
     Sphinx,
 }
 
-impl Property for Dscale {
+impl PlainProperty for Dscale {
     type Value = Self;
 
     const NAME: &CStr = c"dscale";
@@ -9594,7 +9594,7 @@ impl SetProperty for Dscale {}
 
 pub struct DscaleParam1;
 
-impl Property for DscaleParam1 {
+impl PlainProperty for DscaleParam1 {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"dscale-param1";
@@ -9606,7 +9606,7 @@ impl SetProperty for DscaleParam1 {}
 
 pub struct DscaleParam2;
 
-impl Property for DscaleParam2 {
+impl PlainProperty for DscaleParam2 {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"dscale-param2";
@@ -9618,7 +9618,7 @@ impl SetProperty for DscaleParam2 {}
 
 pub struct DscaleBlur;
 
-impl Property for DscaleBlur {
+impl PlainProperty for DscaleBlur {
     type Value = f32;
 
     const NAME: &CStr = c"dscale-blur";
@@ -9630,7 +9630,7 @@ impl SetProperty for DscaleBlur {}
 
 pub struct DscaleTaper;
 
-impl Property for DscaleTaper {
+impl PlainProperty for DscaleTaper {
     type Value = f32;
 
     const NAME: &CStr = c"dscale-taper";
@@ -9642,7 +9642,7 @@ impl SetProperty for DscaleTaper {}
 
 pub struct DscaleWparam;
 
-impl Property for DscaleWparam {
+impl PlainProperty for DscaleWparam {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"dscale-wparam";
@@ -9654,7 +9654,7 @@ impl SetProperty for DscaleWparam {}
 
 pub struct DscaleWtaper;
 
-impl Property for DscaleWtaper {
+impl PlainProperty for DscaleWtaper {
     type Value = f32;
 
     const NAME: &CStr = c"dscale-wtaper";
@@ -9666,7 +9666,7 @@ impl SetProperty for DscaleWtaper {}
 
 pub struct DscaleClamp;
 
-impl Property for DscaleClamp {
+impl PlainProperty for DscaleClamp {
     type Value = f32;
 
     const NAME: &CStr = c"dscale-clamp";
@@ -9678,7 +9678,7 @@ impl SetProperty for DscaleClamp {}
 
 pub struct DscaleRadius;
 
-impl Property for DscaleRadius {
+impl PlainProperty for DscaleRadius {
     type Value = f32;
 
     const NAME: &CStr = c"dscale-radius";
@@ -9690,7 +9690,7 @@ impl SetProperty for DscaleRadius {}
 
 pub struct DscaleAntiring;
 
-impl Property for DscaleAntiring {
+impl PlainProperty for DscaleAntiring {
     type Value = f32;
 
     const NAME: &CStr = c"dscale-antiring";
@@ -9728,7 +9728,7 @@ pub enum DscaleWindow {
     Jinc,
 }
 
-impl Property for DscaleWindow {
+impl PlainProperty for DscaleWindow {
     type Value = Self;
 
     const NAME: &CStr = c"dscale-window";
@@ -9822,7 +9822,7 @@ pub enum Cscale {
     Sphinx,
 }
 
-impl Property for Cscale {
+impl PlainProperty for Cscale {
     type Value = Self;
 
     const NAME: &CStr = c"cscale";
@@ -9834,7 +9834,7 @@ impl SetProperty for Cscale {}
 
 pub struct CscaleParam1;
 
-impl Property for CscaleParam1 {
+impl PlainProperty for CscaleParam1 {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"cscale-param1";
@@ -9846,7 +9846,7 @@ impl SetProperty for CscaleParam1 {}
 
 pub struct CscaleParam2;
 
-impl Property for CscaleParam2 {
+impl PlainProperty for CscaleParam2 {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"cscale-param2";
@@ -9858,7 +9858,7 @@ impl SetProperty for CscaleParam2 {}
 
 pub struct CscaleBlur;
 
-impl Property for CscaleBlur {
+impl PlainProperty for CscaleBlur {
     type Value = f32;
 
     const NAME: &CStr = c"cscale-blur";
@@ -9870,7 +9870,7 @@ impl SetProperty for CscaleBlur {}
 
 pub struct CscaleTaper;
 
-impl Property for CscaleTaper {
+impl PlainProperty for CscaleTaper {
     type Value = f32;
 
     const NAME: &CStr = c"cscale-taper";
@@ -9882,7 +9882,7 @@ impl SetProperty for CscaleTaper {}
 
 pub struct CscaleWparam;
 
-impl Property for CscaleWparam {
+impl PlainProperty for CscaleWparam {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"cscale-wparam";
@@ -9894,7 +9894,7 @@ impl SetProperty for CscaleWparam {}
 
 pub struct CscaleWtaper;
 
-impl Property for CscaleWtaper {
+impl PlainProperty for CscaleWtaper {
     type Value = f32;
 
     const NAME: &CStr = c"cscale-wtaper";
@@ -9906,7 +9906,7 @@ impl SetProperty for CscaleWtaper {}
 
 pub struct CscaleClamp;
 
-impl Property for CscaleClamp {
+impl PlainProperty for CscaleClamp {
     type Value = f32;
 
     const NAME: &CStr = c"cscale-clamp";
@@ -9918,7 +9918,7 @@ impl SetProperty for CscaleClamp {}
 
 pub struct CscaleRadius;
 
-impl Property for CscaleRadius {
+impl PlainProperty for CscaleRadius {
     type Value = f32;
 
     const NAME: &CStr = c"cscale-radius";
@@ -9930,7 +9930,7 @@ impl SetProperty for CscaleRadius {}
 
 pub struct CscaleAntiring;
 
-impl Property for CscaleAntiring {
+impl PlainProperty for CscaleAntiring {
     type Value = f32;
 
     const NAME: &CStr = c"cscale-antiring";
@@ -9968,7 +9968,7 @@ pub enum CscaleWindow {
     Jinc,
 }
 
-impl Property for CscaleWindow {
+impl PlainProperty for CscaleWindow {
     type Value = Self;
 
     const NAME: &CStr = c"cscale-window";
@@ -10040,7 +10040,7 @@ pub enum Tscale {
     Jinc,
 }
 
-impl Property for Tscale {
+impl PlainProperty for Tscale {
     type Value = Self;
 
     const NAME: &CStr = c"tscale";
@@ -10052,7 +10052,7 @@ impl SetProperty for Tscale {}
 
 pub struct TscaleParam1;
 
-impl Property for TscaleParam1 {
+impl PlainProperty for TscaleParam1 {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"tscale-param1";
@@ -10064,7 +10064,7 @@ impl SetProperty for TscaleParam1 {}
 
 pub struct TscaleParam2;
 
-impl Property for TscaleParam2 {
+impl PlainProperty for TscaleParam2 {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"tscale-param2";
@@ -10076,7 +10076,7 @@ impl SetProperty for TscaleParam2 {}
 
 pub struct TscaleBlur;
 
-impl Property for TscaleBlur {
+impl PlainProperty for TscaleBlur {
     type Value = f32;
 
     const NAME: &CStr = c"tscale-blur";
@@ -10088,7 +10088,7 @@ impl SetProperty for TscaleBlur {}
 
 pub struct TscaleTaper;
 
-impl Property for TscaleTaper {
+impl PlainProperty for TscaleTaper {
     type Value = f32;
 
     const NAME: &CStr = c"tscale-taper";
@@ -10100,7 +10100,7 @@ impl SetProperty for TscaleTaper {}
 
 pub struct TscaleWparam;
 
-impl Property for TscaleWparam {
+impl PlainProperty for TscaleWparam {
     type Value = DefaultOr<f32>;
 
     const NAME: &CStr = c"tscale-wparam";
@@ -10112,7 +10112,7 @@ impl SetProperty for TscaleWparam {}
 
 pub struct TscaleWtaper;
 
-impl Property for TscaleWtaper {
+impl PlainProperty for TscaleWtaper {
     type Value = f32;
 
     const NAME: &CStr = c"tscale-wtaper";
@@ -10124,7 +10124,7 @@ impl SetProperty for TscaleWtaper {}
 
 pub struct TscaleClamp;
 
-impl Property for TscaleClamp {
+impl PlainProperty for TscaleClamp {
     type Value = f32;
 
     const NAME: &CStr = c"tscale-clamp";
@@ -10136,7 +10136,7 @@ impl SetProperty for TscaleClamp {}
 
 pub struct TscaleRadius;
 
-impl Property for TscaleRadius {
+impl PlainProperty for TscaleRadius {
     type Value = f32;
 
     const NAME: &CStr = c"tscale-radius";
@@ -10148,7 +10148,7 @@ impl SetProperty for TscaleRadius {}
 
 pub struct TscaleAntiring;
 
-impl Property for TscaleAntiring {
+impl PlainProperty for TscaleAntiring {
     type Value = f32;
 
     const NAME: &CStr = c"tscale-antiring";
@@ -10186,7 +10186,7 @@ pub enum TscaleWindow {
     Jinc,
 }
 
-impl Property for TscaleWindow {
+impl PlainProperty for TscaleWindow {
     type Value = Self;
 
     const NAME: &CStr = c"tscale-window";
@@ -10198,7 +10198,7 @@ impl SetProperty for TscaleWindow {}
 
 pub struct ScalerResizesOnly;
 
-impl Property for ScalerResizesOnly {
+impl PlainProperty for ScalerResizesOnly {
     type Value = bool;
 
     const NAME: &CStr = c"scaler-resizes-only";
@@ -10210,7 +10210,7 @@ impl SetProperty for ScalerResizesOnly {}
 
 pub struct CorrectDownscaling;
 
-impl Property for CorrectDownscaling {
+impl PlainProperty for CorrectDownscaling {
     type Value = bool;
 
     const NAME: &CStr = c"correct-downscaling";
@@ -10222,7 +10222,7 @@ impl SetProperty for CorrectDownscaling {}
 
 pub struct LinearDownscaling;
 
-impl Property for LinearDownscaling {
+impl PlainProperty for LinearDownscaling {
     type Value = bool;
 
     const NAME: &CStr = c"linear-downscaling";
@@ -10234,7 +10234,7 @@ impl SetProperty for LinearDownscaling {}
 
 pub struct LinearUpscaling;
 
-impl Property for LinearUpscaling {
+impl PlainProperty for LinearUpscaling {
     type Value = bool;
 
     const NAME: &CStr = c"linear-upscaling";
@@ -10246,7 +10246,7 @@ impl SetProperty for LinearUpscaling {}
 
 pub struct SigmoidUpscaling;
 
-impl Property for SigmoidUpscaling {
+impl PlainProperty for SigmoidUpscaling {
     type Value = bool;
 
     const NAME: &CStr = c"sigmoid-upscaling";
@@ -10258,7 +10258,7 @@ impl SetProperty for SigmoidUpscaling {}
 
 pub struct SigmoidCenter;
 
-impl Property for SigmoidCenter {
+impl PlainProperty for SigmoidCenter {
     type Value = f32;
 
     const NAME: &CStr = c"sigmoid-center";
@@ -10270,7 +10270,7 @@ impl SetProperty for SigmoidCenter {}
 
 pub struct SigmoidSlope;
 
-impl Property for SigmoidSlope {
+impl PlainProperty for SigmoidSlope {
     type Value = f32;
 
     const NAME: &CStr = c"sigmoid-slope";
@@ -10282,7 +10282,7 @@ impl SetProperty for SigmoidSlope {}
 
 pub struct FboFormat;
 
-impl Property for FboFormat {
+impl PlainProperty for FboFormat {
     type Value = CString;
 
     const NAME: &CStr = c"fbo-format";
@@ -10302,7 +10302,7 @@ pub enum DitherDepth {
     Bits(i64),
 }
 
-impl Property for DitherDepth {
+impl PlainProperty for DitherDepth {
     type Value = Self;
 
     const NAME: &CStr = c"dither-depth";
@@ -10324,7 +10324,7 @@ pub enum Dither {
     No,
 }
 
-impl Property for Dither {
+impl PlainProperty for Dither {
     type Value = Self;
 
     const NAME: &CStr = c"dither";
@@ -10336,7 +10336,7 @@ impl SetProperty for Dither {}
 
 pub struct DitherSizeFruit;
 
-impl Property for DitherSizeFruit {
+impl PlainProperty for DitherSizeFruit {
     type Value = i64;
 
     const NAME: &CStr = c"dither-size-fruit";
@@ -10348,7 +10348,7 @@ impl SetProperty for DitherSizeFruit {}
 
 pub struct TemporalDither;
 
-impl Property for TemporalDither {
+impl PlainProperty for TemporalDither {
     type Value = bool;
 
     const NAME: &CStr = c"temporal-dither";
@@ -10360,7 +10360,7 @@ impl SetProperty for TemporalDither {}
 
 pub struct TemporalDitherPeriod;
 
-impl Property for TemporalDitherPeriod {
+impl PlainProperty for TemporalDitherPeriod {
     type Value = i64;
 
     const NAME: &CStr = c"temporal-dither-period";
@@ -10372,7 +10372,7 @@ impl SetProperty for TemporalDitherPeriod {}
 
 pub struct ErrorDiffusion;
 
-impl Property for ErrorDiffusion {
+impl PlainProperty for ErrorDiffusion {
     type Value = CString;
 
     const NAME: &CStr = c"error-diffusion";
@@ -10392,7 +10392,7 @@ pub enum Background {
     Tiles,
 }
 
-impl Property for Background {
+impl PlainProperty for Background {
     type Value = Self;
 
     const NAME: &CStr = c"background";
@@ -10404,7 +10404,7 @@ impl SetProperty for Background {}
 
 pub struct OpenglRectangleTextures;
 
-impl Property for OpenglRectangleTextures {
+impl PlainProperty for OpenglRectangleTextures {
     type Value = bool;
 
     const NAME: &CStr = c"opengl-rectangle-textures";
@@ -10416,7 +10416,7 @@ impl SetProperty for OpenglRectangleTextures {}
 
 pub struct BackgroundColor;
 
-impl Property for BackgroundColor {
+impl PlainProperty for BackgroundColor {
     type Value = Color;
 
     const NAME: &CStr = c"background-color";
@@ -10428,7 +10428,7 @@ impl SetProperty for BackgroundColor {}
 
 pub struct BackgroundTileColor0;
 
-impl Property for BackgroundTileColor0 {
+impl PlainProperty for BackgroundTileColor0 {
     type Value = Color;
 
     const NAME: &CStr = c"background-tile-color-0";
@@ -10440,7 +10440,7 @@ impl SetProperty for BackgroundTileColor0 {}
 
 pub struct BackgroundTileColor1;
 
-impl Property for BackgroundTileColor1 {
+impl PlainProperty for BackgroundTileColor1 {
     type Value = Color;
 
     const NAME: &CStr = c"background-tile-color-1";
@@ -10452,7 +10452,7 @@ impl SetProperty for BackgroundTileColor1 {}
 
 pub struct BackgroundTileSize;
 
-impl Property for BackgroundTileSize {
+impl PlainProperty for BackgroundTileSize {
     type Value = i64;
 
     const NAME: &CStr = c"background-tile-size";
@@ -10464,7 +10464,7 @@ impl SetProperty for BackgroundTileSize {}
 
 pub struct Interpolation;
 
-impl Property for Interpolation {
+impl PlainProperty for Interpolation {
     type Value = bool;
 
     const NAME: &CStr = c"interpolation";
@@ -10476,7 +10476,7 @@ impl SetProperty for Interpolation {}
 
 pub struct InterpolationThreshold;
 
-impl Property for InterpolationThreshold {
+impl PlainProperty for InterpolationThreshold {
     type Value = f32;
 
     const NAME: &CStr = c"interpolation-threshold";
@@ -10496,7 +10496,7 @@ pub enum BlendSubtitles {
     Video,
 }
 
-impl Property for BlendSubtitles {
+impl PlainProperty for BlendSubtitles {
     type Value = Self;
 
     const NAME: &CStr = c"blend-subtitles";
@@ -10508,7 +10508,7 @@ impl SetProperty for BlendSubtitles {}
 
 pub struct GlslShaders;
 
-impl Property for GlslShaders {
+impl PlainProperty for GlslShaders {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"glsl-shaders";
@@ -10520,7 +10520,7 @@ impl SetProperty for GlslShaders {}
 
 pub struct GlslShaderOpts;
 
-impl Property for GlslShaderOpts {
+impl PlainProperty for GlslShaderOpts {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -10535,7 +10535,7 @@ impl SetProperty for GlslShaderOpts {}
 
 pub struct Deband;
 
-impl Property for Deband {
+impl PlainProperty for Deband {
     type Value = bool;
 
     const NAME: &CStr = c"deband";
@@ -10547,7 +10547,7 @@ impl SetProperty for Deband {}
 
 pub struct Sharpen;
 
-impl Property for Sharpen {
+impl PlainProperty for Sharpen {
     type Value = f32;
 
     const NAME: &CStr = c"sharpen";
@@ -10559,7 +10559,7 @@ impl SetProperty for Sharpen {}
 
 pub struct GpuTexPadX;
 
-impl Property for GpuTexPadX {
+impl PlainProperty for GpuTexPadX {
     type Value = i64;
 
     const NAME: &CStr = c"gpu-tex-pad-x";
@@ -10571,7 +10571,7 @@ impl SetProperty for GpuTexPadX {}
 
 pub struct GpuTexPadY;
 
-impl Property for GpuTexPadY {
+impl PlainProperty for GpuTexPadY {
     type Value = i64;
 
     const NAME: &CStr = c"gpu-tex-pad-y";
@@ -10583,7 +10583,7 @@ impl SetProperty for GpuTexPadY {}
 
 pub struct GpuShaderCache;
 
-impl Property for GpuShaderCache {
+impl PlainProperty for GpuShaderCache {
     type Value = bool;
 
     const NAME: &CStr = c"gpu-shader-cache";
@@ -10595,7 +10595,7 @@ impl SetProperty for GpuShaderCache {}
 
 pub struct GpuShaderCacheDir;
 
-impl Property for GpuShaderCacheDir {
+impl PlainProperty for GpuShaderCacheDir {
     type Value = CString;
 
     const NAME: &CStr = c"gpu-shader-cache-dir";
@@ -10607,7 +10607,7 @@ impl SetProperty for GpuShaderCacheDir {}
 
 pub struct GpuHwdecInterop;
 
-impl Property for GpuHwdecInterop {
+impl PlainProperty for GpuHwdecInterop {
     type Value = CString;
 
     const NAME: &CStr = c"gpu-hwdec-interop";
@@ -10619,7 +10619,7 @@ impl SetProperty for GpuHwdecInterop {}
 
 pub struct DebandIterations;
 
-impl Property for DebandIterations {
+impl PlainProperty for DebandIterations {
     type Value = i64;
 
     const NAME: &CStr = c"deband-iterations";
@@ -10631,7 +10631,7 @@ impl SetProperty for DebandIterations {}
 
 pub struct DebandThreshold;
 
-impl Property for DebandThreshold {
+impl PlainProperty for DebandThreshold {
     type Value = f32;
 
     const NAME: &CStr = c"deband-threshold";
@@ -10643,7 +10643,7 @@ impl SetProperty for DebandThreshold {}
 
 pub struct DebandRange;
 
-impl Property for DebandRange {
+impl PlainProperty for DebandRange {
     type Value = f32;
 
     const NAME: &CStr = c"deband-range";
@@ -10655,7 +10655,7 @@ impl SetProperty for DebandRange {}
 
 pub struct DebandGrain;
 
-impl Property for DebandGrain {
+impl PlainProperty for DebandGrain {
     type Value = f32;
 
     const NAME: &CStr = c"deband-grain";
@@ -10667,7 +10667,7 @@ impl SetProperty for DebandGrain {}
 
 pub struct UseEmbeddedIccProfile;
 
-impl Property for UseEmbeddedIccProfile {
+impl PlainProperty for UseEmbeddedIccProfile {
     type Value = bool;
 
     const NAME: &CStr = c"use-embedded-icc-profile";
@@ -10679,7 +10679,7 @@ impl SetProperty for UseEmbeddedIccProfile {}
 
 pub struct IccProfile;
 
-impl Property for IccProfile {
+impl PlainProperty for IccProfile {
     type Value = CString;
 
     const NAME: &CStr = c"icc-profile";
@@ -10691,7 +10691,7 @@ impl SetProperty for IccProfile {}
 
 pub struct IccProfileAuto;
 
-impl Property for IccProfileAuto {
+impl PlainProperty for IccProfileAuto {
     type Value = bool;
 
     const NAME: &CStr = c"icc-profile-auto";
@@ -10703,7 +10703,7 @@ impl SetProperty for IccProfileAuto {}
 
 pub struct IccCache;
 
-impl Property for IccCache {
+impl PlainProperty for IccCache {
     type Value = bool;
 
     const NAME: &CStr = c"icc-cache";
@@ -10715,7 +10715,7 @@ impl SetProperty for IccCache {}
 
 pub struct IccCacheDir;
 
-impl Property for IccCacheDir {
+impl PlainProperty for IccCacheDir {
     type Value = CString;
 
     const NAME: &CStr = c"icc-cache-dir";
@@ -10727,7 +10727,7 @@ impl SetProperty for IccCacheDir {}
 
 pub struct IccIntent;
 
-impl Property for IccIntent {
+impl PlainProperty for IccIntent {
     type Value = i64;
 
     const NAME: &CStr = c"icc-intent";
@@ -10747,7 +10747,7 @@ pub enum IccForceContrast {
     Ratio(i64),
 }
 
-impl Property for IccForceContrast {
+impl PlainProperty for IccForceContrast {
     type Value = Self;
 
     const NAME: &CStr = c"icc-force-contrast";
@@ -10759,7 +10759,7 @@ impl SetProperty for IccForceContrast {}
 
 pub struct Icc3DlutSize;
 
-impl Property for Icc3DlutSize {
+impl PlainProperty for Icc3DlutSize {
     type Value = CString;
 
     const NAME: &CStr = c"icc-3dlut-size";
@@ -10771,7 +10771,7 @@ impl SetProperty for Icc3DlutSize {}
 
 pub struct IccUseLuma;
 
-impl Property for IccUseLuma {
+impl PlainProperty for IccUseLuma {
     type Value = bool;
 
     const NAME: &CStr = c"icc-use-luma";
@@ -10783,7 +10783,7 @@ impl SetProperty for IccUseLuma {}
 
 pub struct ToneMappingKneeAdaptation;
 
-impl Property for ToneMappingKneeAdaptation {
+impl PlainProperty for ToneMappingKneeAdaptation {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-knee-adaptation";
@@ -10795,7 +10795,7 @@ impl SetProperty for ToneMappingKneeAdaptation {}
 
 pub struct ToneMappingKneeMinimum;
 
-impl Property for ToneMappingKneeMinimum {
+impl PlainProperty for ToneMappingKneeMinimum {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-knee-minimum";
@@ -10807,7 +10807,7 @@ impl SetProperty for ToneMappingKneeMinimum {}
 
 pub struct ToneMappingKneeMaximum;
 
-impl Property for ToneMappingKneeMaximum {
+impl PlainProperty for ToneMappingKneeMaximum {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-knee-maximum";
@@ -10819,7 +10819,7 @@ impl SetProperty for ToneMappingKneeMaximum {}
 
 pub struct ToneMappingKneeDefault;
 
-impl Property for ToneMappingKneeDefault {
+impl PlainProperty for ToneMappingKneeDefault {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-knee-default";
@@ -10831,7 +10831,7 @@ impl SetProperty for ToneMappingKneeDefault {}
 
 pub struct ToneMappingKneeOffset;
 
-impl Property for ToneMappingKneeOffset {
+impl PlainProperty for ToneMappingKneeOffset {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-knee-offset";
@@ -10843,7 +10843,7 @@ impl SetProperty for ToneMappingKneeOffset {}
 
 pub struct ToneMappingSlopeTuning;
 
-impl Property for ToneMappingSlopeTuning {
+impl PlainProperty for ToneMappingSlopeTuning {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-slope-tuning";
@@ -10855,7 +10855,7 @@ impl SetProperty for ToneMappingSlopeTuning {}
 
 pub struct ToneMappingSlopeOffset;
 
-impl Property for ToneMappingSlopeOffset {
+impl PlainProperty for ToneMappingSlopeOffset {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-slope-offset";
@@ -10867,7 +10867,7 @@ impl SetProperty for ToneMappingSlopeOffset {}
 
 pub struct ToneMappingSplineContrast;
 
-impl Property for ToneMappingSplineContrast {
+impl PlainProperty for ToneMappingSplineContrast {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-spline-contrast";
@@ -10879,7 +10879,7 @@ impl SetProperty for ToneMappingSplineContrast {}
 
 pub struct ToneMappingReinhardContrast;
 
-impl Property for ToneMappingReinhardContrast {
+impl PlainProperty for ToneMappingReinhardContrast {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-reinhard-contrast";
@@ -10891,7 +10891,7 @@ impl SetProperty for ToneMappingReinhardContrast {}
 
 pub struct ToneMappingLinearKnee;
 
-impl Property for ToneMappingLinearKnee {
+impl PlainProperty for ToneMappingLinearKnee {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-linear-knee";
@@ -10903,7 +10903,7 @@ impl SetProperty for ToneMappingLinearKnee {}
 
 pub struct ToneMappingExposure;
 
-impl Property for ToneMappingExposure {
+impl PlainProperty for ToneMappingExposure {
     type Value = f32;
 
     const NAME: &CStr = c"tone-mapping-exposure";
@@ -10923,7 +10923,7 @@ pub enum SubHdrPeak {
     Nits(i64),
 }
 
-impl Property for SubHdrPeak {
+impl PlainProperty for SubHdrPeak {
     type Value = Self;
 
     const NAME: &CStr = c"sub-hdr-peak";
@@ -10947,7 +10947,7 @@ pub enum ImageSubsHdrPeak {
     Nits(i64),
 }
 
-impl Property for ImageSubsHdrPeak {
+impl PlainProperty for ImageSubsHdrPeak {
     type Value = Self;
 
     const NAME: &CStr = c"image-subs-hdr-peak";
@@ -10959,7 +10959,7 @@ impl SetProperty for ImageSubsHdrPeak {}
 
 pub struct AllowDelayedPeakDetect;
 
-impl Property for AllowDelayedPeakDetect {
+impl PlainProperty for AllowDelayedPeakDetect {
     type Value = bool;
 
     const NAME: &CStr = c"allow-delayed-peak-detect";
@@ -10981,7 +10981,7 @@ pub enum BorderBackground {
     Blur,
 }
 
-impl Property for BorderBackground {
+impl PlainProperty for BorderBackground {
     type Value = Self;
 
     const NAME: &CStr = c"border-background";
@@ -10993,7 +10993,7 @@ impl SetProperty for BorderBackground {}
 
 pub struct BackgroundBlurRadius;
 
-impl Property for BackgroundBlurRadius {
+impl PlainProperty for BackgroundBlurRadius {
     type Value = f32;
 
     const NAME: &CStr = c"background-blur-radius";
@@ -11005,7 +11005,7 @@ impl SetProperty for BackgroundBlurRadius {}
 
 pub struct CornerRounding;
 
-impl Property for CornerRounding {
+impl PlainProperty for CornerRounding {
     type Value = f32;
 
     const NAME: &CStr = c"corner-rounding";
@@ -11017,7 +11017,7 @@ impl SetProperty for CornerRounding {}
 
 pub struct InterpolationPreserve;
 
-impl Property for InterpolationPreserve {
+impl PlainProperty for InterpolationPreserve {
     type Value = bool;
 
     const NAME: &CStr = c"interpolation-preserve";
@@ -11029,7 +11029,7 @@ impl SetProperty for InterpolationPreserve {}
 
 pub struct Lut;
 
-impl Property for Lut {
+impl PlainProperty for Lut {
     type Value = CString;
 
     const NAME: &CStr = c"lut";
@@ -11051,7 +11051,7 @@ pub enum LutType {
     Conversion,
 }
 
-impl Property for LutType {
+impl PlainProperty for LutType {
     type Value = Self;
 
     const NAME: &CStr = c"lut-type";
@@ -11063,7 +11063,7 @@ impl SetProperty for LutType {}
 
 pub struct ImageLut;
 
-impl Property for ImageLut {
+impl PlainProperty for ImageLut {
     type Value = CString;
 
     const NAME: &CStr = c"image-lut";
@@ -11085,7 +11085,7 @@ pub enum ImageLutType {
     Conversion,
 }
 
-impl Property for ImageLutType {
+impl PlainProperty for ImageLutType {
     type Value = Self;
 
     const NAME: &CStr = c"image-lut-type";
@@ -11097,7 +11097,7 @@ impl SetProperty for ImageLutType {}
 
 pub struct TargetLut;
 
-impl Property for TargetLut {
+impl PlainProperty for TargetLut {
     type Value = CString;
 
     const NAME: &CStr = c"target-lut";
@@ -11117,7 +11117,7 @@ pub enum TargetColorspaceHint {
     Yes,
 }
 
-impl Property for TargetColorspaceHint {
+impl PlainProperty for TargetColorspaceHint {
     type Value = Self;
 
     const NAME: &CStr = c"target-colorspace-hint";
@@ -11137,7 +11137,7 @@ pub enum TargetColorspaceHintMode {
     SourceDynamic,
 }
 
-impl Property for TargetColorspaceHintMode {
+impl PlainProperty for TargetColorspaceHintMode {
     type Value = Self;
 
     const NAME: &CStr = c"target-colorspace-hint-mode";
@@ -11149,7 +11149,7 @@ impl SetProperty for TargetColorspaceHintMode {}
 
 pub struct TargetColorspaceHintStrict;
 
-impl Property for TargetColorspaceHintStrict {
+impl PlainProperty for TargetColorspaceHintStrict {
     type Value = bool;
 
     const NAME: &CStr = c"target-colorspace-hint-strict";
@@ -11161,7 +11161,7 @@ impl SetProperty for TargetColorspaceHintStrict {}
 
 pub struct LibplaceboOpts;
 
-impl Property for LibplaceboOpts {
+impl PlainProperty for LibplaceboOpts {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -11180,7 +11180,7 @@ pub enum SpirvCompiler {
     Auto,
 }
 
-impl Property for SpirvCompiler {
+impl PlainProperty for SpirvCompiler {
     type Value = Self;
 
     const NAME: &CStr = c"spirv-compiler";
@@ -11192,7 +11192,7 @@ impl SetProperty for SpirvCompiler {}
 
 pub struct OpenglGlfinish;
 
-impl Property for OpenglGlfinish {
+impl PlainProperty for OpenglGlfinish {
     type Value = bool;
 
     const NAME: &CStr = c"opengl-glfinish";
@@ -11204,7 +11204,7 @@ impl SetProperty for OpenglGlfinish {}
 
 pub struct OpenglWaitvsync;
 
-impl Property for OpenglWaitvsync {
+impl PlainProperty for OpenglWaitvsync {
     type Value = bool;
 
     const NAME: &CStr = c"opengl-waitvsync";
@@ -11216,7 +11216,7 @@ impl SetProperty for OpenglWaitvsync {}
 
 pub struct OpenglSwapinterval;
 
-impl Property for OpenglSwapinterval {
+impl PlainProperty for OpenglSwapinterval {
     type Value = i64;
 
     const NAME: &CStr = c"opengl-swapinterval";
@@ -11228,7 +11228,7 @@ impl SetProperty for OpenglSwapinterval {}
 
 pub struct OpenglCheckPatternA;
 
-impl Property for OpenglCheckPatternA {
+impl PlainProperty for OpenglCheckPatternA {
     type Value = i64;
 
     const NAME: &CStr = c"opengl-check-pattern-a";
@@ -11240,7 +11240,7 @@ impl SetProperty for OpenglCheckPatternA {}
 
 pub struct OpenglCheckPatternB;
 
-impl Property for OpenglCheckPatternB {
+impl PlainProperty for OpenglCheckPatternB {
     type Value = i64;
 
     const NAME: &CStr = c"opengl-check-pattern-b";
@@ -11260,7 +11260,7 @@ pub enum OpenglEs {
     No,
 }
 
-impl Property for OpenglEs {
+impl PlainProperty for OpenglEs {
     type Value = Self;
 
     const NAME: &CStr = c"opengl-es";
@@ -11280,7 +11280,7 @@ pub enum OpenglEarlyFlush {
     Auto,
 }
 
-impl Property for OpenglEarlyFlush {
+impl PlainProperty for OpenglEarlyFlush {
     type Value = Self;
 
     const NAME: &CStr = c"opengl-early-flush";
@@ -11292,7 +11292,7 @@ impl SetProperty for OpenglEarlyFlush {}
 
 pub struct EglConfigId;
 
-impl Property for EglConfigId {
+impl PlainProperty for EglConfigId {
     type Value = i64;
 
     const NAME: &CStr = c"egl-config-id";
@@ -11328,7 +11328,7 @@ pub enum EglOutputFormat {
     Rgba32F,
 }
 
-impl Property for EglOutputFormat {
+impl PlainProperty for EglOutputFormat {
     type Value = Self;
 
     const NAME: &CStr = c"egl-output-format";
@@ -11340,7 +11340,7 @@ impl SetProperty for EglOutputFormat {}
 
 pub struct VulkanDevice;
 
-impl Property for VulkanDevice {
+impl PlainProperty for VulkanDevice {
     type Value = CString;
 
     const NAME: &CStr = c"vulkan-device";
@@ -11364,7 +11364,7 @@ pub enum VulkanSwapMode {
     Immediate,
 }
 
-impl Property for VulkanSwapMode {
+impl PlainProperty for VulkanSwapMode {
     type Value = Self;
 
     const NAME: &CStr = c"vulkan-swap-mode";
@@ -11376,7 +11376,7 @@ impl SetProperty for VulkanSwapMode {}
 
 pub struct VulkanQueueCount;
 
-impl Property for VulkanQueueCount {
+impl PlainProperty for VulkanQueueCount {
     type Value = i64;
 
     const NAME: &CStr = c"vulkan-queue-count";
@@ -11388,7 +11388,7 @@ impl SetProperty for VulkanQueueCount {}
 
 pub struct VulkanAsyncTransfer;
 
-impl Property for VulkanAsyncTransfer {
+impl PlainProperty for VulkanAsyncTransfer {
     type Value = bool;
 
     const NAME: &CStr = c"vulkan-async-transfer";
@@ -11400,7 +11400,7 @@ impl SetProperty for VulkanAsyncTransfer {}
 
 pub struct VulkanAsyncCompute;
 
-impl Property for VulkanAsyncCompute {
+impl PlainProperty for VulkanAsyncCompute {
     type Value = bool;
 
     const NAME: &CStr = c"vulkan-async-compute";
@@ -11412,7 +11412,7 @@ impl SetProperty for VulkanAsyncCompute {}
 
 pub struct VulkanDisplayDisplay;
 
-impl Property for VulkanDisplayDisplay {
+impl PlainProperty for VulkanDisplayDisplay {
     type Value = i64;
 
     const NAME: &CStr = c"vulkan-display-display";
@@ -11424,7 +11424,7 @@ impl SetProperty for VulkanDisplayDisplay {}
 
 pub struct VulkanDisplayMode;
 
-impl Property for VulkanDisplayMode {
+impl PlainProperty for VulkanDisplayMode {
     type Value = i64;
 
     const NAME: &CStr = c"vulkan-display-mode";
@@ -11436,7 +11436,7 @@ impl SetProperty for VulkanDisplayMode {}
 
 pub struct VulkanDisplayPlane;
 
-impl Property for VulkanDisplayPlane {
+impl PlainProperty for VulkanDisplayPlane {
     type Value = i64;
 
     const NAME: &CStr = c"vulkan-display-plane";
@@ -11448,7 +11448,7 @@ impl SetProperty for VulkanDisplayPlane {}
 
 pub struct DrmDevice;
 
-impl Property for DrmDevice {
+impl PlainProperty for DrmDevice {
     type Value = CString;
 
     const NAME: &CStr = c"drm-device";
@@ -11460,7 +11460,7 @@ impl SetProperty for DrmDevice {}
 
 pub struct DrmConnector;
 
-impl Property for DrmConnector {
+impl PlainProperty for DrmConnector {
     type Value = CString;
 
     const NAME: &CStr = c"drm-connector";
@@ -11472,7 +11472,7 @@ impl SetProperty for DrmConnector {}
 
 pub struct DrmMode;
 
-impl Property for DrmMode {
+impl PlainProperty for DrmMode {
     type Value = CString;
 
     const NAME: &CStr = c"drm-mode";
@@ -11492,7 +11492,7 @@ pub enum DrmDrawPlane {
     Index(i64),
 }
 
-impl Property for DrmDrawPlane {
+impl PlainProperty for DrmDrawPlane {
     type Value = Self;
 
     const NAME: &CStr = c"drm-draw-plane";
@@ -11512,7 +11512,7 @@ pub enum DrmDrmprimeVideoPlane {
     Index(i64),
 }
 
-impl Property for DrmDrmprimeVideoPlane {
+impl PlainProperty for DrmDrmprimeVideoPlane {
     type Value = Self;
 
     const NAME: &CStr = c"drm-drmprime-video-plane";
@@ -11538,7 +11538,7 @@ pub enum DrmFormat {
     Yuyv,
 }
 
-impl Property for DrmFormat {
+impl PlainProperty for DrmFormat {
     type Value = Self;
 
     const NAME: &CStr = c"drm-format";
@@ -11550,7 +11550,7 @@ impl SetProperty for DrmFormat {}
 
 pub struct DrmDrawSurfaceSize;
 
-impl Property for DrmDrawSurfaceSize {
+impl PlainProperty for DrmDrawSurfaceSize {
     // type: Window size
     // default_value: Some(String(""))
     // choices: None
@@ -11573,7 +11573,7 @@ pub enum DrmVrrEnabled {
     Auto,
 }
 
-impl Property for DrmVrrEnabled {
+impl PlainProperty for DrmVrrEnabled {
     type Value = Self;
 
     const NAME: &CStr = c"drm-vrr-enabled";
@@ -11591,7 +11591,7 @@ pub enum CudaDecodeDevice {
     Device(i64),
 }
 
-impl Property for CudaDecodeDevice {
+impl PlainProperty for CudaDecodeDevice {
     type Value = Self;
 
     const NAME: &CStr = c"cuda-decode-device";
@@ -11603,7 +11603,7 @@ impl SetProperty for CudaDecodeDevice {}
 
 pub struct VaapiDevice;
 
-impl Property for VaapiDevice {
+impl PlainProperty for VaapiDevice {
     type Value = CString;
 
     const NAME: &CStr = c"vaapi-device";
@@ -11639,7 +11639,7 @@ pub enum SwsScaler {
     Spline,
 }
 
-impl Property for SwsScaler {
+impl PlainProperty for SwsScaler {
     type Value = Self;
 
     const NAME: &CStr = c"sws-scaler";
@@ -11651,7 +11651,7 @@ impl SetProperty for SwsScaler {}
 
 pub struct SwsLgb;
 
-impl Property for SwsLgb {
+impl PlainProperty for SwsLgb {
     type Value = f32;
 
     const NAME: &CStr = c"sws-lgb";
@@ -11663,7 +11663,7 @@ impl SetProperty for SwsLgb {}
 
 pub struct SwsCgb;
 
-impl Property for SwsCgb {
+impl PlainProperty for SwsCgb {
     type Value = f32;
 
     const NAME: &CStr = c"sws-cgb";
@@ -11675,7 +11675,7 @@ impl SetProperty for SwsCgb {}
 
 pub struct SwsCvs;
 
-impl Property for SwsCvs {
+impl PlainProperty for SwsCvs {
     type Value = i64;
 
     const NAME: &CStr = c"sws-cvs";
@@ -11687,7 +11687,7 @@ impl SetProperty for SwsCvs {}
 
 pub struct SwsChs;
 
-impl Property for SwsChs {
+impl PlainProperty for SwsChs {
     type Value = i64;
 
     const NAME: &CStr = c"sws-chs";
@@ -11699,7 +11699,7 @@ impl SetProperty for SwsChs {}
 
 pub struct SwsLs;
 
-impl Property for SwsLs {
+impl PlainProperty for SwsLs {
     type Value = f32;
 
     const NAME: &CStr = c"sws-ls";
@@ -11711,7 +11711,7 @@ impl SetProperty for SwsLs {}
 
 pub struct SwsCs;
 
-impl Property for SwsCs {
+impl PlainProperty for SwsCs {
     type Value = f32;
 
     const NAME: &CStr = c"sws-cs";
@@ -11723,7 +11723,7 @@ impl SetProperty for SwsCs {}
 
 pub struct SwsFast;
 
-impl Property for SwsFast {
+impl PlainProperty for SwsFast {
     type Value = bool;
 
     const NAME: &CStr = c"sws-fast";
@@ -11735,7 +11735,7 @@ impl SetProperty for SwsFast {}
 
 pub struct SwsBitexact;
 
-impl Property for SwsBitexact {
+impl PlainProperty for SwsBitexact {
     type Value = bool;
 
     const NAME: &CStr = c"sws-bitexact";
@@ -11747,7 +11747,7 @@ impl SetProperty for SwsBitexact {}
 
 pub struct SwsAllowZimg;
 
-impl Property for SwsAllowZimg {
+impl PlainProperty for SwsAllowZimg {
     type Value = bool;
 
     const NAME: &CStr = c"sws-allow-zimg";
@@ -11773,7 +11773,7 @@ pub enum ZimgScaler {
     Lanczos,
 }
 
-impl Property for ZimgScaler {
+impl PlainProperty for ZimgScaler {
     type Value = Self;
 
     const NAME: &CStr = c"zimg-scaler";
@@ -11785,7 +11785,7 @@ impl SetProperty for ZimgScaler {}
 
 pub struct ZimgScalerParamA;
 
-impl Property for ZimgScalerParamA {
+impl PlainProperty for ZimgScalerParamA {
     type Value = DefaultOr<f64>;
 
     const NAME: &CStr = c"zimg-scaler-param-a";
@@ -11797,7 +11797,7 @@ impl SetProperty for ZimgScalerParamA {}
 
 pub struct ZimgScalerParamB;
 
-impl Property for ZimgScalerParamB {
+impl PlainProperty for ZimgScalerParamB {
     type Value = DefaultOr<f64>;
 
     const NAME: &CStr = c"zimg-scaler-param-b";
@@ -11823,7 +11823,7 @@ pub enum ZimgScalerChroma {
     Lanczos,
 }
 
-impl Property for ZimgScalerChroma {
+impl PlainProperty for ZimgScalerChroma {
     type Value = Self;
 
     const NAME: &CStr = c"zimg-scaler-chroma";
@@ -11835,7 +11835,7 @@ impl SetProperty for ZimgScalerChroma {}
 
 pub struct ZimgScalerChromaParamA;
 
-impl Property for ZimgScalerChromaParamA {
+impl PlainProperty for ZimgScalerChromaParamA {
     type Value = DefaultOr<f64>;
 
     const NAME: &CStr = c"zimg-scaler-chroma-param-a";
@@ -11847,7 +11847,7 @@ impl SetProperty for ZimgScalerChromaParamA {}
 
 pub struct ZimgScalerChromaParamB;
 
-impl Property for ZimgScalerChromaParamB {
+impl PlainProperty for ZimgScalerChromaParamB {
     type Value = DefaultOr<f64>;
 
     const NAME: &CStr = c"zimg-scaler-chroma-param-b";
@@ -11869,7 +11869,7 @@ pub enum ZimgDither {
     ErrorDiffusion,
 }
 
-impl Property for ZimgDither {
+impl PlainProperty for ZimgDither {
     type Value = Self;
 
     const NAME: &CStr = c"zimg-dither";
@@ -11881,7 +11881,7 @@ impl SetProperty for ZimgDither {}
 
 pub struct ZimgFast;
 
-impl Property for ZimgFast {
+impl PlainProperty for ZimgFast {
     type Value = bool;
 
     const NAME: &CStr = c"zimg-fast";
@@ -11899,7 +11899,7 @@ pub enum ZimgThreads {
     Threads(i64),
 }
 
-impl Property for ZimgThreads {
+impl PlainProperty for ZimgThreads {
     type Value = Self;
 
     const NAME: &CStr = c"zimg-threads";
@@ -11911,7 +11911,7 @@ impl SetProperty for ZimgThreads {}
 
 pub struct O;
 
-impl Property for O {
+impl PlainProperty for O {
     type Value = CString;
 
     const NAME: &CStr = c"o";
@@ -11923,7 +11923,7 @@ impl SetProperty for O {}
 
 pub struct Of;
 
-impl Property for Of {
+impl PlainProperty for Of {
     type Value = CString;
 
     const NAME: &CStr = c"of";
@@ -11935,7 +11935,7 @@ impl SetProperty for Of {}
 
 pub struct Ofopts;
 
-impl Property for Ofopts {
+impl PlainProperty for Ofopts {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -11950,7 +11950,7 @@ impl SetProperty for Ofopts {}
 
 pub struct Ovc;
 
-impl Property for Ovc {
+impl PlainProperty for Ovc {
     type Value = CString;
 
     const NAME: &CStr = c"ovc";
@@ -11962,7 +11962,7 @@ impl SetProperty for Ovc {}
 
 pub struct Ovcopts;
 
-impl Property for Ovcopts {
+impl PlainProperty for Ovcopts {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -11977,7 +11977,7 @@ impl SetProperty for Ovcopts {}
 
 pub struct Oac;
 
-impl Property for Oac {
+impl PlainProperty for Oac {
     type Value = CString;
 
     const NAME: &CStr = c"oac";
@@ -11989,7 +11989,7 @@ impl SetProperty for Oac {}
 
 pub struct Oacopts;
 
-impl Property for Oacopts {
+impl PlainProperty for Oacopts {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -12004,7 +12004,7 @@ impl SetProperty for Oacopts {}
 
 pub struct Orawts;
 
-impl Property for Orawts {
+impl PlainProperty for Orawts {
     type Value = bool;
 
     const NAME: &CStr = c"orawts";
@@ -12016,7 +12016,7 @@ impl SetProperty for Orawts {}
 
 pub struct OcopyMetadata;
 
-impl Property for OcopyMetadata {
+impl PlainProperty for OcopyMetadata {
     type Value = bool;
 
     const NAME: &CStr = c"ocopy-metadata";
@@ -12028,7 +12028,7 @@ impl SetProperty for OcopyMetadata {}
 
 pub struct OsetMetadata;
 
-impl Property for OsetMetadata {
+impl PlainProperty for OsetMetadata {
     // type: Key/value list
     // default_value: Some(Map([]))
     // choices: None
@@ -12043,7 +12043,7 @@ impl SetProperty for OsetMetadata {}
 
 pub struct OremoveMetadata;
 
-impl Property for OremoveMetadata {
+impl PlainProperty for OremoveMetadata {
     type Value = Vec<CString>;
 
     const NAME: &CStr = c"oremove-metadata";

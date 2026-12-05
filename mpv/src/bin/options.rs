@@ -7,7 +7,7 @@ fn main() {
     println!();
     println!("use serde::{{Deserialize, Serialize}};");
     println!();
-    println!("use crate::property::{{Color, DefaultOr, GetProperty, Property, SetProperty}};");
+    println!("use crate::property::{{Color, DefaultOr, GetProperty, PlainProperty, SetProperty}};");
     println!();
 
     let mpv = mpv::handle::Builder::new().unwrap().build().unwrap();
@@ -77,7 +77,7 @@ fn main() {
         };
 
         println!();
-        println!("impl Property for {camelized_name} {{");
+        println!("impl PlainProperty for {camelized_name} {{");
         match (info.r#type.as_str(), &info.default_value, &info.choices) {
             ("Flag", None | Some(Node::Flag(_)), None) => println!("    type Value = bool;"),
 

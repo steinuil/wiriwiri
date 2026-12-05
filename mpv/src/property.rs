@@ -1,15 +1,33 @@
-use std::{ffi::CStr, fmt};
+use std::{borrow::Cow, ffi::CStr, fmt};
 
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 pub trait Property {
     type Value;
 
-    const NAME: &'static CStr;
+    type Params: ?Sized;
+
+    fn name(params: &Self::Params) -> Cow<'static, CStr>;
 }
 
 pub trait GetProperty: Property<Value: DeserializeOwned> {}
 pub trait SetProperty: Property<Value: Serialize> {}
+
+pub trait PlainProperty {
+    type Value;
+
+    const NAME: &'static CStr;
+}
+
+impl<P: PlainProperty> Property for P {
+    type Value = P::Value;
+
+    type Params = ();
+
+    fn name((): &()) -> Cow<'static, CStr> {
+        Cow::Borrowed(P::NAME)
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Color {
