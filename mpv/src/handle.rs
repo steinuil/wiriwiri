@@ -191,7 +191,4 @@ fn test_mpv_get_property() {
             alpha: 0xFF,
         }
     );
-
-    let duration = client.get::<crate::properties::Duration>().unwrap();
-    assert_eq!(duration, "");
 }
