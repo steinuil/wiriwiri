@@ -1,6 +1,6 @@
 use std::ffi::CString;
 
-use crate::property::GetProperty;
+use crate::property::{GetProperty, SetProperty};
 
 macro_rules! plain_property {
     ($t:ident: Self = $name:expr; impl $trait:ident $(+ $trait2:ident)*) => {
@@ -41,8 +41,9 @@ plain_property!(AudioSpeedCorrection: f64 = c"audio-speed-correction"; impl GetP
 plain_property!(VideoSpeedCorrection: f64 = c"video-speed-correction"; impl GetProperty);
 plain_property!(DisplaySyncActive: bool = c"display-sync-active"; impl GetProperty);
 plain_property!(Filename: CString = c"filename"; impl GetProperty);
-plain_property!(Env: CString = c"env"; impl GetProperty);
-plain_property!(StreamOpenFilename: CString = c"stream-open-filename"; impl GetProperty);
+plain_property!(FilenameNoExt: CString = c"filename/no-ext"; impl GetProperty);
+// plain_property!(Env: CString = c"env"; impl GetProperty);
+plain_property!(StreamOpenFilename: CString = c"stream-open-filename"; impl GetProperty + SetProperty);
 plain_property!(FileSize: i64 = c"file-size"; impl GetProperty);
 plain_property!(Path: CString = c"path"; impl GetProperty);
 plain_property!(MediaTitle: CString = c"media-title"; impl GetProperty);
@@ -50,7 +51,7 @@ plain_property!(StreamPath: CString = c"stream-path"; impl GetProperty);
 plain_property!(CurrentDemuxer: CString = c"current-demuxer"; impl GetProperty);
 plain_property!(FileFormat: CString = c"file-format"; impl GetProperty);
 plain_property!(StreamPos: i64 = c"stream-pos"; impl GetProperty);
-// StreamEnd = c"stream-end"
+plain_property!(StreamEnd: i64 = c"stream-end"; impl GetProperty);
 plain_property!(Duration: f64 = c"duration"; impl GetProperty);
 plain_property!(Avsync: f64 = c"avsync"; impl GetProperty);
 plain_property!(TotalAvsyncChange: f64 = c"total-avsync-change"; impl GetProperty);
@@ -62,8 +63,8 @@ plain_property!(DecoderFrameDropCount: i64 = c"decoder-frame-drop-count"; impl G
 plain_property!(FrameDropCount: i64 = c"frame-drop-count"; impl GetProperty);
 plain_property!(VoDelayedFrameCount: i64 = c"vo-delayed-frame-count"; impl GetProperty);
 plain_property!(VoPresentationDelay: f64 = c"vo-presentation-delay"; impl GetProperty);
-// PercentPos = c"percent-pos"
-plain_property!(TimePos: f64 = c"time-pos"; impl GetProperty);
+plain_property!(PercentPos: f64 = c"percent-pos"; impl GetProperty + SetProperty);
+plain_property!(TimePos: f64 = c"time-pos"; impl GetProperty + SetProperty);
 plain_property!(TimeRemaining: f64 = c"time-remaining"; impl GetProperty);
 plain_property!(AudioPts: f64 = c"audio-pts"; impl GetProperty);
 plain_property!(PlaytimeRemaining: f64 = c"playtime-remaining"; impl GetProperty);
@@ -128,7 +129,7 @@ plain_property!(CurrentAo: CString = c"current-ao"; impl GetProperty);
 // VideoDecParams = c"video-dec-params"
 // VideoParams = c"video-params"
 // VideoFrameInfo = c"video-frame-info"
-plain_property!(CurrentWindowScale: f64 = c"current-window-scale"; impl GetProperty);
+plain_property!(CurrentWindowScale: f64 = c"current-window-scale"; impl GetProperty + SetProperty);
 plain_property!(VoConfigured: bool = c"vo-configured"; impl GetProperty);
 // VoPasses = c"vo-passes"
 // PerfInfo = c"perf-info"
@@ -168,8 +169,8 @@ plain_property!(SecondarySubEnd: f64 = c"secondary-sub-end"; impl GetProperty);
 // SecondarySubLines = c"secondary-sub-lines"
 // Vf = c"vf"
 // Af = c"af"
-plain_property!(AbLoopA: f64 = c"ab-loop-a"; impl GetProperty);
-plain_property!(AbLoopB: f64 = c"ab-loop-b"; impl GetProperty);
+// plain_property!(AbLoopA: f64 = c"ab-loop-a"; impl GetProperty + SetProperty);
+// plain_property!(AbLoopB: f64 = c"ab-loop-b"; impl GetProperty + SetProperty);
 plain_property!(VideoBitrate: i64 = c"video-bitrate"; impl GetProperty);
 plain_property!(AudioBitrate: i64 = c"audio-bitrate"; impl GetProperty);
 plain_property!(SubBitrate: i64 = c"sub-bitrate"; impl GetProperty);
