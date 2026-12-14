@@ -56,6 +56,10 @@ fn main() -> Result<()> {
                     PropertyType::Type("DefaultOr<f64>")
                 }
 
+                ("Float", Some(Node::String(default)), None) if default == c"default" => {
+                    PropertyType::Type("DefaultOr<f32>")
+                }
+
                 ("Integer" | "Integer64", None | Some(Node::Int64(_)), None) => {
                     PropertyType::Type("i64")
                 }
@@ -87,7 +91,8 @@ fn main() -> Result<()> {
                                 ("curl-http-version", "1.0") => Some("V1_0".to_string()),
                                 ("curl-http-version", "1.1") => Some("V1_1".to_string()),
                                 ("curl-http-version", "2") => Some("V2".to_string()),
-                                ("curl-http-version", "2tls") => {
+                                ("curl-http-version", "2tls") => Some("V2Tls".to_string()),
+                                ("curl-http-version", "2-prior-knowledge") => {
                                     Some("V2PriorKnowledge".to_string())
                                 }
                                 ("curl-http-version", "3") => Some("V3".to_string()),
@@ -249,11 +254,27 @@ fn main() -> Result<()> {
 
     let call_capture = calls_query.capture_index_for_name("fn").unwrap();
 
+    let mut aliases = HashSet::new();
+
     let properties = properties
         .named_children(&mut properties.walk())
         .filter_map(|node| {
-            if node.kind() != "initializer_list" {
-                return None;
+            match node.kind() {
+                "initializer_list" => {}
+                "call_expression" => {
+                    let alias = node
+                        .child_by_field_name("arguments")
+                        .and_then(|n| n.named_child(0))
+                        .and_then(|n| n.named_child(0))
+                        .and_then(|n| n.utf8_text(source.as_bytes()).ok());
+
+                    if let Some(alias) = alias {
+                        aliases.insert(alias);
+                    }
+
+                    return None;
+                }
+                _ => return None,
             }
 
             let property_name = node
@@ -321,10 +342,21 @@ fn main() -> Result<()> {
 
     // let known_properties = options
     //     .iter()
-    //     .map(|o| &o.name)
-    //     .chain(properties.iter().map(|o| &o.name))
-    //     // .chain(duplicates.iter())
+    //     .map(|o| o.name.as_str())
+    //     .chain(properties.iter().map(|o| o.name.as_str()))
+    //     .chain(aliases)
+    //     .chain(duplicates.iter().map(|n| n.as_str()))
     //     .collect::<HashSet<_>>();
+
+    // These are all aliases
+    // let unlisted_properties = HashSet::from_iter(property_list.iter().map(|p| p.as_str()))
+    //     .difference(&known_properties)
+    //     .map(|n| PropertySpec {
+    //         name: n.to_string(),
+    //         source: PropertySource::Property,
+    //         r#type: PropertyType::Unknown(None),
+    //     })
+    //     .collect::<Vec<_>>();
 
     for p in [options, properties].concat() {
         let is_gettable = !matches!(p.name.as_str(), "include" | "profile");
@@ -341,20 +373,22 @@ fn main() -> Result<()> {
 
         match p.r#type {
             PropertyType::Unknown(Some(info)) => {
+                println!("// FIXME");
                 println!("// type: {}", info.r#type);
                 println!("// default_value: {:?}", info.default_value);
                 println!("// choices: {:?}", info.choices);
                 println!("// min: {:?}, max: {:?}", info.min, info.max);
                 println!(
-                    "// plain_property!({}: () = c\"{}\"; impl {})",
+                    "// plain_property!({}: () = c\"{}\"; impl {});",
                     camelize(&p.name),
                     p.name,
                     impls.join(" + ")
                 );
             }
             PropertyType::Unknown(None) => {
+                println!("// FIXME");
                 println!(
-                    "// plain_property!({}: () = c\"{}\"; impl {})",
+                    "// plain_property!({}: () = c\"{}\"; impl {});",
                     camelize(&p.name),
                     p.name,
                     impls.join(" + ")
@@ -362,7 +396,7 @@ fn main() -> Result<()> {
             }
             PropertyType::Type(t) => {
                 println!(
-                    "plain_property!({}: {t} = c\"{}\"; impl {})",
+                    "plain_property!({}: {t} = c\"{}\"; impl {});",
                     camelize(&p.name),
                     p.name,
                     impls.join(" + ")
@@ -387,7 +421,7 @@ fn main() -> Result<()> {
                 println!("}}");
 
                 println!(
-                    "plain_property!({}: Self = c\"{}\"; impl {})",
+                    "plain_property!({}: Self = c\"{}\"; impl {});",
                     camelize(&p.name),
                     p.name,
                     impls.join(" + ")

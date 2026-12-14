@@ -2,8 +2,8 @@ use std::{ffi::CStr, path::Path, ptr::NonNull};
 
 use crate::{
     MpvError,
-    node::{self, MpvOwnedNode, NodeRef},
-    property::{GetProperty, SetProperty},
+    node::{self, MpvOwnedNode},
+    property::GetProperty,
 };
 
 #[derive(Debug, thiserror::Error)]
@@ -179,9 +179,7 @@ fn test_mpv_get_property() {
     let selected_color: String = client.get_property(c"osd-selected-color").unwrap();
     assert_eq!(selected_color, "#FFFABD2F");
 
-    let selected_color = client
-        .get::<crate::options_generated::OsdSelectedColor>()
-        .unwrap();
+    let selected_color = client.get::<crate::properties::OsdSelectedColor>().unwrap();
     assert_eq!(
         selected_color,
         crate::property::Color {
