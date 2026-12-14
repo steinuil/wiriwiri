@@ -333,7 +333,7 @@ fn main() -> Result<()> {
                     r#type: PropertyType::Type(ts.into_iter().next().unwrap()),
                 }),
                 _ => {
-                    println!("{property_name}: {ts:?}");
+                    eprintln!("{property_name}: {ts:?}");
                     None
                 }
             }
