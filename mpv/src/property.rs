@@ -1,9 +1,33 @@
 use std::{borrow::Cow, ffi::CStr, fmt};
 
-use serde::{Deserialize, Serialize, de::DeserializeOwned};
+use serde::{Deserialize, Deserializer, Serialize, Serializer, de::DeserializeOwned};
+
+pub trait Decode<T> {
+    fn decode<'de, D: Deserializer<'de>>(deserializer: D) -> Result<T, D::Error>;
+}
+
+pub trait Encode<T: ?Sized> {
+    fn encode<S: Serializer>(value: &T, serializer: S) -> Result<S::Ok, S::Error>;
+}
+
+pub struct PlainCodec;
+
+impl<T: DeserializeOwned> Decode<T> for PlainCodec {
+    fn decode<'de, D: Deserializer<'de>>(deserializer: D) -> Result<T, D::Error> {
+        T::deserialize(deserializer)
+    }
+}
+
+impl<T: Serialize + ?Sized> Encode<T> for PlainCodec {
+    fn encode<S: Serializer>(value: &T, serializer: S) -> Result<S::Ok, S::Error> {
+        value.serialize(serializer)
+    }
+}
 
 pub trait Property {
     type Value;
+
+    type Codec: Encode<Self::Value> + Decode<Self::Value>;
 
     type Params: ?Sized;
 
@@ -16,11 +40,15 @@ pub trait SetProperty: Property<Value: Serialize> {}
 pub trait PlainProperty {
     type Value;
 
+    type Codec: Encode<Self::Value> + Decode<Self::Value>;
+
     const NAME: &'static CStr;
 }
 
 impl<P: PlainProperty> Property for P {
     type Value = P::Value;
+
+    type Codec = P::Codec;
 
     type Params = ();
 

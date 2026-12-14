@@ -3,7 +3,7 @@ use std::{ffi::CStr, path::Path, ptr::NonNull};
 use crate::{
     MpvError,
     node::{self, MpvOwnedNode},
-    property::GetProperty,
+    property::{Decode as _, GetProperty},
 };
 
 #[derive(Debug, thiserror::Error)]
@@ -62,30 +62,7 @@ impl Handle {
         unsafe { mpv_sys::mpv_get_time_us(self.as_ptr()) }
     }
 
-    pub fn get<T: GetProperty<Params = ()>>(&self) -> Result<T::Value, Error> {
-        let mut node = node::empty();
-
-        let res = MpvError::result(unsafe {
-            mpv_sys::mpv_get_property(
-                self.as_ptr(),
-                T::name(&()).as_ptr(),
-                mpv_sys::MPV_FORMAT_NODE,
-                (&raw mut node).cast(),
-            )
-        });
-
-        match res {
-            Ok(_) => {}
-            Err(MpvError::PropertyNotFound) => return Err(Error::PropertyNotFound),
-            Err(e) => panic!("unexpected error: {e}"),
-        }
-
-        Ok(unsafe { MpvOwnedNode::from_raw(node) }
-            .deserialize()
-            .unwrap())
-    }
-
-    pub fn get_property<T: serde::de::DeserializeOwned>(&self, name: &CStr) -> Result<T, Error> {
+    pub fn get_node(&self, name: &CStr) -> Result<MpvOwnedNode, Error> {
         let mut node = node::empty();
 
         let res = MpvError::result(unsafe {
@@ -98,14 +75,20 @@ impl Handle {
         });
 
         match res {
-            Ok(_) => {}
-            Err(MpvError::PropertyNotFound) => return Err(Error::PropertyNotFound),
+            Ok(_) => Ok(unsafe { MpvOwnedNode::from_raw(node) }),
+            Err(MpvError::PropertyNotFound) => Err(Error::PropertyNotFound),
             Err(e) => panic!("unexpected error: {e}"),
         }
+    }
 
-        Ok(unsafe { MpvOwnedNode::from_raw(node) }
-            .deserialize()
-            .unwrap())
+    pub fn get<P: GetProperty<Params = ()>>(&self) -> Result<P::Value, Error> {
+        let owned = self.get_node(&P::name(&()))?;
+
+        Ok(P::Codec::decode(owned.get().unwrap()).unwrap())
+    }
+
+    pub fn get_property<T: serde::de::DeserializeOwned>(&self, name: &CStr) -> Result<T, Error> {
+        Ok(self.get_node(name)?.deserialize().unwrap())
     }
 
     fn load_config_file<P: AsRef<Path>>(&self, path: P) -> Result<(), Error> {
